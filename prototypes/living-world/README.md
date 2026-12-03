@@ -1,5 +1,7 @@
 # The Pond runtime spike
 
+For the new world-first direction in Issue #22, run the separate [Willow Pond owner preview](WORLD_FIRST_WALKTHROUGH.md). It opens directly on a continuous world. The commands below remain available for the earlier reference runtime.
+
 A touch-first landscape scene for [Issue #2](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/2). Tap the frog for a hop and a short synthesized croak, tap the water to make a ripple, and drag the golden leaf. The day/night, sound and reduced-motion controls sit below the scene. Sound starts muted. The caregiver panel is optional and offers separate water-model and make-believe prompts.
 
 ![Day scene in PixiJS on desktop](evidence/pond-day.png)

@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const port = 4173;
+const port = Number(process.env.POND_TEST_PORT || 4173);
 const browser = process.env.POND_BROWSER || 'chrome';
 const args = ['--enable-precise-memory-info'];
 if (process.env.POND_SOFTWARE_GL === '1') args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
