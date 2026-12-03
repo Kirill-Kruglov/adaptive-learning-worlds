@@ -23,8 +23,8 @@ const boundLeaf = ({ x, y }) => ({
 const samePoint = (a, b) => a.x === b.x && a.y === b.y;
 const observedPoint = ({ x, y }) => ({ x: Math.round(x), y: Math.round(y) });
 
-function ripple(state, point, now, target = state.leaf) {
-  return [...state.ripples, { ...point, at: now, target }].slice(-maxRipples);
+function ripple(state, point, now, target = state.leaf, spread = 'wide') {
+  return [...state.ripples, { ...point, at: now, target, spread }].slice(-maxRipples);
 }
 
 // Domain transitions return descriptions of observable actions and optional audio cues.
@@ -45,7 +45,8 @@ export function transition(state, action, now) {
       const at = nonPointer ? { x: world.width / 2, y: 417 } : {
         x: clamp(action.x, 0, world.width), y: clamp(action.y, world.waterTop, world.height),
       };
-      const result = { state: { ...state, ripples: ripple(state, at, now) }, cue: 'water' };
+      const spread = action.type === 'preview-ripple' && action.spread === 'short' ? 'short' : 'wide';
+      const result = { state: { ...state, ripples: ripple(state, at, now, state.leaf, spread) }, cue: 'water' };
       if (action.type === 'preview-ripple') return result;
       return {
         ...result,

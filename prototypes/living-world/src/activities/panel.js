@@ -1,32 +1,46 @@
 import './panel.css';
-import { activityArt } from '../art.js';
+import './alpha-modules.css';
+import { activityArt, lifeCycleArt } from '../art.js';
+import { button, image, pressed } from './controls.js';
+import { changeLifeCycle, frogStages, initialLifeCycle } from './life-cycle.js';
+import { lifeCycleView } from './life-cycle-view.js';
 import {
   baskets, changeActivity, distances, initialActivities, objects, rowFor, rowHasRoom, sortObjects, starterUnits,
 } from './model.js';
+import { changeResearch, initialResearch } from './research.js';
+import { researchView } from './research-view.js';
+import { changeRoute, initialRoute } from './routes.js';
+import { routeArrowTarget, routeView } from './route-view.js';
 
 const kinds = { frog: 'Frog', lily_pad: 'Lily pad', stone: 'Stone' };
-const modes = { ripple: 'Ripples', extend: 'Pattern path', sort: 'Sort baskets', create: 'Make a row' };
+const modes = {
+  ripple: 'Ripples', life: 'Frog life cycle', route: 'Build a route',
+  extend: 'Pattern path', sort: 'Sort baskets', create: 'Make a row',
+};
 const comparison = { near: 'Near', far: 'Far', outside: 'Out of reach' };
 const positions = { near: 55, far: 43, outside: 16 };
 const beat = 470;
 
 const guidance = {
   ripple: ['Try a near and a far ripple. What changes when a ring reaches the leaf?', 'With an adult at a shallow basin, tap the water near and farther from a wide floating lid. Watch what reaches it.'],
+  research: ['Invite a point or gesture before you run a test. Repeat the setup, then change just the distance or model spread. Ask what stayed the same.', 'An adult can set a wide floating lid in a shallow tray of water on a stable surface. Make equally gentle taps at two distances, keeping the same lid and water level. Stay together and empty the tray afterward.'],
+  life: ['Compare the tail and legs in two pictures. Ask what might come next. The slider skips real time, and real development varies.', 'Draw or print large life-cycle pictures and arrange them together. If you visit a pond, watch from a safe path with an adult and leave animals and eggs undisturbed.'],
+  route: ['Point to the next landing. Which way will the game frog go? Try another path around the reeds.', 'Place large paper squares on a table around a drawn obstacle. Move a toy or point to a path. Keep the play on the table.'],
   extend: ['Point to the part that repeats. Try two frog sounds and a lily sound, then see if you can show the same rhythm with objects.', 'Line up large cards or cloths in two shapes. Take turns extending the row or clap a rhythm for each shape.'],
   sort: ['How did you decide what goes together? Try moving the same objects into new groups.', 'With an adult, sort large pictures of pond objects by shape, then try sorting by size.'],
   create: ['Let the child make a row or a sound sequence. Copy their idea, then let them change it.', 'Lay out large picture cards or make a sequence of claps and knee taps. Take turns choosing the next sound.'],
 };
 
-const picture = (kind) => '<img src="' + activityArt[kind] + '" alt="" draggable="false">';
+const picture = (kind) => image(activityArt[kind]);
 const symbol = (name) => '<span class="activity-symbol ' + name + '" aria-hidden="true"></span>';
 const modeSymbols = {
   ripple: symbol('ripple-symbol'),
+  life: '<span class="pattern-symbol" aria-hidden="true">' + image(lifeCycleArt.tadpole) + picture('frog') + '</span>',
+  route: '<span class="pattern-symbol" aria-hidden="true">' + picture('stone') + '→' + picture('lily_pad') + '</span>',
   extend: '<span class="pattern-symbol" aria-hidden="true">' + picture('frog') + picture('lily_pad') + '</span>',
   sort: symbol('basket-symbol'),
   create: symbol('create-symbol'),
 };
-const button = (label, key, attributes = '') =>
-  '<button type="button" class="control" data-key="' + key + '" ' + attributes + '>' + label + '</button>';
 
 function compareRipples(state) {
   const distance = state.distance;
@@ -89,14 +103,12 @@ function sortTray(state) {
     + button('Reset baskets', 'clear-sort', 'data-edit="clear-sort"') + '</div>';
 }
 
-function renderTray(state, mode) {
-  if (mode === 'ripple') return compareRipples(state);
-  if (mode === 'sort') return sortTray(state);
-  return sequenceTray(state, mode);
-}
-
 export function bindActivities({ toggle, root, caregiver, playCue, previewRipple }) {
   let state = initialActivities();
+  let life = initialLifeCycle();
+  let route = initialRoute();
+  let research = initialResearch();
+  let researchOpen = false;
   let mode = 'ripple';
   let playback;
   let silence;
@@ -107,18 +119,31 @@ export function bindActivities({ toggle, root, caregiver, playCue, previewRipple
     + '</nav><div class="activity-tray"></div>';
   const tray = root.querySelector('.activity-tray');
 
+  function renderTray() {
+    if (mode === 'life') return lifeCycleView(life);
+    if (mode === 'route') return routeView(route);
+    if (mode === 'sort') return sortTray(state);
+    if (mode === 'ripple') {
+      return compareRipples(state) + '<div class="alpha-section">'
+        + button('Try an experiment', 'research-toggle', 'data-research-toggle' + pressed(researchOpen))
+        + (researchOpen ? researchView(research) : '') + '</div>';
+    }
+    return sequenceTray(state, mode);
+  }
+
   function render(preferredFocus) {
     const focused = root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     for (const item of root.querySelectorAll('[data-mode]')) {
       item.setAttribute('aria-pressed', String(item.dataset.mode === mode));
     }
-    tray.innerHTML = renderTray(state, mode);
-    caregiver.querySelector('[data-prompt]').textContent = guidance[mode][0];
-    caregiver.querySelector('[data-offline]').textContent = guidance[mode][1];
+    tray.innerHTML = renderTray();
+    const prompt = guidance[mode === 'ripple' && researchOpen ? 'research' : mode];
+    caregiver.querySelector('[data-prompt]').textContent = prompt[0];
+    caregiver.querySelector('[data-offline]').textContent = prompt[1];
     if (preferredFocus || focused) {
       const key = preferredFocus ?? focused;
-      const target = Array.from(root.querySelectorAll('button')).find((item) => item.dataset.key === key && !item.disabled);
-      (target ?? root.querySelector('[data-mode="' + mode + '"]')).focus({ preventScroll: true });
+      const target = Array.from(root.querySelectorAll('[data-key]')).find((item) => item.dataset.key === key && !item.disabled);
+      (target ?? root.querySelector('[data-mode="' + mode + '"]')).focus({ preventScroll: !key.endsWith('-outcome') });
     }
   }
 
@@ -171,6 +196,23 @@ export function bindActivities({ toggle, root, caregiver, playCue, previewRipple
     stop();
     let focus;
     if (action.mode) mode = action.mode;
+    if (action.life) {
+      life = changeLifeCycle(life, { type: action.life, value: action.value });
+      if (action.life === 'reveal') focus = 'life-outcome';
+    }
+    if (action.route && target.getAttribute('aria-disabled') !== 'true') {
+      route = changeRoute(route, {
+        type: action.route, value: ['place', 'reach'].includes(action.route) ? Number(action.value) : action.value,
+      });
+    }
+    if ('researchToggle' in action) researchOpen = !researchOpen;
+    if (action.research) {
+      research = changeResearch(research, { type: action.research, name: action.condition, value: action.value ?? null });
+      if (action.research === 'run') {
+        previewRipple(research.conditions.distance, research.conditions.spread);
+        focus = 'research-outcome';
+      }
+    }
     if (action.distance) {
       state = changeActivity(state, { type: 'ripple', distance: action.distance });
       previewRipple(action.distance);
@@ -187,6 +229,16 @@ export function bindActivities({ toggle, root, caregiver, playCue, previewRipple
   });
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setOpen(false);
+    const cell = event.target.closest('[data-route="place"]');
+    if (!cell || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const next = routeArrowTarget(Number(cell.dataset.value), event.key);
+    root.querySelector('[data-key="route-cell-' + next + '"]')?.focus();
+  });
+  root.addEventListener('change', (event) => {
+    if (!event.target.hasAttribute('data-life-time')) return;
+    life = changeLifeCycle(life, { type: 'stage', value: frogStages[Number(event.target.value)] });
+    render('model-time');
   });
   toggle.addEventListener('click', () => setOpen(root.hidden));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });

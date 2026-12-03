@@ -20,6 +20,8 @@ Open `http://127.0.0.1:4173/` for PixiJS, the provisional Alpha renderer. Open `
 
 **Pond play** opens optional ripple comparisons, pattern rows, sorting baskets and free composition. The [owner walkthrough](OWNER_WALKTHROUGH.md) covers the tray and the caregiver prompts. The activity model is shared by both renderers. The [activity event proposal](ACTIVITY_EVENTS_PROPOSAL.md) tracks the open contract questions in Issue #11.
 
+The tray also includes frog development, a fictional route board and a prediction-and-comparison experiment within Ripples. See the [Alpha module review notes](ALPHA_MODULES_REVIEW.md) for scientific sources and limits on interpretation. The walkthrough documents the separate port 4190 for owner LAN review.
+
 ### Owner-operated phone and tablet preview
 
 On the owner's Ubuntu machine, this checked-in command finds and verifies Node 24 and pnpm 11.25.0 from either the normal shell `PATH` or the existing user-local Codex runtime. It does not install or download a toolchain. After the frozen dependency install, it rebuilds the production bundle and serves it on strict port 4173:

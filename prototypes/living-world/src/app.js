@@ -131,8 +131,8 @@ bindSceneInputs(scene, dispatch, () => state);
 bindActivities({
   toggle: byId('activities-toggle'), root: byId('activities'), caregiver: byId('activity-caregiver'),
   playCue: (kind) => audio.play(kind),
-  previewRipple: (choice) => {
-    if (!state.drag) dispatch({ type: 'preview-ripple', ...rippleSource(state.leaf, world.width, choice) });
+  previewRipple: (choice, spread) => {
+    if (!state.drag) dispatch({ type: 'preview-ripple', ...rippleSource(state.leaf, world.width, choice), spread });
   },
 });
 bindTap(light, () => dispatch({ type: 'toggle-light' }));
