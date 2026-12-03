@@ -1,0 +1,24 @@
+{
+  "label": "Qwen3-Next-80B-A3B-Thinking-Q4_K_M.gguf [bench]",
+  "started_utc": "2026-12-03T06:21:02+00:00",
+  "command": "./bench_llm.sh --inner-bench Qwen3-Next-80B-A3B-Thinking-Q4_K_M.gguf ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/llm/qwen3-next-80b-a3b-thinking-q4_k_m.bench.json",
+  "exit_code": 137,
+  "wall_seconds": 1590.41,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.06,
+    "gpu_mem_peak_gib": 70.42,
+    "gpu_mem_peak_delta_gib": 45.36,
+    "host_mem_available_baseline_gib": 85.62,
+    "host_mem_available_min_gib": 42.93,
+    "host_mem_peak_delta_gib": 42.69,
+    "power_avg_w": 60.4,
+    "power_max_w": 82.0,
+    "power_idle_w": 72.2,
+    "temp_max_c": 61.0,
+    "gpu_busy_avg_pct": 1.9,
+    "n_samples": 6322
+  },
+  "log": "qwen3-next-80b-a3b-thinking-q4_k_m.bench.measure.json.log",
+  "expected_failure": "Hang, not a crash: llama-bench b8651 loaded the 45 GiB model (GPU memory +45 GiB) but produced no result in 26 min with GPU busy ~1-2% and one CPU core at ~94%; stopped manually (exit 137). The same file runs on the newer llama-next build (see qwen3-next-80b-a3b-thinking-q4_k_m.server.json)."
+}

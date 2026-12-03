@@ -1,0 +1,23 @@
+{
+  "label": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf [bench]",
+  "started_utc": "2026-12-03T06:16:46+00:00",
+  "command": "./bench_llm.sh --inner-bench Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/llm/qwen3-30b-a3b-instruct-2507-q4_k_m.bench.json",
+  "exit_code": 0,
+  "wall_seconds": 34.47,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.12,
+    "gpu_mem_peak_gib": 43.23,
+    "gpu_mem_peak_delta_gib": 18.11,
+    "host_mem_available_baseline_gib": 81.4,
+    "host_mem_available_min_gib": 63.19,
+    "host_mem_peak_delta_gib": 18.21,
+    "power_avg_w": 99.6,
+    "power_max_w": 129.1,
+    "power_idle_w": 72.9,
+    "temp_max_c": 89.0,
+    "gpu_busy_avg_pct": 68.6,
+    "n_samples": 139
+  },
+  "log": "qwen3-30b-a3b-instruct-2507-q4_k_m.bench.measure.json.log"
+}

@@ -1,0 +1,100 @@
+{
+  "device": "Radeon 8060S Graphics",
+  "torch": "2.9.1+rocm7.2.4.git39497456",
+  "hip": "7.2.53211-97f5574fe2",
+  "tts": [
+    {
+      "line": 0,
+      "lang": "en",
+      "take": 0,
+      "chars": 79,
+      "seconds": 11.31,
+      "audio_seconds": 5.92,
+      "rtf": 1.91,
+      "sample_rate": 24000,
+      "file": "tts_0_en_t0.wav"
+    },
+    {
+      "line": 0,
+      "lang": "en",
+      "take": 1,
+      "chars": 79,
+      "seconds": 12.06,
+      "audio_seconds": 6.4,
+      "rtf": 1.884,
+      "sample_rate": 24000,
+      "file": "tts_0_en_t1.wav"
+    },
+    {
+      "line": 1,
+      "lang": "en",
+      "take": 0,
+      "chars": 128,
+      "seconds": 16.29,
+      "audio_seconds": 8.64,
+      "rtf": 1.885,
+      "sample_rate": 24000,
+      "file": "tts_1_en_t0.wav"
+    },
+    {
+      "line": 1,
+      "lang": "en",
+      "take": 1,
+      "chars": 128,
+      "seconds": 16.1,
+      "audio_seconds": 8.56,
+      "rtf": 1.88,
+      "sample_rate": 24000,
+      "file": "tts_1_en_t1.wav"
+    },
+    {
+      "line": 2,
+      "lang": "ru",
+      "take": 0,
+      "chars": 78,
+      "seconds": 12.76,
+      "audio_seconds": 6.72,
+      "rtf": 1.899,
+      "sample_rate": 24000,
+      "file": "tts_2_ru_t0.wav"
+    },
+    {
+      "line": 2,
+      "lang": "ru",
+      "take": 1,
+      "chars": 78,
+      "seconds": 14.07,
+      "audio_seconds": 7.52,
+      "rtf": 1.871,
+      "sample_rate": 24000,
+      "file": "tts_2_ru_t1.wav"
+    },
+    {
+      "line": 3,
+      "lang": "ru",
+      "take": 0,
+      "chars": 83,
+      "seconds": 13.57,
+      "audio_seconds": 7.2,
+      "rtf": 1.885,
+      "sample_rate": 24000,
+      "file": "tts_3_ru_t0.wav"
+    },
+    {
+      "line": 3,
+      "lang": "ru",
+      "take": 1,
+      "chars": 83,
+      "seconds": 12.39,
+      "audio_seconds": 6.72,
+      "rtf": 1.843,
+      "sample_rate": 24000,
+      "file": "tts_3_ru_t1.wav"
+    }
+  ],
+  "asr": [],
+  "tts_model": "Qwen3-TTS-12Hz-1.7B-Base (bf16)",
+  "tts_load_seconds": 2.09,
+  "tts_prompt_seconds": 3.23,
+  "tts_peak_torch_gib": 4.72
+}

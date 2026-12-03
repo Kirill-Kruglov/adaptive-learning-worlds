@@ -1,0 +1,1 @@
+comfy_image=comfy-rocm:local sha256:b91a7ff5f4b01f8320d972eb737b020837128ca99e7522a41b84636aeb65d280

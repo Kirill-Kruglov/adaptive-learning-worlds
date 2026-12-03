@@ -1,0 +1,23 @@
+{
+  "label": "ffmpeg hevc_vaapi",
+  "started_utc": "2026-12-03T07:42:16+00:00",
+  "command": "ffmpeg -v error -y -benchmark -vaapi_device /dev/dri/renderD128 -i $WORK/src_1080p.y4m -vf format=nv12,hwupload -c:v hevc_vaapi -qp 22 $WORK/vaapi_hevc.mp4",
+  "exit_code": 0,
+  "wall_seconds": 2.51,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.03,
+    "gpu_mem_peak_gib": 25.08,
+    "gpu_mem_peak_delta_gib": 0.05,
+    "host_mem_available_baseline_gib": 87.83,
+    "host_mem_available_min_gib": 87.75,
+    "host_mem_peak_delta_gib": 0.08,
+    "power_avg_w": 62.5,
+    "power_max_w": 66.1,
+    "power_idle_w": 57.7,
+    "temp_max_c": 58.0,
+    "gpu_busy_avg_pct": 7.1,
+    "n_samples": 12
+  },
+  "log": "hevc_vaapi.measure.json.log"
+}

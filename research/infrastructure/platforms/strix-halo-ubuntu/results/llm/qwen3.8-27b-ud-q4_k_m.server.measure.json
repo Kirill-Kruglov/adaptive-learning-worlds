@@ -1,0 +1,23 @@
+{
+  "label": "Qwen3.8-27B-UD-Q4_K_M.gguf [server]",
+  "started_utc": "2026-12-03T06:50:28+00:00",
+  "command": "./bench_llm.sh --inner-server Qwen3.8-27B-UD-Q4_K_M.gguf ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/llm/qwen3.8-27b-ud-q4_k_m.server.json",
+  "exit_code": 0,
+  "wall_seconds": 145.29,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.13,
+    "gpu_mem_peak_gib": 40.64,
+    "gpu_mem_peak_delta_gib": 15.52,
+    "host_mem_available_baseline_gib": 88.89,
+    "host_mem_available_min_gib": 71.7,
+    "host_mem_peak_delta_gib": 17.19,
+    "power_avg_w": 107.3,
+    "power_max_w": 129.1,
+    "power_idle_w": 70.3,
+    "temp_max_c": 88.0,
+    "gpu_busy_avg_pct": 92.3,
+    "n_samples": 580
+  },
+  "log": "qwen3.8-27b-ud-q4_k_m.server.measure.json.log"
+}
