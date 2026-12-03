@@ -1,7 +1,7 @@
 {
   "label": "comfy image",
   "started_utc": "2026-12-03T06:55:33+00:00",
-  "command": "python3 ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_comfy.py --stage image --comfy-dir $COMFY_DIR --work $WORK --out ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/image --image comfy-rocm:local",
+  "command": "python3 ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_comfy.py --stage image --comfy-dir $COMFY_DIR --work $WORK --out ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/image --image $COMFY_IMAGE",
   "exit_code": 0,
   "wall_seconds": 272.9,
   "sensors": "amdgpu-sysfs",

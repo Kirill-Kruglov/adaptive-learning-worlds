@@ -1,7 +1,7 @@
 {
   "label": "tts+asr (default)",
   "started_utc": "2026-12-03T07:08:29+00:00",
-  "command": "docker run --rm --device /dev/kfd --device /dev/dri --group-add 44 --group-add 992 --security-opt seccomp=unconfined --network none -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 -v $HF_DIR:/hf:ro -v ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts:/s:ro -v $WORK/tts:/out -w /out tts-rocm:local /venv/qwen/bin/python /s/bench_tts.py /out",
+  "command": "docker run --rm --device /dev/kfd --device /dev/dri --group-add 44 --group-add 992 --security-opt seccomp=unconfined --network none -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 -v $HF_DIR:/hf:ro -v ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts:/s:ro -v $WORK/tts:/out -w /out $TTS_IMAGE /venv/qwen/bin/python /s/bench_tts.py /out",
   "exit_code": 1,
   "wall_seconds": 892.68,
   "sensors": "amdgpu-sysfs",

@@ -1,7 +1,7 @@
 # Strix Halo workstation (Ubuntu 24.04, ROCm in Docker): inventory and benchmarks
 
 Issue: [#4](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/4) · Date of measurements: 2026-12-03 ·
-Branch: `infra/strix-halo-ubuntu` · Status: **research input, not a stack decision**
+Status: **research input, not a stack decision**
 
 Legend used throughout: **[M]** = measured on this machine by the scripts in `scripts/` (raw data in
 `results/`); **[T]** = theoretical / vendor specification / derived estimate, not measured here.
@@ -28,12 +28,11 @@ Legend used throughout: **[M]** = measured on this machine by the scripts in `sc
   narration back with **0% WER** (English and Russian) at 4–6× faster than real time (§6) **[M]**.
 - **Gaps:** no music-generation model or tool; no NPU runtime (the NPU device exists but is unused); no
   Vulkan llama.cpp build to compare with ROCm; no host monitoring tools (`amd-smi`/`rocm-smi`).
-- **Storage.** There are two 2 TB NVMe drives. During this study, the unallocated half of the second drive
-  became a 960 GiB `/data` volume. Model weights (396 GiB) now live there, bind-mounted at their old paths.
-  Free space is now **508 GiB on the system drive** (was 113 GiB) and **564 GiB on `/data`** (§2.1) **[M]**.
+- **Storage capacity is sufficient** for further model evaluation: ~508 GiB free on the system volume and
+  ~564 GiB free on a separate model-weights volume **[M]**. At benchmark time only 113 GiB was free; the owner
+  later expanded storage separately from this assignment.
 - **Main risks:** the machine is **shared** (a llama-server holding 25 GiB of GPU memory and other services
-  run permanently); sustained load reaches **88–91 °C** at the ~129 W package limit; the `/data` drive has
-  low write endurance, so it must stay read-mostly.
+  run permanently); sustained load reaches **88–91 °C** at the ~129 W package limit.
 
 ## 2. Machine
 
@@ -49,40 +48,13 @@ Legend used throughout: **[M]** = measured on this machine by the scripts in `sc
 | Package power | `power1_average` idle ~50 W, sustained AI load avg 93–117 W, max ~129–130 W | [M] |
 | Temperature | 76–91 °C max during runs (APU sensor) | [M] |
 | OS / kernel | Ubuntu 24.04.5 LTS, Linux 6.17.0-42 | [M] |
-| Storage | 2 × 2 TB NVMe: system `/` 1.83 TiB (**508 GiB free**), `/data` 960 GiB (**564 GiB free**) | [M] |
+| Storage | system volume 1.83 TiB (~508 GiB free); model-weights volume 960 GiB (~564 GiB free) | [M] |
 
 Full auto-generated inventory: [`results/inventory.md`](results/inventory.md).
 
-### 2.1 Storage
-
-| Drive | Layout | Role | Free (after migration) |
-|---|---|---|---|
-| Samsung SSD 990 PRO 2 TB | EFI 1 GiB, `/boot` 2 GiB, LUKS → LVM → ext4 `/` 1.83 TiB | OS, Docker images/build cache (~370 GB), projects, HF caches, scratch | **508 GiB** |
-| Kingston OM8TAP42048K1 2 TB (OEM; owner reports low write endurance) | EFI, MSR, Windows BitLocker 929 GiB (unused), Recovery 1.3 GiB, **`/data` ext4 960 GiB** | read-mostly model weights | **564 GiB** |
-
-What changed on 2026-12-03, at the owner's request and with the owner running the root steps:
-- **New volume.** The 977 GiB unallocated region on the Kingston became an ext4 partition labelled `data`.
-  It is mounted at `/data` via `/etc/fstab` by label, with `noatime,nofail`.
-- **Weights moved.** `~/models` (20 GGUF files, 338 GiB) and the ComfyUI `models/` tree (58 GiB) were copied
-  to `/data` with `rsync -aHAX`. A full `rsync --checksum` pass then showed the copies identical to the
-  originals, and the originals were deleted.
-- **Old paths kept.** Both directories are **bind-mounted back at their original paths**
-  (`x-systemd.requires-mounts-for=/data`), so existing projects and `docker run -v` commands work unchanged.
-  Docker's recursive bind also exposes the nested `comfy/models` mount inside a container that mounts the
-  parent ComfyUI directory. Both checks passed **[M]**.
-- **Checked after the move [M].** systemd generates `data.mount` and the two bind units, all wanted by
-  `local-fs.target`. The bind units require `data.mount`: if the Kingston is missing at boot, the system
-  still boots (`nofail`) and the bind paths stay empty rather than pointing at wrong data. llama-bench from
-  the new location matches the earlier run (Llama-3.2-3B pp512 2390 vs 2391 tok/s, tg128 69 vs 71 tok/s).
-- **Copy throughput: 1.2–1.6 GB/s sustained** for 425 GB written (Samsung → Kingston), with no write-cache
-  cliff observed **[M]**.
-
-Kept deliberately on the system drive:
-- Docker data and build cache, swap and scratch: these are write-heavy and would wear the low-endurance drive.
-- `~/.cache/huggingface`: it contains a credential file, and `/data` is not encrypted.
-- The 13 GiB TTS/ASR HF cache: it contains root-only files that a non-root copy cannot reproduce.
-
-Wear (`percentage_used`, TB written) could not be read: it needs `nvme-cli` or `smartmontools` plus root.
+Storage was reorganised by the owner after the benchmarks, outside this assignment. Only the resulting
+capacity is reported here. The benchmark numbers were recorded before the change; a spot re-run of
+Llama-3.2-3B from the new volume matched them (pp512 2390 vs 2391 tok/s, tg128 69 vs 71 tok/s) **[M]**.
 
 ## 3. Software inventory and compatibility
 
@@ -90,13 +62,13 @@ Wear (`percentage_used`, TB written) could not be read: it needs `nvme-cli` or `
 
 | Runtime | Where | Version | Works on gfx1151? | Notes |
 |---|---|---|---|---|
-| llama.cpp + llama-bench | image `self-agent-llama-server:latest` | b8651 (d3416a4aa), ROCm 7.2.0 | yes [M] | Cannot load `qwen35`/`qwen35moe` GGUFs (Qwen3.6/3.8): `missing tensor blk.N.ssm_conv1d.weight`. **Hangs** on `qwen3next` (80B): weights load, then 26 min at ~1% GPU busy, so it was stopped. |
-| llama.cpp server (newer) | image `chattest/llama-next:latest` | build 1-8d60873 (Nov 2026), ROCm 7.2.0 | yes [M] | Runs every architecture tested, including qwen3next and qwen35. Ships no `llama-bench`, so these models were measured through the server API. |
+| llama.cpp + llama-bench | local image (`$LLAMA_IMAGE`) | b8651 (d3416a4aa), ROCm 7.2.0 | yes [M] | Cannot load `qwen35`/`qwen35moe` GGUFs (Qwen3.6/3.8): `missing tensor blk.N.ssm_conv1d.weight`. **Hangs** on `qwen3next` (80B): weights load, then 26 min at ~1% GPU busy, so it was stopped. |
+| llama.cpp server (newer) | local image (`$LLAMA_NEXT_IMAGE`) | build 1-8d60873 (Nov 2026), ROCm 7.2.0 | yes [M] | Runs every architecture tested, including qwen3next and qwen35. Ships no `llama-bench`, so these models were measured through the server API. |
 | llama.cpp (old) | `ghcr.io/ggerganov/llama.cpp:server-rocm` | 2024, ROCm 5.6 | not tested | Predates gfx1151 support; obsolete [T]. |
-| PyTorch | images `comfy-rocm:local`, `tts-rocm:local` (base `rocm/pytorch:rocm7.2.4…2.9.1`) | 2.9.1 + ROCm 7.2.4, Python 3.12 | yes [M] | `torch.cuda.is_available()=True`; 91.6 GiB device memory. AOTriton SDPA is experimental (`TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`). No flash-attn. |
+| PyTorch | local images `$COMFY_IMAGE`, `$TTS_IMAGE` (base `rocm/pytorch:rocm7.2.4…2.9.1`) | 2.9.1 + ROCm 7.2.4, Python 3.12 | yes [M] | `torch.cuda.is_available()=True`; 91.6 GiB device memory. AOTriton SDPA is experimental (`TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`). No flash-attn. |
 | ComfyUI | existing checkout (other local project, path omitted) | 0.46.0, commit a2103ae; KJNodes, VideoHelperSuite, WanVideoWrapper | yes [M] | Mounted read-only; outputs redirected to scratch. |
 | MIOpen (inside PyTorch) | same images | ROCm 7.2.4 | yes, but slow by default [M] | Default find mode searches kernels for each new conv shape (§6). |
-| CTranslate2 / faster-whisper | `tts-rocm:local` | 4.9.1 / 1.2.1 | **CPU only** [M] | CTranslate2 has no ROCm backend. |
+| CTranslate2 / faster-whisper | `$TTS_IMAGE` | 4.9.1 / 1.2.1 | **CPU only** [M] | CTranslate2 has no ROCm backend. |
 | Vulkan | host Mesa 25.2.8 RADV ICD | — | driver present; no Vulkan llama.cpp build | Not benchmarked; comparison proposed (§9). |
 | VA-API | host Mesa 25.2.8 | H.264/HEVC/AV1/VP9 encode | yes [M] | See §7. |
 | NPU (XDNA 2) | kernel driver only | — | **no user-space runtime** (no XRT / Ryzen AI SW) | Unused. |
@@ -186,7 +158,7 @@ reviewed project art.
 
 ## 6. Speech [M]
 
-Method: `scripts/bench_tts.py` inside `tts-rocm:local` (driven by `bench_media.sh tts`). TTS uses
+Method: `scripts/bench_tts.py` inside `$TTS_IMAGE` (driven by `bench_media.sh tts`). TTS uses
 Qwen3-TTS-12Hz-1.7B-Base in bf16 on the GPU, ICL voice-clone mode. The reference voice is the public demo
 clip bundled inside the `f5-tts` package. No personal voice data was used. The script synthesises 4
 original pond-narration lines (2 English, 2 Russian), 2 takes each. ASR transcribes every take back and
@@ -210,6 +182,8 @@ in eager PyTorch (no flash-attn, no compiled decoding). This is fine for offline
 30 minutes of compute per 15 minutes of audio, but not for live speech.
 
 Synthesised audio is not committed: it is a clone of a third-party demo voice and serves only as test data.
+**The demo reference voice is benchmark-only.** Its rights for any other use have not been checked, and it
+must not be used for project narration. Production voices need verified rights and recorded consent.
 
 **ASR (round-trip check).**
 
@@ -222,7 +196,7 @@ Every synthesised take was transcribed back exactly, in English and in Russian. 
 output is intelligible and that the round trip works as an automatic gate. It says nothing about prosody
 or child-appropriateness, which still need a human listener.
 
-Compatibility issues found in the existing `tts-rocm:local` image **[M]**:
+Compatibility issues found in the existing TTS image **[M]**:
 1. MIOpen default find mode makes TTS ~8× slower (above); fix with the `MIOPEN_FIND_MODE=FAST` env var.
 2. faster-whisper 1.2.1 cannot decode files with the image's PyAV (`av.open() got an unexpected keyword
    argument 'metadata_errors'`). Workaround: decode with soundfile/librosa and pass arrays (done in the script).
@@ -271,7 +245,7 @@ on the machine, so nothing could be measured. See §9.
   NVMe reads and vary with the cache state.
 - **Licences not audited.** Each model's licence and acceptable-use terms must be checked before outputs
   ship in the product. The same applies to voice cloning: it needs written consent from the voice owner.
-- **Not covered:** Windows / RTX 4060 machine (separate platform directory, pending), NPU, Vulkan,
+- **Not covered:** Windows / RTX 4060 machine (PR #5), NPU, Vulkan,
   embeddings, vision helpers (SAM, BiRefNet, TRELLIS), InfiniteTalk, VoxCPM2.
 
 ## 9. Proposed workflows and additional tools (after the inventory)
@@ -309,15 +283,22 @@ human review, provenance and the facts-versus-fiction separation apply before an
 | 2D animation authoring | Rive or Spine (license cost) vs open tools (Godot, Blender Grease Pencil, Synfig) | Must match the runtime choice in Issue #2. |
 | Image upscaling | an upscaler model for ComfyUI (e.g. Real-ESRGAN family, licence check) | Tablet-resolution assets from 1024² generations. |
 | Host monitoring | `amd-smi` (ROCm host tools) or `nvtop` | Better per-process GPU memory than sysfs totals. |
-| Disk health | `nvme-cli` or `smartmontools` | Track the wear of the low-endurance `/data` drive. Space itself is no longer a constraint: 508 + 564 GiB free (§2.1). New weights go to `/data`. |
 | NPU | AMD XRT + Ryzen AI SW (Linux support is still maturing) | Low-power always-on tasks (ASR, small models); measure before relying on it. |
 
 ## 10. Reproducing
 
 All commands run from the repository root. Nothing is pulled from the network: the images must already
-exist locally. Override any default with the environment variables in `scripts/env.sh`.
+exist locally. Set the image variables and paths described in `scripts/env.sh`. They have no defaults,
+because the study used locally built images; their image IDs are recorded in `results/*/images.txt`.
+
+Study rules (no installs, read-only mounts, privacy checks, [M]/[T] labels) are in the shared
+[infrastructure README](../../README.md).
 
 ```bash
+# Local image tags and asset paths (no defaults; see scripts/env.sh)
+export LLAMA_IMAGE=... LLAMA_NEXT_IMAGE=... COMFY_IMAGE=... TTS_IMAGE=...
+export MODELS_DIR=~/models COMFY_DIR=/path/to/ComfyUI HF_DIR=/path/to/hf-cache WORK=/path/to/scratch
+
 # Inventory (read-only)
 python3 research/infrastructure/common/inventory_linux.py --models ~/models \
   --comfy "$COMFY_DIR" --hf ~/.cache/huggingface "$HF_DIR" > research/infrastructure/platforms/strix-halo-ubuntu/results/inventory.md
@@ -328,7 +309,6 @@ MODE=server research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_ll
 python3 research/infrastructure/common/summarize_llm.py research/infrastructure/platforms/strix-halo-ubuntu/results/llm
 
 # Illustration, animation, speech (both TTS variants), ffmpeg
-export COMFY_DIR=/path/to/ComfyUI HF_DIR=/path/to/hf-cache WORK=/path/to/scratch
 research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_media.sh image video
 TTS_VARIANT=default  research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_media.sh tts
 TTS_VARIANT=fastfind research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_media.sh tts

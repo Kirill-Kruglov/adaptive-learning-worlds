@@ -26,6 +26,7 @@ import subprocess
 
 HOME = os.path.expanduser("~")
 AI_IMAGE_RE = re.compile(r"llama|ollama|comfy|rocm|vllm|whisper|tts|torch|diffus|cuda|lemonade|sglang|kokoro|piper", re.I)
+PUBLIC_REGISTRIES = ("rocm/", "ghcr.io/", "nvcr.io/", "docker.io/", "pytorch/", "ollama/")
 TOOLS = ["docker", "podman", "python3", "node", "ffmpeg", "sox", "blender", "godot", "godot4", "krita", "gimp",
          "inkscape", "convert", "magick", "audacity", "musescore", "mscore", "lmms", "ardour", "fluidsynth",
          "espeak-ng", "piper", "ollama", "llama-server", "llama-cli", "lms", "vllm", "hipcc", "rocminfo",
@@ -107,45 +108,16 @@ def main():
     print(f"| CPU | {cpu.group(1) if cpu else '?'} — {os.cpu_count()} logical CPUs |")
     print(f"| RAM visible to OS | {gib(int(mem.get('MemTotal', 0)) * 1024)} |")
     print(f"| Swap | {gib(int(mem.get('SwapTotal', 0)) * 1024)} |")
-    seen = set()
-    for p in [a.models, a.comfy] + a.hf:
-        if p and os.path.isdir(p) and os.stat(p).st_dev not in seen:
-            seen.add(os.stat(p).st_dev)
-            du = shutil.disk_usage(p)
-            where = f"filesystem holding `{red(p)}`" if p == a.models else "filesystem holding other asset dirs"
-            print(f"| Free disk on {where} | {gib(du.free)} of {gib(du.total)} ({100 * du.used / du.total:.0f}% used) |")
     cmd = " ".join(x for x in read("/proc/cmdline").split() if x.startswith(("amdgpu.", "ttm.", "iommu", "amd_iommu")))
     print(f"| GPU-related kernel params | `{cmd or '(none)'}` |")
 
-    section("Storage devices")
-    # Model, size, partition layout, filesystem and mountpoint only — no serial numbers or UUIDs.
-    # Mountpoints come from the table below (bind mounts of project dirs are omitted on purpose).
-    blk = sh("lsblk -o NAME,SIZE,TYPE,FSTYPE,MODEL -e7 2>/dev/null")
-    print("```\n" + (red(blk) or "(lsblk unavailable)") + "\n```")
-    seen_fs = set()
-    rows = []
-    for line in read("/proc/mounts").splitlines():
-        dev, mnt, fstype, opts = line.split()[:4]
-        if not dev.startswith("/dev/") or fstype in ("squashfs", "vfat") or mnt.startswith(("/snap", "/boot", HOME)):
-            continue
-        try:
-            st = os.statvfs(mnt)
-        except OSError:
-            continue
-        key = (dev, st.f_blocks)
-        if key in seen_fs:
-            continue
-        seen_fs.add(key)
-        total, free = st.f_blocks * st.f_frsize, st.f_bavail * st.f_frsize
-        binds = [m.split()[1] for m in read("/proc/mounts").splitlines()
-                 if m.split()[0] == dev and m.split()[1].startswith(HOME + "/")]
-        note = ("noatime" if "noatime" in opts.split(",") else "")
-        if binds:
-            note += f"{'; ' if note else ''}bind-mounted at {len(binds)} path(s) under ~"
-        rows.append(f"| `{mnt}` | {fstype} | {gib(total)} | {gib(free)} | {note} |")
-    if rows:
-        print("| Mount | FS | Size | Free | Notes |\n|---|---|---|---|---|")
-        print("\n".join(rows))
+    section("Storage (capacity only)")
+    # Free space of the filesystems holding the model files and the system root; no device models,
+    # serials, partition layout or mountpoints of other projects.
+    for label, p in (("system root", "/"), ("model files", a.models)):
+        if os.path.isdir(p):
+            du = shutil.disk_usage(p)
+            print(f"- {label}: {gib(du.free)} free of {gib(du.total)}")
 
     section("GPU / NPU devices")
     print("```")
@@ -204,9 +176,12 @@ def main():
     rows = sh("docker images --format '{{.Repository}}:{{.Tag}}|{{.ID}}|{{.Size}}|{{.CreatedSince}}'").splitlines()
     print("| Image | ID | Size | Created |\n|---|---|---|---|")
     for r in rows:
-        if AI_IMAGE_RE.search(r.split("|")[0]):
-            print("| " + " | ".join(r.split("|")) + " |")
-    print("\n(Images unrelated to AI/media workloads are intentionally omitted.)")
+        name, *rest = r.split("|")
+        if AI_IMAGE_RE.search(name):
+            public = name.startswith(PUBLIC_REGISTRIES)
+            print(f"| {name if public else 'local build (tag withheld)'} | " + " | ".join(rest) + " |")
+    print("\nPublic upstream images are named; locally built images are identified by image ID only. "
+          "Images unrelated to AI/media workloads are omitted.")
 
     section(f"GGUF LLM files in `{red(a.models)}`")
     files = sorted(glob.glob(os.path.join(a.models, "*.gguf")))

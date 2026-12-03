@@ -14,11 +14,14 @@ MODELS_DIR="${MODELS_DIR:-$HOME/models}"          # GGUF LLM files
 COMFY_DIR="${COMFY_DIR:-}"                        # ComfyUI checkout incl. models/ (optional)
 HF_DIR="${HF_DIR:-}"                              # HF cache with TTS/ASR weights (optional)
 
-# Existing container images (built locally before this study; not pulled).
-LLAMA_IMAGE="${LLAMA_IMAGE:-self-agent-llama-server:latest}"   # llama.cpp b8651, ROCm 7.2.0, has llama-bench
-LLAMA_NEXT_IMAGE="${LLAMA_NEXT_IMAGE:-chattest/llama-next:latest}" # newer llama.cpp (server only)
-COMFY_IMAGE="${COMFY_IMAGE:-comfy-rocm:local}"     # PyTorch 2.9.1 + ROCm 7.2.4
-TTS_IMAGE="${TTS_IMAGE:-tts-rocm:local}"           # PyTorch 2.9.1 + ROCm 7.2.4, qwen-tts, faster-whisper
+# Existing container images (built locally before this study; never pulled by these scripts).
+# Set them to local image tags with the described contents; see REPORT.md §3 and §10.
+LLAMA_IMAGE="${LLAMA_IMAGE:-}"            # llama.cpp ROCm build that includes llama-bench (study: b8651, ROCm 7.2.0)
+LLAMA_NEXT_IMAGE="${LLAMA_NEXT_IMAGE:-}"  # newer llama.cpp ROCm llama-server (study: Nov 2026 build)
+COMFY_IMAGE="${COMFY_IMAGE:-}"            # PyTorch 2.9.1 + ROCm 7.2.4 with ComfyUI requirements
+TTS_IMAGE="${TTS_IMAGE:-}"                # PyTorch 2.9.1 + ROCm 7.2.4 with qwen-tts, faster-whisper, f5-tts
+
+require() { for v in "$@"; do [[ -n "${!v}" ]] || { echo "set $v (see REPORT.md §10)" >&2; exit 2; }; done; }
 
 # GPU passthrough for ROCm containers. Numeric GIDs because the image may not
 # define a "render" group. --network none: benchmarks never reach the network.

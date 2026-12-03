@@ -57,8 +57,8 @@ inner_server() {  # $1 model file, $2 output json
 }
 
 case "${1:-}" in
-  --inner-bench) inner_bench "$2" "$3"; exit ;;
-  --inner-server) inner_server "$2" "$3"; exit ;;
+  --inner-bench) require LLAMA_IMAGE; inner_bench "$2" "$3"; exit ;;
+  --inner-server) require LLAMA_NEXT_IMAGE; inner_server "$2" "$3"; exit ;;
 esac
 
 if [[ $# -gt 0 ]]; then

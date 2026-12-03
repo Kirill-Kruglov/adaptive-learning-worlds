@@ -91,13 +91,13 @@ def main() -> int:
         if bad and not d.get("expected_failure"):
             errors.append(f"media: {os.path.relpath(f, plat)} has {len(bad)} failed runs")
 
-    scripts = glob.glob(os.path.join(common, "*.py")) + glob.glob(os.path.join(plat, "scripts", "*.py"))
+    scripts = sorted(set(glob.glob(os.path.join(common, "*.py")) + glob.glob(os.path.join(plat, "scripts", "*.py"))))
     for f in scripts:
         try:
             compile(open(f).read(), f, "exec")
         except SyntaxError as e:
             errors.append(f"script: {os.path.relpath(f, plat)}:{e.lineno}: {e.msg}")
-    for f in glob.glob(os.path.join(common, "*.sh")) + glob.glob(os.path.join(plat, "scripts", "*.sh")):
+    for f in sorted(set(glob.glob(os.path.join(common, "*.sh")) + glob.glob(os.path.join(plat, "scripts", "*.sh")))):
         r = subprocess.run(["bash", "-n", f], capture_output=True, text=True)
         if r.returncode:
             errors.append(f"script: bash -n {os.path.relpath(f, plat)}: {r.stderr.strip()}")

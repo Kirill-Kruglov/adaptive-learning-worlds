@@ -18,7 +18,7 @@ need() { [[ -n "${!1}" && -d "${!1}" ]] || { echo "set $1 to an existing directo
 for st in "${STAGES[@]}"; do
   case "$st" in
     image|video)
-      need COMFY_DIR
+      need COMFY_DIR; require COMFY_IMAGE
       OUT="$RESULTS_DIR/image"; mkdir -p "$OUT"
       echo "comfy_image=$COMFY_IMAGE $(image_id "$COMFY_IMAGE")" > "$OUT/images.txt"
       extra=(); [[ "$st" == video ]] && extra=(--warm-runs "${VIDEO_WARM_RUNS:-1}" --frames "${VIDEO_FRAMES:-33}")
@@ -27,7 +27,7 @@ for st in "${STAGES[@]}"; do
         --out "$OUT" --image "$COMFY_IMAGE" "${extra[@]}" || echo "   $st FAILED"
       ;;
     tts)
-      need HF_DIR
+      need HF_DIR; require TTS_IMAGE
       # TTS_VARIANT=default : MIOpen defaults, no persistent kernel cache (container is --rm)
       # TTS_VARIANT=fastfind: MIOPEN_FIND_MODE=FAST + MIOpen user DB / kernel cache on a scratch volume
       v="${TTS_VARIANT:-default}"

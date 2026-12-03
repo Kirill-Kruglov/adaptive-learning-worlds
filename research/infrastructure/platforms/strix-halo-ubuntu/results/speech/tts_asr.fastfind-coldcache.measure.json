@@ -1,7 +1,7 @@
 {
   "label": "tts+asr (fastfind, empty MIOpen cache)",
   "started_utc": "2026-12-03T07:23:48+00:00",
-  "command": "docker run --rm --device /dev/kfd --device /dev/dri --group-add 44 --group-add 992 --security-opt seccomp=unconfined --network none -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 -e MIOPEN_FIND_MODE=FAST -e MIOPEN_USER_DB_PATH=/miopen -e MIOPEN_CUSTOM_CACHE_DIR=/miopen -v $WORK/miopen:/miopen -v $HF_DIR:/hf:ro -v ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts:/s:ro -v $WORK/tts:/out -w /out tts-rocm:local /venv/qwen/bin/python /s/bench_tts.py /out",
+  "command": "docker run --rm --device /dev/kfd --device /dev/dri --group-add 44 --group-add 992 --security-opt seccomp=unconfined --network none -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 -e MIOPEN_FIND_MODE=FAST -e MIOPEN_USER_DB_PATH=/miopen -e MIOPEN_CUSTOM_CACHE_DIR=/miopen -v $WORK/miopen:/miopen -v $HF_DIR:/hf:ro -v ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts:/s:ro -v $WORK/tts:/out -w /out $TTS_IMAGE /venv/qwen/bin/python /s/bench_tts.py /out",
   "exit_code": 1,
   "wall_seconds": 123.54,
   "sensors": "amdgpu-sysfs",
@@ -20,5 +20,5 @@
     "n_samples": 494
   },
   "log": "tts_asr.fastfind-coldcache.measure.json.log",
-  "expected_failure": "TTS part completed (results in tts_asr.fastfind-coldcache.json). ASR then failed: faster-whisper 1.2.1 calls av.open(metadata_errors=...), rejected by the PyAV version in tts-rocm:local (TypeError). Worked around in bench_tts.py by decoding with soundfile/librosa."
+  "expected_failure": "TTS part completed (results in tts_asr.fastfind-coldcache.json). ASR then failed: faster-whisper 1.2.1 calls av.open(metadata_errors=...), rejected by the PyAV version in $TTS_IMAGE (TypeError). Worked around in bench_tts.py by decoding with soundfile/librosa."
 }

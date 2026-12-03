@@ -1,1 +1,1 @@
-tts_image=tts-rocm:local sha256:7d731b01cf36432b36a5a07e7d722e1d147fef19ae53cd875a8153b91c11be8a
+tts_image=$TTS_IMAGE sha256:7d731b01cf36432b36a5a07e7d722e1d147fef19ae53cd875a8153b91c11be8a

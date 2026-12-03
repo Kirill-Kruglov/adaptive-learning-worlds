@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Speech synthesis + recognition benchmark. Runs INSIDE the existing tts-rocm image.
+"""Speech synthesis + recognition benchmark. Runs INSIDE an existing PyTorch-ROCm image ($TTS_IMAGE).
 
   TTS : Qwen3-TTS-12Hz-1.7B-Base (bf16, ROCm GPU), ICL voice-clone mode.
         Reference voice = the public demo clip shipped inside the f5-tts package

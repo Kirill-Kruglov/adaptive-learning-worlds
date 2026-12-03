@@ -150,7 +150,7 @@ def main() -> int:
     ap.add_argument("--comfy-dir", required=True, help="existing ComfyUI checkout with models/ and custom_nodes/")
     ap.add_argument("--work", required=True, help="scratch dir for inputs/outputs (not committed)")
     ap.add_argument("--out", required=True, help="results dir")
-    ap.add_argument("--image", default=os.environ.get("COMFY_IMAGE", "comfy-rocm:local"))
+    ap.add_argument("--image", default=os.environ.get("COMFY_IMAGE"), required=not os.environ.get("COMFY_IMAGE"))
     ap.add_argument("--port", type=int, default=18188)
     ap.add_argument("--warm-runs", type=int, default=3)
     ap.add_argument("--width", type=int, default=0)
