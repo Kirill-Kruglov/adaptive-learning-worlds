@@ -1,0 +1,122 @@
+{
+  "tool": "Codex built-in ImageGen",
+  "model_version": null,
+  "seed": null,
+  "inference_seconds": null,
+  "peak_memory_bytes": null,
+  "wall_time_note": "Measured from tool invocation to return with Date.now. Parallel dispatch was serialized by the service, so wall times include queueing and are not comparable to model execution timings.",
+  "outputs": [
+    {
+      "id": "a-day",
+      "prompt": "Use case: illustration-story. Create an original full-bleed wide panoramic 16:9 2D video game background environment, without any UI or text. Low bank-level view of a small peaceful pond. The far shore runs horizontally just above the midline (y=45%); a rounded pale willow on the left at x=20%, a gray boulder on the right at x=83%, low rolling hazy forest behind, a cream morning sky. Foreground water from y=50% to the bottom, a calm open expanse, very sparse faint ripples. Include a narrow thin island bank, never a road. Keep center and entire near water open for sprites. No visible frogs, fish, insects, lily pads or near reeds. Wide view with spacious storybook composition all the way to the edges, no margins. Style: gorgeous original naturalist children's nature-book watercolor with transparent pigment blooms, soft cotton paper grain, paint granulation, recognizable wetland flora on the far shore, colors pale celadon, warm cream, desaturated blue-green and muted yellow-green. Small touches of warm light; painterly, softly interesting, believable outdoor scale. No border, no typography, no watermark.",
+      "requested_alpha": false,
+      "reference": null,
+      "wall_seconds": 25.967,
+      "original_file": "exec-6fb03f47-f5cc-4d92-8595-00a8fbe167d6.png",
+      "original_sha256": "d1d671c5102f5e491011f330edcbb140fd0355967dbae71187bb1a2d2e25bf4c",
+      "original_px": [
+        1672,
+        941
+      ],
+      "original_mode": "RGB"
+    },
+    {
+      "id": "a-underwater",
+      "prompt": "Use case: illustration-story. Create one original full-bleed wide panoramic 16:9 underwater game environment background at the same shallow freshwater pond as a nature-book illustration. The water surface is visible as a thin luminous horizontal band across the top fifth, a small willow root silhouette at the far left, a rounded gray submerged boulder on the right. Quiet sunbeams, pale blue-green and celadon wash, a few very small empty suspended particles, a gently rolling tan pebble and silt bed across bottom fifth. Keep central water wide open and quiet for overlay sprites. No fish, frogs, foreground plant clusters, lily pads, interface or text. Beautiful fine original watercolor children's nature-book illustration, pale blue-green washes, granulated green shadows, organic wet edges and fine paper grain. Highly composed quiet freshwater scene, no coral, no marine species, no border.",
+      "requested_alpha": false,
+      "reference": null,
+      "wall_seconds": 47.518,
+      "original_file": "exec-644c23f3-5bcc-444b-b46f-fe0c2b25d756.png",
+      "original_sha256": "1132d2d89447243c6b57bb215010bb841fed7c2597867be8da0b2e108d84021e",
+      "original_px": [
+        1672,
+        941
+      ],
+      "original_mode": "RGB"
+    },
+    {
+      "id": "b-underwater",
+      "prompt": "Use case: stylized-concept. Create one original full-bleed wide panoramic 16:9 underwater environment game background for a beautiful hand-painted 2D interactive freshwater pond. Underwater low camera. The water surface is visible as a thin luminous horizontal band across the top fifth, a softly silhouetted willow root at left, a rounded gray-blue submerged boulder on the right. Dramatic broad rippling turquoise sunbeams, a quietly open expanse of deep teal water, a gently rolling warm ochre and violet pebble and silt bed across bottom fifth. Keep central water wide open and quiet for overlay sprites. A few fine flecks of light. Original expressive hand-painted cel-gouache 2D game art with broad expressive brush marks, deep teal and ultramarine, rich turquoise reflected light, bold clear organic silhouettes and touches of gold. No fish, frogs, foreground plant clusters, coral, interface, frame or text.",
+      "requested_alpha": false,
+      "reference": null,
+      "wall_seconds": 71.928,
+      "original_file": "exec-4a6f9246-43a4-4e4f-a689-871073c18a1f.png",
+      "original_sha256": "6eb4d11f531c6bd5492d18db6faea45f43d5167ce87f12ef371bcb0207e8b73e",
+      "original_px": [
+        1672,
+        941
+      ],
+      "original_mode": "RGB"
+    },
+    {
+      "id": "a-atlas",
+      "prompt": "Use case: illustration-story. Asset type: transparent game-sprite source sheet with actual alpha. One perfectly ordered sheet with exactly 5 columns and 2 rows of equal cells, wide 3:2 or wider. Each sprite is centered in its own cell, never crosses the invisible cell boundaries, clear empty alpha margins on all sides; consistent visual scale across all frog poses. NO lines, text, labels, numbers, scenery, shadows on the ground, or checkerboard pattern. Top row from left to right: (1) naturalistic green pond frog resting, 3/4 view looking screen-left, tucked legs, creamy throat, dark moss-green mottles and golden iris, (2) same green frog crouched lower preparing to leap, (3) same frog stretched in an airborne leap with feet visible, (4) same frog one moment after touching down with both front toes spread and hind legs folding, (5) oblique floating round green water-lily pad with an obvious deep V notch. Bottom row from left to right: (1) a compact clump of tall fresh green cattail reeds with a few golden brown heads, (2) one hovering blue dragonfly from above, four separate translucent wings and a long slender blue abdomen, (3) one side-view small gold-brown freshwater fish facing left, (4) one rooted cluster of long broad aquatic weed strands like pondweed, (5) one golden detached willow leaf with a fine central vein. Use the same muted sage, celadon, warm cream, ochre, and desaturated teal throughout. Exquisite naturalist watercolor painted on fine-grain cold pressed paper, delicate pigment texture confined to the subjects. Original children's nature-book illustration.",
+      "requested_alpha": true,
+      "reference": null,
+      "wall_seconds": 103.874,
+      "original_file": "exec-93d9679a-0f78-4449-b1a4-c844b5674472.png",
+      "original_sha256": "3d28f1e17fdefcdc4fb46e50fd04b64e390c765c005e106b441955dee960db45",
+      "original_px": [
+        1983,
+        793
+      ],
+      "original_mode": "RGBA"
+    },
+    {
+      "id": "b-atlas",
+      "prompt": "Use case: stylized-concept. Asset type: transparent game-sprite source sheet with actual alpha. One perfectly ordered sheet with exactly 5 columns and 2 rows of equal cells, wide 3:2 or wider. Each sprite is centered in its own cell, never crosses the invisible cell boundaries, clear empty alpha margins on all sides; consistent visual scale across all frog poses. NO lines, text, labels, numbers, scenery, shadows on the ground, or checkerboard pattern. Top row from left to right: (1) original expressive pond frog with a broad lime/emerald head, large warm gold eyes, deep teal speckles and pale lemon throat, resting in 3/4 view looking screen-left, (2) same frog compressed down with coiled back legs preparing for a leap, (3) same frog extended in a dynamic airborne leap, knees and toes visible, (4) same frog touching down with spread front toes, folding hind legs and clear squat silhouette, (5) oblique teal-green water-lily pad with a deep V notch. Bottom row from left to right: (1) a compact tall clump of emerald cattail reeds with rust-gold heads, (2) one top-down hovering sparkling cyan dragonfly with four separate translucent wings and a long narrow abdomen, (3) one side-view small warm marigold freshwater fish facing left, (4) one rooted cluster of long broad aquatic weed strands like pondweed, (5) one golden detached willow leaf with a fine central vein. Rich original expressive hand-painted cel gouache 2D game art, chunky organic shapes, teal shadows and amber edge lights, visible subtle brush strokes, clear bold silhouettes, no resemblance to known characters.",
+      "requested_alpha": true,
+      "reference": null,
+      "wall_seconds": 130.417,
+      "original_file": "exec-778cf3c6-f999-48cc-be07-004e7aab7868.png",
+      "original_sha256": "8a9e9fb33f444f92a151ca4e394e29e84716889a24ed83cb3571d60af940f7ee",
+      "original_px": [
+        1983,
+        793
+      ],
+      "original_mode": "RGBA"
+    },
+    {
+      "id": "b-day",
+      "prompt": "Use case: style-transfer. Original hand-painted 2D game environment background. Transfer the reference to a rich expressive cel-gouache style, preserving precisely its wide 16:9 framing, horizontal shoreline at the same height, the signature weeping willow in the left fifth, the rounded boulder in the right fifth, the far wooded hill silhouettes, and the open foreground pond. Clear layered organic silhouettes, warm apricot and golden sky, saturated turquoise water and emerald banks, dappled reflections, soft cobalt shadows, hand-painted broad brushstrokes and atmospheric depth. Give the setting a sense of luminous late-afternoon discovery. Preserve emptiness of the water for interactive sprite overlays. No lily pads, foreground reeds, animal characters, lettering, UI, border, or watermark.",
+      "requested_alpha": false,
+      "reference": "a-day",
+      "wall_seconds": 67.776,
+      "original_file": "exec-523863ea-4fc1-451b-84dc-10639dca0061.png",
+      "original_sha256": "46c87265bc89e50e42f7fe4180c25cdf99bcb7302bdbe10787e80c8b13ec74c9",
+      "original_px": [
+        1672,
+        941
+      ],
+      "original_mode": "RGB"
+    },
+    {
+      "id": "a-night",
+      "prompt": "Use case: lighting-weather. Turn this exact watercolor pond background from day to blue-hour night in the same naturalist children's watercolor style. Preserve the same 16:9 frame, camera, weeping willow silhouette on the left, boulder on the right, shoreline y coordinate, open foreground water, and hill locations. Deep indigo-violet sky wash, cool slate-blue reflections, distinct subtly glowing warm crescent moon in open sky near x=72% y=12%, and a few small stars. Keep the water and banks readable, retain fine warm paper texture and the original drawing. No close foreground vegetation, lily pads, characters, UI, letters or frame.",
+      "requested_alpha": false,
+      "reference": "a-day",
+      "wall_seconds": 36.256,
+      "original_file": "exec-d91b329c-d283-4791-a3ff-d064795ca87d.png",
+      "original_sha256": "16f78dd226045492b0912abeed331312cebb5c90f846c058952f823050348235",
+      "original_px": [
+        1672,
+        941
+      ],
+      "original_mode": "RGB"
+    },
+    {
+      "id": "b-night",
+      "prompt": "Use case: lighting-weather. Change only the time of day of this exact hand-painted 2D game pond background. Preserve the wide 16:9 camera, shoreline at the same height, weeping willow at left, boulder at right, banks, open water, and all hill/tree silhouettes. Deep ultramarine, teal and violet night atmosphere, readable mint-cyan rim highlights on the willow and calm water, a clear golden crescent at x=72% y=12% over the forest, sparse tiny stars and a soft moon reflection. Retain saturated clean hand-painted cel-gouache strokes and warm small accents. Treat all objects as environment only. No lily pads, near reeds, figures, interface, text, frame or watermark.",
+      "requested_alpha": false,
+      "reference": "b-day",
+      "wall_seconds": 34.817,
+      "original_file": "exec-14bfd23a-476b-48ff-9c37-f40ef66c59b6.png",
+      "original_sha256": "dbedc62780770aace764b2caf0fe46c14a84884022f90632056bc7f2e99803b0",
+      "original_px": [
+        1672,
+        941
+      ],
+      "original_mode": "RGB"
+    }
+  ]
+}

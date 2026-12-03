@@ -1,0 +1,21 @@
+.shell { width: min(100% - 28px, 1040px); }
+.top nav { display: flex; gap: 13px; font-size: .87rem; }
+.top a { color: var(--green); display: grid; align-items: center; min-height: 48px; }
+.directions { margin-bottom: 12px; }
+.directions .control { padding-inline: 14px; }
+#status {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: var(--paper);
+  z-index: 1;
+  pointer-events: none;
+}
+.animal-target { width: clamp(48px, 11%, 110px); height: clamp(48px, 11%, 64px); cursor: pointer; }
+details { margin-top: 14px; padding: 0 14px 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+summary { min-height: 48px; padding: 13px 0; cursor: pointer; }
+@media (max-width: 620px) {
+  .directions .control { padding-inline: 8px; }
+  .hint { display: block; }
+}
