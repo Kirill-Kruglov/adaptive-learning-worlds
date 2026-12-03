@@ -1,0 +1,86 @@
+.pond-activities {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--paper);
+}
+.activity-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.activity-actions .control { white-space: normal; }
+.activity-symbol, .distance-symbol { display: inline-block; flex: none; width: 20px; height: 16px; }
+.ripple-symbol { border: 1.5px solid; border-radius: 50%; background: radial-gradient(circle, currentColor 2px, transparent 3px); }
+.pattern-symbol { display: flex; align-items: center; gap: 2px; }
+.pattern-symbol img { width: 15px; height: 17px; object-fit: contain; }
+.basket-symbol { border: 2px solid; border-radius: 3px 3px 7px 7px; background: repeating-linear-gradient(0deg, transparent 0 3px, currentColor 3px 4px, transparent 4px 6px); }
+.create-symbol { background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat; }
+.distance-symbol {
+  background: radial-gradient(circle at var(--source) 55%, currentColor 1.5px, transparent 2px),
+    radial-gradient(ellipse at 88% 53%, #aa8e36 3px, transparent 4px);
+  border-bottom: 1px solid currentColor;
+}
+.play-symbol { width: 13px; height: 13px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[data-play][aria-pressed="true"] .play-symbol { clip-path: inset(1px); }
+.activity-tray { margin-top: 10px; }
+.activity-prompts { margin-top: 12px; }
+.activity-tray img { display: block; width: 36px; height: 33px; object-fit: contain; pointer-events: none; }
+.activity-tray [data-add], .activity-tray [data-object], .starter-options .control { padding: 4px 6px; }
+.starter-options img { width: 25px; height: 27px; }
+.sequence-row {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 49px;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: 10px;
+  background: #e9eee1;
+}
+.sequence-row li {
+  display: grid;
+  width: 45px;
+  height: 39px;
+  place-items: center;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+.sequence-row [data-playing] { border-color: #315a46; background: #f9edbe; }
+.sequence-row .empty-slot { border: 1px dashed #718771; color: #42604b; font-size: 1.25rem; }
+.baskets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-block: 10px; }
+.basket { display: flex; flex-direction: column; gap: 5px; padding: 5px; border: 1px solid #cfc4a5; border-radius: 10px; background: #f2ead5; }
+.basket-objects { display: flex; flex: 1; flex-wrap: wrap; gap: 3px; min-height: 48px; align-content: flex-start; }
+.basket .control { white-space: normal; }
+.activity-tray [data-size="small"] img { width: 24px; height: 24px; }
+.sort-tray { min-height: 48px; }
+.comparison-water {
+  position: relative;
+  max-width: 460px;
+  height: 70px;
+  margin: 0 0 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #adcfc0;
+}
+.comparison-leaf {
+  position: absolute;
+  left: 65%;
+  top: 50%;
+  width: 30px;
+  height: 17px;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  border: 2px solid #6d672f;
+  border-radius: 72% 18%;
+  background: #dcc465;
+}
+.comparison-water[data-contact="reach"] .comparison-leaf { outline: 2px solid #274537; outline-offset: 4px; }
+.comparison-source {
+  position: absolute;
+  inset: 50% auto auto var(--source);
+  width: 48%;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #315a46;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #315a46 3px, transparent 4px);
+}

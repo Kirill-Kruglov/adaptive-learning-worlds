@@ -18,6 +18,8 @@ pnpm run preview
 
 Open `http://127.0.0.1:4173/` for PixiJS, the provisional Alpha renderer. Open `http://127.0.0.1:4173/?engine=phaser` for the Phaser comparison. `pnpm run dev` runs a development server without offline caching. Use a WebGL-capable browser at the root of a dedicated local origin.
 
+**Pond play** opens optional ripple comparisons, pattern rows, sorting baskets and free composition. The [owner walkthrough](OWNER_WALKTHROUGH.md) covers the tray and the caregiver prompts. The activity model is shared by both renderers. The [activity event proposal](ACTIVITY_EVENTS_PROPOSAL.md) tracks the open contract questions in Issue #11.
+
 ### Owner-operated phone and tablet preview
 
 On the owner's Ubuntu machine, this checked-in command finds and verifies Node 24 and pnpm 11.25.0 from either the normal shell `PATH` or the existing user-local Codex runtime. It does not install or download a toolchain. After the frozen dependency install, it rebuilds the production bundle and serves it on strict port 4173:
@@ -51,6 +53,8 @@ pnpm run test:browser
 pnpm run measure
 pnpm run capture
 ```
+
+Vite allows one preview per checkout. Use a separate checkout for browser verification while the owner reviews the preview. Set `POND_TEST_PORT` to an unused port if another checkout is using 4173. In PowerShell, use `$env:POND_TEST_PORT = '4185'`.
 
 The browser suite exercises both variants with mouse, keyboard, emulated landscape touch and offline reload, including the [cross-review regressions](REVIEW_RESOLUTION.md). Metrics go to `test-results/`. `capture` writes the two screenshots above. `POND_SOFTWARE_GL=1` is an optional Chromium fallback for machines without usable hardware WebGL. Report that setting if used.
 

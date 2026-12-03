@@ -2,14 +2,21 @@ export const narration = {
   language: 'en-US',
   spokenPrompt: 'Tap the frog, or tap the water. You can move the golden leaf.',
   waterModel: {
-    animated: 'Tap the water and watch the rings spread outward. The pond shows a simplified example of ripples.',
-    reduced: 'Tap the water. A still ring marks where a ripple begins. In real water, ripples can spread outward.',
+    animated: 'Tap the water and watch the rings spread outward. A ring can reach the leaf and make it bob in this simplified model.',
+    reduced: 'Tap the water. A still ring marks where a ripple begins and its reach in this simplified model.',
   },
   story: 'Imagine the frog is greeting the moon. What might it say?',
   audioNote: 'The frog sound is a short synthetic placeholder.',
 };
 
 export const waterModelPrompt = (reduced) => reduced ? narration.waterModel.reduced : narration.waterModel.animated;
+
+const tones = {
+  frog: { wave: 'triangle', start: 150, end: 78, seconds: 0.22 },
+  water: { wave: 'sine', start: 430, end: 190, seconds: 0.13 },
+  lily_pad: { wave: 'sine', start: 580, end: 510, seconds: 0.20 },
+  stone: { wave: 'triangle', start: 310, end: 205, seconds: 0.08 },
+};
 
 export function createAudio() {
   let context;
@@ -39,16 +46,17 @@ export function createAudio() {
       }
     },
     play(cue) {
-      if (!enabled || context?.state !== 'running') return;
+      const tone = tones[cue];
+      if (!tone || !enabled || context?.state !== 'running') return;
       cueOscillator?.stop();
       const oscillator = context.createOscillator();
       cueOscillator = oscillator;
       const level = context.createGain();
       const now = context.currentTime;
-      const end = now + (cue === 'frog' ? 0.22 : 0.13);
-      oscillator.type = cue === 'frog' ? 'triangle' : 'sine';
-      oscillator.frequency.setValueAtTime(cue === 'frog' ? 150 : 430, now);
-      oscillator.frequency.exponentialRampToValueAtTime(cue === 'frog' ? 78 : 190, end);
+      const end = now + tone.seconds;
+      oscillator.type = tone.wave;
+      oscillator.frequency.setValueAtTime(tone.start, now);
+      oscillator.frequency.exponentialRampToValueAtTime(tone.end, end);
       level.gain.setValueAtTime(0.001, now);
       level.gain.exponentialRampToValueAtTime(0.7, now + 0.02);
       level.gain.exponentialRampToValueAtTime(0.001, end);
@@ -61,6 +69,7 @@ export function createAudio() {
       };
       oscillator.start(now);
       oscillator.stop(end);
+      return () => { if (cueOscillator === oscillator) oscillator.stop(); };
     },
     speak() {
       if (!enabled || !speech) return false;

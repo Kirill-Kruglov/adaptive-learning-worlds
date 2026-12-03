@@ -82,13 +82,25 @@ const ring = svg(128, 62, `
 const glow = svg(154, 112, `
   <ellipse cx="77" cy="58" rx="73" ry="49" fill="none" stroke="#ffedb2" stroke-width="4" stroke-dasharray="7 7"/>
 `);
+const leafContact = svg(123, 66, `
+  <ellipse cx="61" cy="34" rx="58" ry="28" fill="none" stroke="#fff0b7" stroke-width="4" stroke-dasharray="7 7"/>
+`);
+const stone = svg(92, 64, `
+  <path d="M8 43q7-25 26-30 19-8 35 8 10 6 15 25-2 9-19 9H28Q11 55 8 43Z"
+    fill="#aaa899" stroke="#514f4b" stroke-width="4"/>
+  <path d="M24 34q11-14 26-12" fill="none" stroke="#dfd8bc" stroke-width="4" stroke-linecap="round"/>
+`);
 
-export const illustrations = { day: backdrop(false), night: backdrop(true), lily, leaf, frog, ring, 'frog-glow': glow };
+const imageSource = (source) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+export const activityArt = { frog: imageSource(frog), lily_pad: imageSource(lily), stone: imageSource(stone) };
+export const illustrations = {
+  day: backdrop(false), night: backdrop(true), lily, leaf, frog, ring, 'frog-glow': glow, 'leaf-contact': leafContact,
+};
 
 export async function loadIllustrations() {
   const entries = await Promise.all(Object.entries(illustrations).map(async ([name, source]) => {
     const image = new Image();
-    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+    image.src = imageSource(source);
     await image.decode();
     return [name, image];
   }));

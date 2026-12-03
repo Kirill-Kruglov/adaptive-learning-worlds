@@ -6,6 +6,8 @@ import { createAudio, narration, waterModelPrompt } from './narration.js';
 import { icons } from './icons.js';
 import { bindSceneInputs, bindTap } from './input.js';
 import { prepareOffline } from './offline.js';
+import { bindActivities } from './activities/panel.js';
+import { rippleSource } from './activities/model.js';
 
 const query = new URLSearchParams(location.search);
 const engine = query.get('engine') === 'phaser' ? 'phaser' : 'pixi';
@@ -44,16 +46,24 @@ document.querySelector('#app').innerHTML = `
           <button id="light" class="control" aria-pressed="false" disabled>Night</button>
           <button id="sound" class="control" aria-pressed="false" disabled>Sound</button>
           <button id="motion" class="control" aria-pressed="false" disabled>Reduce motion</button>
+          <button id="activities-toggle" class="control" aria-expanded="false" aria-controls="activities">
+            ${icons.pond}<span>Pond play</span>
+          </button>
         </div>
         <p class="hint">${icons.leaf}<span>Tap the frog. Drag the leaf.</span></p>
       </div>
     </section>
+    <section id="activities" class="pond-activities" hidden aria-label="Pond play"></section>
     <p id="leaf-help" class="visually-hidden">Drag the leaf, or use the arrow keys while focused.</p>
     <aside id="caregiver" hidden aria-labelledby="caregiver-title">
       <h2 id="caregiver-title">Explore together</h2>
       <div class="prompts">
         <div><h3>Water model</h3><p id="water-model-prompt"></p></div>
         <div><h3>Make-believe</h3><p>${narration.story}</p></div>
+      </div>
+      <div id="activity-caregiver" class="prompts activity-prompts">
+        <div><h3>Pond play prompt</h3><p data-prompt></p></div>
+        <div><h3>Try away from the screen</h3><p data-offline></p></div>
       </div>
       <p class="note">${narration.audioNote} Export the in-memory observation fixture for adult testing.</p>
       <div class="buttons">
@@ -118,6 +128,13 @@ syncControls();
 positionTarget(byId('frog-target'), frog);
 positionTarget(leafTarget, state.leaf);
 bindSceneInputs(scene, dispatch, () => state);
+bindActivities({
+  toggle: byId('activities-toggle'), root: byId('activities'), caregiver: byId('activity-caregiver'),
+  playCue: (kind) => audio.play(kind),
+  previewRipple: (choice) => {
+    if (!state.drag) dispatch({ type: 'preview-ripple', ...rippleSource(state.leaf, world.width, choice) });
+  },
+});
 bindTap(light, () => dispatch({ type: 'toggle-light' }));
 bindTap(sound, () => dispatch({ type: 'toggle-sound' }));
 bindTap(motion, () => {
