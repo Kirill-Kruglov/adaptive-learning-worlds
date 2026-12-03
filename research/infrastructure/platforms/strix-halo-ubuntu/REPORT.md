@@ -28,9 +28,12 @@ Legend used throughout: **[M]** = measured on this machine by the scripts in `sc
   narration back with **0% WER** (English and Russian) at 4–6× faster than real time (§6) **[M]**.
 - **Gaps:** no music-generation model or tool; no NPU runtime (the NPU device exists but is unused); no
   Vulkan llama.cpp build to compare with ROCm; no host monitoring tools (`amd-smi`/`rocm-smi`).
-- **Main risks:** only **115 GiB free disk** (89% used); the machine is **shared** (a llama-server holding
-  25 GiB of GPU memory and other services run permanently); sustained load reaches **88–91 °C** at the
-  ~129 W package limit.
+- **Storage.** There are two 2 TB NVMe drives. During this study, the unallocated half of the second drive
+  became a 960 GiB `/data` volume. Model weights (396 GiB) now live there, bind-mounted at their old paths.
+  Free space is now **508 GiB on the system drive** (was 113 GiB) and **564 GiB on `/data`** (§2.1) **[M]**.
+- **Main risks:** the machine is **shared** (a llama-server holding 25 GiB of GPU memory and other services
+  run permanently); sustained load reaches **88–91 °C** at the ~129 W package limit; the `/data` drive has
+  low write endurance, so it must stay read-mostly.
 
 ## 2. Machine
 
@@ -46,9 +49,40 @@ Legend used throughout: **[M]** = measured on this machine by the scripts in `sc
 | Package power | `power1_average` idle ~50 W, sustained AI load avg 93–117 W, max ~129–130 W | [M] |
 | Temperature | 76–91 °C max during runs (APU sensor) | [M] |
 | OS / kernel | Ubuntu 24.04.5 LTS, Linux 6.17.0-42 | [M] |
-| Disk | 1.83 TiB volume, **115 GiB free** | [M] |
+| Storage | 2 × 2 TB NVMe: system `/` 1.83 TiB (**508 GiB free**), `/data` 960 GiB (**564 GiB free**) | [M] |
 
 Full auto-generated inventory: [`results/inventory.md`](results/inventory.md).
+
+### 2.1 Storage
+
+| Drive | Layout | Role | Free (after migration) |
+|---|---|---|---|
+| Samsung SSD 990 PRO 2 TB | EFI 1 GiB, `/boot` 2 GiB, LUKS → LVM → ext4 `/` 1.83 TiB | OS, Docker images/build cache (~370 GB), projects, HF caches, scratch | **508 GiB** |
+| Kingston OM8TAP42048K1 2 TB (OEM; owner reports low write endurance) | EFI, MSR, Windows BitLocker 929 GiB (unused), Recovery 1.3 GiB, **`/data` ext4 960 GiB** | read-mostly model weights | **564 GiB** |
+
+What changed on 2026-12-03, at the owner's request and with the owner running the root steps:
+- **New volume.** The 977 GiB unallocated region on the Kingston became an ext4 partition labelled `data`.
+  It is mounted at `/data` via `/etc/fstab` by label, with `noatime,nofail`.
+- **Weights moved.** `~/models` (20 GGUF files, 338 GiB) and the ComfyUI `models/` tree (58 GiB) were copied
+  to `/data` with `rsync -aHAX`. A full `rsync --checksum` pass then showed the copies identical to the
+  originals, and the originals were deleted.
+- **Old paths kept.** Both directories are **bind-mounted back at their original paths**
+  (`x-systemd.requires-mounts-for=/data`), so existing projects and `docker run -v` commands work unchanged.
+  Docker's recursive bind also exposes the nested `comfy/models` mount inside a container that mounts the
+  parent ComfyUI directory. Both checks passed **[M]**.
+- **Checked after the move [M].** systemd generates `data.mount` and the two bind units, all wanted by
+  `local-fs.target`. The bind units require `data.mount`: if the Kingston is missing at boot, the system
+  still boots (`nofail`) and the bind paths stay empty rather than pointing at wrong data. llama-bench from
+  the new location matches the earlier run (Llama-3.2-3B pp512 2390 vs 2391 tok/s, tg128 69 vs 71 tok/s).
+- **Copy throughput: 1.2–1.6 GB/s sustained** for 425 GB written (Samsung → Kingston), with no write-cache
+  cliff observed **[M]**.
+
+Kept deliberately on the system drive:
+- Docker data and build cache, swap and scratch: these are write-heavy and would wear the low-endurance drive.
+- `~/.cache/huggingface`: it contains a credential file, and `/data` is not encrypted.
+- The 13 GiB TTS/ASR HF cache: it contains root-only files that a non-root copy cannot reproduce.
+
+Wear (`percentage_used`, TB written) could not be read: it needs `nvme-cli` or `smartmontools` plus root.
 
 ## 3. Software inventory and compatibility
 
@@ -275,7 +309,7 @@ human review, provenance and the facts-versus-fiction separation apply before an
 | 2D animation authoring | Rive or Spine (license cost) vs open tools (Godot, Blender Grease Pencil, Synfig) | Must match the runtime choice in Issue #2. |
 | Image upscaling | an upscaler model for ComfyUI (e.g. Real-ESRGAN family, licence check) | Tablet-resolution assets from 1024² generations. |
 | Host monitoring | `amd-smi` (ROCm host tools) or `nvtop` | Better per-process GPU memory than sysfs totals. |
-| Disk | free space or add storage before new weights | Only 115 GiB free; one video model plus encoders is ~25 GiB. |
+| Disk health | `nvme-cli` or `smartmontools` | Track the wear of the low-endurance `/data` drive. Space itself is no longer a constraint: 508 + 564 GiB free (§2.1). New weights go to `/data`. |
 | NPU | AMD XRT + Ryzen AI SW (Linux support is still maturing) | Low-power always-on tasks (ASR, small models); measure before relying on it. |
 
 ## 10. Reproducing

@@ -112,10 +112,40 @@ def main():
         if p and os.path.isdir(p) and os.stat(p).st_dev not in seen:
             seen.add(os.stat(p).st_dev)
             du = shutil.disk_usage(p)
-            where = f"`{red(p)}`" if p == a.models else "model/cache filesystem"
-            print(f"| Free disk at {where} | {gib(du.free)} of {gib(du.total)} ({100 * du.used / du.total:.0f}% used) |")
+            where = f"filesystem holding `{red(p)}`" if p == a.models else "filesystem holding other asset dirs"
+            print(f"| Free disk on {where} | {gib(du.free)} of {gib(du.total)} ({100 * du.used / du.total:.0f}% used) |")
     cmd = " ".join(x for x in read("/proc/cmdline").split() if x.startswith(("amdgpu.", "ttm.", "iommu", "amd_iommu")))
     print(f"| GPU-related kernel params | `{cmd or '(none)'}` |")
+
+    section("Storage devices")
+    # Model, size, partition layout, filesystem and mountpoint only — no serial numbers or UUIDs.
+    # Mountpoints come from the table below (bind mounts of project dirs are omitted on purpose).
+    blk = sh("lsblk -o NAME,SIZE,TYPE,FSTYPE,MODEL -e7 2>/dev/null")
+    print("```\n" + (red(blk) or "(lsblk unavailable)") + "\n```")
+    seen_fs = set()
+    rows = []
+    for line in read("/proc/mounts").splitlines():
+        dev, mnt, fstype, opts = line.split()[:4]
+        if not dev.startswith("/dev/") or fstype in ("squashfs", "vfat") or mnt.startswith(("/snap", "/boot", HOME)):
+            continue
+        try:
+            st = os.statvfs(mnt)
+        except OSError:
+            continue
+        key = (dev, st.f_blocks)
+        if key in seen_fs:
+            continue
+        seen_fs.add(key)
+        total, free = st.f_blocks * st.f_frsize, st.f_bavail * st.f_frsize
+        binds = [m.split()[1] for m in read("/proc/mounts").splitlines()
+                 if m.split()[0] == dev and m.split()[1].startswith(HOME + "/")]
+        note = ("noatime" if "noatime" in opts.split(",") else "")
+        if binds:
+            note += f"{'; ' if note else ''}bind-mounted at {len(binds)} path(s) under ~"
+        rows.append(f"| `{mnt}` | {fstype} | {gib(total)} | {gib(free)} | {note} |")
+    if rows:
+        print("| Mount | FS | Size | Free | Notes |\n|---|---|---|---|---|")
+        print("\n".join(rows))
 
     section("GPU / NPU devices")
     print("```")
