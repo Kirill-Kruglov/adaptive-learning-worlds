@@ -8,10 +8,14 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:world": "vite build world-first",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "preview:world": "vite preview world-first --host 127.0.0.1 --port 4210 --strictPort",
     "start:lan": "node scripts/start-lan.mjs",
     "test": "node --test tests/state.test.js tests/lan-host.test.js",
     "test:browser": "playwright test interaction.spec.js review-regressions.spec.js",
+    "test:world": "node --test world-first/tests/world.test.js",
+    "test:world:browser": "playwright test --config playwright.world.config.js",
     "measure": "playwright test measure.spec.js",
     "capture": "playwright test capture.spec.js"
   },
