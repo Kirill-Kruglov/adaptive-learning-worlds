@@ -1,0 +1,225 @@
+{
+  "bert_cuda": {
+    "workload": "bert",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.7.0+cu128",
+    "cuda_build": "12.8",
+    "hip_build": null,
+    "threads": 4,
+    "iterations_per_repeat": 20,
+    "model_load_s": 37.046,
+    "warmup_s": 0.6723,
+    "repeat_s": [
+      0.4629,
+      0.1626,
+      0.18
+    ],
+    "median_s_per_iteration": 0.009,
+    "median_units_per_s": 3555.11,
+    "unit": "input token slots",
+    "peak_host_working_set_mib": 1454.25,
+    "peak_torch_gpu_memory": {
+      "allocated_mib": 437.23,
+      "reserved_mib": 474.0
+    }
+  },
+  "bert_cpu": {
+    "workload": "bert",
+    "device": "cpu",
+    "torch": "2.7.0+cu128",
+    "cuda_build": "12.8",
+    "hip_build": null,
+    "threads": 4,
+    "iterations_per_repeat": 20,
+    "model_load_s": 13.6653,
+    "warmup_s": 0.144,
+    "repeat_s": [
+      0.8224,
+      0.871,
+      0.8193
+    ],
+    "median_s_per_iteration": 0.0411,
+    "median_units_per_s": 778.17,
+    "unit": "input token slots",
+    "peak_host_working_set_mib": 1347.71,
+    "peak_torch_gpu_memory": null
+  },
+  "alexnet_cuda": {
+    "workload": "alexnet",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.7.0+cu128",
+    "cuda_build": "12.8",
+    "hip_build": null,
+    "threads": 4,
+    "iterations_per_repeat": 100,
+    "model_load_s": 3.7198,
+    "warmup_s": 0.4036,
+    "repeat_s": [
+      0.1686,
+      0.1459,
+      0.1412
+    ],
+    "median_s_per_iteration": 0.0015,
+    "median_units_per_s": 685.25,
+    "unit": "images",
+    "peak_host_working_set_mib": 1366.6,
+    "peak_torch_gpu_memory": {
+      "allocated_mib": 248.0,
+      "reserved_mib": 266.0
+    }
+  },
+  "h264_cpu": {
+    "workload": "h264-cpu",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "unit": "frames",
+    "median_seconds": 2.426,
+    "median_units_per_s": 123.66,
+    "trials": [
+      {
+        "seconds": 2.413,
+        "units_per_s": 124.33,
+        "peak_host_working_set_mib": 329.58,
+        "device_vram_baseline_mib": null,
+        "device_vram_sampled_peak_mib": null,
+        "device_vram_sample_count": 0
+      },
+      {
+        "seconds": 2.432,
+        "units_per_s": 123.36,
+        "peak_host_working_set_mib": 329.58,
+        "device_vram_baseline_mib": null,
+        "device_vram_sampled_peak_mib": null,
+        "device_vram_sample_count": 0
+      },
+      {
+        "seconds": 2.426,
+        "units_per_s": 123.66,
+        "peak_host_working_set_mib": 329.53,
+        "device_vram_baseline_mib": null,
+        "device_vram_sampled_peak_mib": null,
+        "device_vram_sample_count": 0
+      }
+    ]
+  },
+  "h264_nvenc": {
+    "workload": "h264-nvenc",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "unit": "frames",
+    "median_seconds": 0.719,
+    "median_units_per_s": 417.25,
+    "trials": [
+      {
+        "seconds": 0.794,
+        "units_per_s": 377.83,
+        "peak_host_working_set_mib": 544.25,
+        "device_vram_baseline_mib": 0,
+        "device_vram_sampled_peak_mib": 192,
+        "device_vram_sample_count": 6
+      },
+      {
+        "seconds": 0.719,
+        "units_per_s": 417.25,
+        "peak_host_working_set_mib": 542.61,
+        "device_vram_baseline_mib": 0,
+        "device_vram_sampled_peak_mib": 192,
+        "device_vram_sample_count": 5
+      },
+      {
+        "seconds": 0.714,
+        "units_per_s": 420.17,
+        "peak_host_working_set_mib": 543.78,
+        "device_vram_baseline_mib": 0,
+        "device_vram_sampled_peak_mib": 192,
+        "device_vram_sample_count": 5
+      }
+    ]
+  },
+  "opus": {
+    "workload": "opus",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "unit": "audio seconds",
+    "median_seconds": 0.118,
+    "median_units_per_s": 254.24,
+    "trials": [
+      {
+        "seconds": 0.118,
+        "units_per_s": 254.24,
+        "peak_host_working_set_mib": 21.28,
+        "device_vram_baseline_mib": null,
+        "device_vram_sampled_peak_mib": null,
+        "device_vram_sample_count": 0
+      },
+      {
+        "seconds": 0.119,
+        "units_per_s": 252.1,
+        "peak_host_working_set_mib": 21.28,
+        "device_vram_baseline_mib": null,
+        "device_vram_sampled_peak_mib": null,
+        "device_vram_sample_count": 0
+      },
+      {
+        "seconds": 0.117,
+        "units_per_s": 256.41,
+        "peak_host_working_set_mib": 21.32,
+        "device_vram_baseline_mib": null,
+        "device_vram_sampled_peak_mib": null,
+        "device_vram_sample_count": 0
+      }
+    ]
+  },
+  "diffusion_cuda": {
+    "workload": "diffusion",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.7.0+cu128",
+    "cuda_build": "12.8",
+    "hip_build": null,
+    "threads": 4,
+    "iterations_per_repeat": 1,
+    "model_load_s": 22.6989,
+    "warmup_s": 4.099,
+    "repeat_s": [
+      2.6632,
+      2.5876,
+      2.6568
+    ],
+    "median_s_per_iteration": 2.6568,
+    "median_units_per_s": 0.38,
+    "unit": "images",
+    "peak_host_working_set_mib": 6388.46,
+    "peak_torch_gpu_memory": {
+      "allocated_mib": 2675.38,
+      "reserved_mib": 3248.0
+    }
+  },
+  "windows_speech": {
+    "workload": "windows-speech",
+    "voice": "Microsoft Zira Desktop",
+    "culture": "en-US",
+    "sample_rate_hz": 22050,
+    "warmup": {
+      "wall_seconds": 0.0280641,
+      "audio_seconds": 6.748571428571428,
+      "audio_seconds_per_wall_second": 240.46990384767113
+    },
+    "median_seconds": 0.0226621,
+    "median_audio_seconds_per_wall_second": 297.79108858276277,
+    "peak_host_working_set_mib": 124.82,
+    "trials": [
+      {
+        "wall_seconds": 0.0226621,
+        "audio_seconds": 6.748571428571428,
+        "audio_seconds_per_wall_second": 297.79108858276277
+      },
+      {
+        "wall_seconds": 0.021417,
+        "audio_seconds": 6.748571428571428,
+        "audio_seconds_per_wall_second": 315.1034892175108
+      },
+      {
+        "wall_seconds": 0.0294194,
+        "audio_seconds": 6.748571428571428,
+        "audio_seconds_per_wall_second": 229.39187843978561
+      }
+    ]
+  }
+}
