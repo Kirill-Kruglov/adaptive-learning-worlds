@@ -2,7 +2,7 @@ import './style.css';
 import { loadIllustrations } from './art.js';
 import { createRecorder, frog, initialState, transition, world } from './state.js';
 import { projectFrame } from './presentation.js';
-import { createAudio, narration } from './narration.js';
+import { createAudio, narration, waterModelPrompt } from './narration.js';
 import { icons } from './icons.js';
 import { bindSceneInputs, bindTap } from './input.js';
 import { prepareOffline } from './offline.js';
@@ -41,9 +41,9 @@ document.querySelector('#app').innerHTML = `
       </div>
       <div class="controls">
         <div class="buttons" role="group" aria-label="Pond controls">
-          <button id="light" class="control" aria-label="Night" aria-pressed="false" disabled></button>
-          <button id="sound" class="control" aria-label="Sound" aria-pressed="false" disabled></button>
-          <button id="motion" class="control" aria-label="Reduced motion" aria-pressed="false" disabled></button>
+          <button id="light" class="control" aria-pressed="false" disabled>Night</button>
+          <button id="sound" class="control" aria-pressed="false" disabled>Sound</button>
+          <button id="motion" class="control" aria-pressed="false" disabled>Reduce motion</button>
         </div>
         <p class="hint">${icons.leaf}<span>Tap the frog. Drag the leaf.</span></p>
       </div>
@@ -52,7 +52,7 @@ document.querySelector('#app').innerHTML = `
     <aside id="caregiver" hidden aria-labelledby="caregiver-title">
       <h2 id="caregiver-title">Explore together</h2>
       <div class="prompts">
-        <div><h3>Water model</h3><p>${narration.model}</p></div>
+        <div><h3>Water model</h3><p id="water-model-prompt"></p></div>
         <div><h3>Make-believe</h3><p>${narration.story}</p></div>
       </div>
       <p class="note">${narration.audioNote} Export the in-memory observation fixture for adult testing.</p>
@@ -69,18 +69,20 @@ const scene = byId('scene');
 const light = byId('light');
 const sound = byId('sound');
 const motion = byId('motion');
+const modelPrompt = byId('water-model-prompt');
 const leafTarget = byId('leaf-target');
 let renderer;
 let pendingFrame;
 let choseMotion = false;
 
 function syncControls() {
-  light.innerHTML = state.night ? `${icons.moon}<span>Night</span>` : `${icons.sun}<span>Day</span>`;
-  sound.innerHTML = state.muted ? `${icons.silent}<span>Sound off</span>` : `${icons.sound}<span>Sound on</span>`;
-  motion.innerHTML = `${icons.motion}<span>${state.reduced ? 'Motion reduced' : 'Motion on'}</span>`;
+  light.innerHTML = `${state.night ? icons.moon : icons.sun}<span>Night</span>`;
+  sound.innerHTML = `${state.muted ? icons.silent : icons.sound}<span>Sound</span>`;
+  motion.innerHTML = `${icons.motion}<span>Reduce motion</span>`;
   light.setAttribute('aria-pressed', String(state.night));
   sound.setAttribute('aria-pressed', String(!state.muted));
   motion.setAttribute('aria-pressed', String(state.reduced));
+  modelPrompt.textContent = waterModelPrompt(state.reduced);
 }
 
 function positionTarget(target, point) {

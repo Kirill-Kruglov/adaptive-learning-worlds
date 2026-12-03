@@ -140,6 +140,10 @@ h1 { margin: 0; font: 600 clamp(1.55rem, 4vw, 2.1rem)/1 Georgia, serif; letter-s
   .prompts { grid-template-columns: 1fr; }
 }
 
+@media (orientation: landscape) {
+  .shell { width: min(100% - 36px, 1060px, calc((100dvh - 192px) * 16 / 9)); }
+}
+
 @media (orientation: landscape) and (max-height: 520px) {
   .shell { width: min(100% - 20px, calc((100dvh - 132px) * 16 / 9)); min-width: min(94%, 340px); padding-block: 7px; }
   .top { margin-bottom: 6px; }

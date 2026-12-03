@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/state.test.js",
-    "test:browser": "playwright test interaction.spec.js",
+    "test:browser": "playwright test interaction.spec.js review-regressions.spec.js",
     "measure": "playwright test measure.spec.js",
     "capture": "playwright test capture.spec.js"
   },

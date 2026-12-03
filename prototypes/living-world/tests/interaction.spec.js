@@ -1,21 +1,10 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { center, exportFixture } from './browser-helpers.js';
 
 async function open(page, engine) {
   await page.goto(`/?engine=${engine}`);
   await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true');
 }
-
-async function exportFixture(page) {
-  await page.getByRole('button', { name: 'Caregiver' }).click();
-  await expect(page.getByRole('heading', { name: 'Water model' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Make-believe' })).toBeVisible();
-  const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export local JSON' }).click();
-  return JSON.parse(await readFile(await (await download).path(), 'utf8'));
-}
-
-const center = (box) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
 
 for (const engine of ['pixi', 'phaser']) {
   test(`${engine}: mouse and keyboard work, with local-only requests and observations`, async ({ page }) => {
@@ -61,7 +50,7 @@ for (const engine of ['pixi', 'phaser']) {
         await touch('touchStart', point);
         await touch('touchEnd');
       };
-      await expect(page.getByRole('button', { name: 'Reduced motion' })).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('button', { name: 'Reduce motion' })).toHaveAttribute('aria-pressed', 'true');
       expect((await page.getByRole('button', { name: 'Night' }).boundingBox()).y + 48).toBeLessThanOrEqual(390);
       await tapAt(center(await page.getByRole('button', { name: 'Tap the frog' }).boundingBox()));
       const water = await page.getByRole('button', { name: 'Make a ripple in the water' }).boundingBox();

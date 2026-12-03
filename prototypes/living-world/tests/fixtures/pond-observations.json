@@ -15,7 +15,7 @@
     {
       "schema_version": 1, "event_id": "synthetic-pond-demo:3", "session_id": "synthetic-pond-demo",
       "sequence": 3, "experience_id": "living-world.pond", "experience_version": "0.1.0",
-      "action": "move", "object_id": "leaf", "payload": {"from": {"x": 312, "y": 406}, "to": {"x": 344, "y": 406}},
+      "action": "move", "object_id": "leaf", "payload": {"from": {"x": 312, "y": 406}, "to": {"x": 344, "y": 406}, "input": "keyboard"},
       "assistance": "unknown"
     },
     {

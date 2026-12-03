@@ -1,4 +1,4 @@
-import { scenePoint, world } from './state.js';
+import { scenePoint } from './state.js';
 
 const directions = { ArrowLeft: [-32, 0], ArrowRight: [32, 0], ArrowUp: [0, -32], ArrowDown: [0, 32] };
 
@@ -41,8 +41,11 @@ export function bindSceneInputs(scene, dispatch, readState) {
   });
   bindTap(scene.querySelector('#water-target'), (event) => {
     if (readState().drag) return;
-    const at = event.type === 'click' && event.detail === 0 ? { x: world.width / 2, y: 417 } : point(event);
-    dispatch({ type: 'tap-water', ...at });
+    if (event.type === 'click' && event.detail === 0) {
+      dispatch({ type: 'tap-water', input: 'non_pointer' });
+    } else {
+      dispatch({ type: 'tap-water', ...point(event) });
+    }
   });
 
   leaf.addEventListener('pointerdown', (event) => {
@@ -63,13 +66,23 @@ export function bindSceneInputs(scene, dispatch, readState) {
     start = undefined;
     dispatch({ type: 'end-drag', id: event.pointerId });
   });
-  const cancel = (event) => {
-    if (start?.id !== event.pointerId) return;
+  const cancelDrag = () => {
+    if (!start) return;
+    const { id } = start;
     start = undefined;
-    dispatch({ type: 'cancel-drag', id: event.pointerId });
+    dispatch({ type: 'cancel-drag', id });
+    if (leaf.hasPointerCapture(id)) leaf.releasePointerCapture(id);
   };
-  leaf.addEventListener('pointercancel', cancel);
-  leaf.addEventListener('lostpointercapture', cancel);
+  const cancelPointer = (event) => {
+    if (start?.id === event.pointerId) cancelDrag();
+  };
+  leaf.addEventListener('pointercancel', cancelPointer);
+  leaf.addEventListener('lostpointercapture', cancelPointer);
+  window.addEventListener('blur', cancelDrag);
+  window.addEventListener('pagehide', cancelDrag);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') cancelDrag();
+  });
   leaf.addEventListener('keydown', (event) => {
     const step = directions[event.key];
     if (!step) return;

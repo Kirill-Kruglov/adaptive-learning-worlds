@@ -1,10 +1,15 @@
 export const narration = {
   language: 'en-US',
   spokenPrompt: 'Tap the frog, or tap the water. You can move the golden leaf.',
-  model: 'Tap the water and watch the rings spread outward. The pond shows a simplified example of ripples.',
+  waterModel: {
+    animated: 'Tap the water and watch the rings spread outward. The pond shows a simplified example of ripples.',
+    reduced: 'Tap the water. A still ring marks where a ripple begins. In real water, ripples can spread outward.',
+  },
   story: 'Imagine the frog is greeting the moon. What might it say?',
   audioNote: 'The frog sound is a short synthetic placeholder.',
 };
+
+export const waterModelPrompt = (reduced) => reduced ? narration.waterModel.reduced : narration.waterModel.animated;
 
 export function createAudio() {
   let context;

@@ -16,9 +16,9 @@ pnpm run build
 pnpm run preview --port 4173 --strictPort
 ```
 
-Open `http://127.0.0.1:4173/` for PixiJS, the provisional demo renderer. Open `http://127.0.0.1:4173/?engine=phaser` for the Phaser comparison. `pnpm run dev` runs a development server without offline caching. Use a WebGL-capable browser at the root of a dedicated local origin.
+Open `http://127.0.0.1:4173/` for PixiJS, the provisional Alpha renderer. Open `http://127.0.0.1:4173/?engine=phaser` for the Phaser comparison. `pnpm run dev` runs a development server without offline caching. Use a WebGL-capable browser at the root of a dedicated local origin.
 
-The production page caches the exact URL and WebGL assets for each variant after its first successful load. Keep the same URL, origin and browser profile for a subsequent offline reload. Visit each variant live before switching between them offline. Cleared storage, a new browser profile, a hard reload that bypasses the worker, insecure non-localhost HTTP and private browsing policies can prevent offline reuse. A clean dependency install needs access to the registry or a populated pnpm store. Build and serve the project locally after installation. Narration uses an optional local English OS voice when the browser exposes one. Visual and synthesized cue feedback are available independently.
+After a successful production load the worker caches the HTML shell and loaded build assets for that renderer. The Pixi aliases `/`, `/?engine=pixi` and `/index.html` share the cached entry. Phaser needs its own first live visit. The worker uses cached build assets immediately and gives HTML requests a two-second network budget before falling back to the cached shell. Keep the same origin and browser profile. Cleared storage, a hard reload that bypasses the worker, insecure non-localhost HTTP and private browsing policies can prevent reuse. A clean dependency install needs access to the registry or a populated pnpm store. Narration uses an optional local English OS voice when the browser exposes one. Visual and synthesized cue feedback are available independently.
 
 ## Verify
 
@@ -32,7 +32,9 @@ pnpm run measure
 pnpm run capture
 ```
 
-The browser suite exercises both variants with mouse, keyboard, emulated landscape touch, and offline reload. Touch tests include dragging and cancellation, and check the reduced-motion default and target size. Both renderers use the same vector sources and observations. Metrics go to `test-results/`; `capture` writes the two screenshots above. `POND_SOFTWARE_GL=1` is an optional Chromium fallback for machines without usable hardware WebGL. Report that setting if used.
+The browser suite exercises both variants with mouse, keyboard, emulated landscape touch and offline reload, including the [cross-review regressions](REVIEW_RESOLUTION.md). Metrics go to `test-results/`. `capture` writes the two screenshots above. `POND_SOFTWARE_GL=1` is an optional Chromium fallback for machines without usable hardware WebGL. Report that setting if used.
+
+For Playwright-managed Chromium, provision its browser with `pnpm exec playwright install chromium` if needed, then set `POND_BROWSER=chromium` when running the browser commands. In PowerShell, use `$env:POND_BROWSER = 'chromium'`. The verification here used the installed Chrome.
 
 ### Physical-device coverage
 
@@ -42,7 +44,7 @@ This run used desktop Chrome and emulated touch. Physical phones, tablets and lo
 
 - [State and observations](src/state.js) handle one captured pointer, bounded movement, cancel/rollback, environment toggles and a monotonic observation sequence. A keyboard user can focus the leaf and move it with arrow keys. Mouse and touch share the same coordinate conversion and behaviors.
 - [Presentation](src/presentation.js), [vector art](src/art.js) and the [render adapters](src/renderers/) share a 960×540 scene. [Narration and cues](src/narration.js) stay independent of state. The caregiver text labels the ripple as a simplified model and the talking frog as fiction.
-- The optional caregiver export writes a versioned JSON file locally. Up to 256 recent observations live in memory until reload. The export reports discarded records and carries no names, timestamps, device IDs or mastery claims. [Deterministic example](tests/fixtures/pond-observations.json)
+- The optional caregiver export writes a versioned JSON file locally. Up to 256 recent observations live in memory until reload. Pointer water taps record a scene position. Non-pointer activation labels the input and omits the visual fallback coordinate. A leaf arrow-key movement labels the input as keyboard. Assistance is unknown in all modes. [Deterministic example](tests/fixtures/pond-observations.json) · [Shared-contract coordination](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/11)
 - There is no backend, account, analytics or remote runtime asset dependency. WebGL is required for this comparison. There is an explicit failure message if it cannot initialize.
 
 See the [runtime ADR](adr/0001-shared-pond-runtime.md), [offline and observations ADR](adr/0002-local-offline-observations.md) and [asset provenance](PROVENANCE.md).

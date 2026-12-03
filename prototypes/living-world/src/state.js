@@ -2,6 +2,7 @@ export const world = Object.freeze({ width: 960, height: 540, waterTop: 269 });
 export const frog = Object.freeze({ x: 568, y: 315 });
 export const leafStart = Object.freeze({ x: 312, y: 406 });
 export const leafBounds = Object.freeze({ left: 88, right: 872, top: 389, bottom: 486 });
+export const maxRipples = 4;
 
 export function initialState(reduced = false) {
   return { night: false, muted: true, reduced, leaf: leafStart, drag: null, frogAt: -Infinity, ripples: [] };
@@ -23,7 +24,7 @@ const samePoint = (a, b) => a.x === b.x && a.y === b.y;
 const observedPoint = ({ x, y }) => ({ x: Math.round(x), y: Math.round(y) });
 
 function ripple(state, point, now) {
-  return [...state.ripples.slice(-3), { ...point, at: now }];
+  return [...state.ripples, { ...point, at: now }].slice(-maxRipples);
 }
 
 // Domain transitions return descriptions of observable actions and optional audio cues.
@@ -38,10 +39,14 @@ export function transition(state, action, now) {
       };
     }
     case 'tap-water': {
-      const at = { x: clamp(action.x, 0, world.width), y: clamp(action.y, world.waterTop, world.height) };
+      const nonPointer = action.input === 'non_pointer';
+      // The default point is visual feedback for activation, not pointer evidence.
+      const at = nonPointer ? { x: world.width / 2, y: 417 } : {
+        x: clamp(action.x, 0, world.width), y: clamp(action.y, world.waterTop, world.height),
+      };
       return {
         state: { ...state, ripples: ripple(state, at, now) },
-        observation: { action: 'tap', object_id: 'water', payload: observedPoint(at) },
+        observation: { action: 'tap', object_id: 'water', payload: nonPointer ? { input: action.input } : observedPoint(at) },
         cue: 'water',
       };
     }
@@ -65,7 +70,7 @@ export function transition(state, action, now) {
       return finishMove({ ...state, drag: null }, state.drag.from, state.leaf, now);
     case 'nudge-leaf':
       if (state.drag) return { state };
-      return finishMove(state, state.leaf, boundLeaf({ x: state.leaf.x + action.dx, y: state.leaf.y + action.dy }), now);
+      return finishMove(state, state.leaf, boundLeaf({ x: state.leaf.x + action.dx, y: state.leaf.y + action.dy }), now, 'keyboard');
     case 'toggle-light':
       return {
         state: { ...state, night: !state.night },
@@ -84,11 +89,13 @@ export function transition(state, action, now) {
   }
 }
 
-function finishMove(state, from, to, now) {
+function finishMove(state, from, to, now, input) {
   if (samePoint(from, to)) return { state };
+  const payload = { from: observedPoint(from), to: observedPoint(to) };
+  if (input) payload.input = input;
   return {
     state: { ...state, leaf: to, ripples: ripple(state, to, now) },
-    observation: { action: 'move', object_id: 'leaf', payload: { from: observedPoint(from), to: observedPoint(to) } },
+    observation: { action: 'move', object_id: 'leaf', payload },
     cue: 'water',
   };
 }

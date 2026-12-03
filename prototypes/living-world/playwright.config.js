@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const port = 4173;
+const browser = process.env.POND_BROWSER || 'chrome';
 const args = ['--enable-precise-memory-info'];
 if (process.env.POND_SOFTWARE_GL === '1') args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
 
@@ -11,7 +12,7 @@ export default defineConfig({
   timeout: 45_000,
   use: {
     baseURL: `http://127.0.0.1:${port}`,
-    channel: 'chrome',
+    channel: browser === 'chromium' ? undefined : browser,
     launchOptions: { args },
     viewport: { width: 1180, height: 820 },
   },

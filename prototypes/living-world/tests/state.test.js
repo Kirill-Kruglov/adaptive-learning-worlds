@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createRecorder, initialState, leafBounds, leafStart, scenePoint, transition } from '../src/state.js';
-import { projectFrame } from '../src/presentation.js';
+import { createRecorder, initialState, leafBounds, leafStart, maxRipples, scenePoint, transition } from '../src/state.js';
+import { layers, projectFrame } from '../src/presentation.js';
+import { waterModelPrompt } from '../src/narration.js';
 
 const start = { type: 'begin-drag', id: 7, ...leafStart };
 const apply = (state, action, now = 0) => transition(state, action, now).state;
@@ -51,7 +52,33 @@ test('light and sound are independent; reduced motion has static feedback and ex
   assert.ok(a['frog-glow']);
   assert.equal(projectFrame(state, 1000).animating, false);
   for (let i = 0; i < 10; i++) state = apply(state, { type: 'tap-frog' }, i * 50);
-  assert.equal(state.ripples.length, 4);
+  assert.equal(state.ripples.length, maxRipples);
+  assert.equal(layers.filter((layer) => layer.startsWith('ring-')).length, maxRipples);
+});
+
+test('the water model prompt describes the ripple shown in each motion mode', () => {
+  for (const reduced of [true, false]) {
+    const state = apply(initialState(reduced), { type: 'tap-water', x: 650, y: 430 });
+    const start = projectFrame(state, 100).frame['ring-0'].scale;
+    const later = projectFrame(state, 200).frame['ring-0'].scale;
+    const prompt = waterModelPrompt(reduced);
+    if (reduced) {
+      assert.equal(start, later);
+      assert.match(prompt, /a still ring marks/i);
+      assert.doesNotMatch(prompt, /watch the rings spread/i);
+    } else {
+      assert.ok(later > start);
+      assert.match(prompt, /watch the rings spread/i);
+    }
+  }
+});
+
+test('non-pointer water activation still projects a ring without exporting a location', () => {
+  const { state, observation } = transition(initialState(), { type: 'tap-water', input: 'non_pointer' }, 0);
+  const projection = projectFrame(state, 100);
+  assert.deepEqual(observation.payload, { input: 'non_pointer' });
+  assert.equal(projection.animating, true);
+  assert.equal(projection.frame['ring-0'].x, 480);
 });
 
 test('deterministic fixture records actions with a version and unknown assistance', async () => {

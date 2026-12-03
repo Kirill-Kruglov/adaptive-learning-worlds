@@ -1,7 +1,9 @@
-import { frog, world } from './state.js';
+import { frog, maxRipples, world } from './state.js';
 
 export const layers = [
-  'day', 'night', 'ring-0', 'ring-1', 'ring-2', 'ring-3', 'lily', 'leaf', 'frog', 'frog-glow',
+  'day', 'night',
+  ...Array.from({ length: maxRipples }, (_, index) => `ring-${index}`),
+  'lily', 'leaf', 'frog', 'frog-glow',
 ];
 
 const sprite = (x, y, scale = 1, alpha = 1) => ({ x, y, scale, alpha });
