@@ -1,0 +1,379 @@
+{
+  "chrome": "158.0.8127.89",
+  "viewport": [
+    1180,
+    820
+  ],
+  "deviceScaleFactor": 1,
+  "runs": [
+    {
+      "engine": "pixi",
+      "assets": [
+        {
+          "file": "/",
+          "encodedBodyBytes": 494,
+          "decodedBodyBytes": 494
+        },
+        {
+          "file": "/assets/index-COph28xt.js",
+          "encodedBodyBytes": 8815,
+          "decodedBodyBytes": 20918
+        },
+        {
+          "file": "/assets/index-B7wTWUr0.css",
+          "encodedBodyBytes": 1559,
+          "decodedBodyBytes": 3709
+        },
+        {
+          "file": "/assets/pixi-6ezjMpZK.js",
+          "encodedBodyBytes": 38401,
+          "decodedBodyBytes": 125196
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "encodedBodyBytes": 779,
+          "decodedBodyBytes": 779
+        },
+        {
+          "file": "/assets/WebGLRenderer-DG-jgxg8.js",
+          "encodedBodyBytes": 20551,
+          "decodedBodyBytes": 75930
+        },
+        {
+          "file": "/assets/Geometry-BWYDR8-0.js",
+          "encodedBodyBytes": 8912,
+          "decodedBodyBytes": 27400
+        },
+        {
+          "file": "/assets/RenderTargetSystem-D1SKOlkv.js",
+          "encodedBodyBytes": 20569,
+          "decodedBodyBytes": 73664
+        },
+        {
+          "file": "/assets/getTexelRangeRects-BXLXQ1sO.js",
+          "encodedBodyBytes": 3008,
+          "decodedBodyBytes": 11437
+        },
+        {
+          "file": "/assets/browserAll-DrWyxv6C.js",
+          "encodedBodyBytes": 11252,
+          "decodedBodyBytes": 43507
+        },
+        {
+          "file": "/assets/init-609SCgjN.js",
+          "encodedBodyBytes": 4863,
+          "decodedBodyBytes": 15769
+        },
+        {
+          "file": "/assets/canvasUtils-DJVycLDV.js",
+          "encodedBodyBytes": 1931,
+          "decodedBodyBytes": 5859
+        }
+      ],
+      "samples": 240,
+      "frameIntervalMs": {
+        "median": 4.199999999999932,
+        "p95": 4.300000000000068
+      },
+      "projectionAndSubmissionMs": {
+        "median": 0.10000014305114746,
+        "p95": 0.2999999523162842
+      },
+      "intervalsOver25ms": 0,
+      "usedJsHeapBeforeBytes": 5232867,
+      "usedJsHeapAfterBytes": 6300359,
+      "webgl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "engine": "phaser",
+      "assets": [
+        {
+          "file": "/",
+          "encodedBodyBytes": 494,
+          "decodedBodyBytes": 494
+        },
+        {
+          "file": "/assets/index-COph28xt.js",
+          "encodedBodyBytes": 8815,
+          "decodedBodyBytes": 20918
+        },
+        {
+          "file": "/assets/index-B7wTWUr0.css",
+          "encodedBodyBytes": 1559,
+          "decodedBodyBytes": 3709
+        },
+        {
+          "file": "/assets/phaser-rAn-pMQ8.js",
+          "encodedBodyBytes": 317340,
+          "decodedBodyBytes": 1195043
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "encodedBodyBytes": 779,
+          "decodedBodyBytes": 779
+        }
+      ],
+      "samples": 240,
+      "frameIntervalMs": {
+        "median": 4.199999999999932,
+        "p95": 4.300000000000068
+      },
+      "projectionAndSubmissionMs": {
+        "median": 0.09999990463256836,
+        "p95": 0.20000004768371582
+      },
+      "intervalsOver25ms": 0,
+      "usedJsHeapBeforeBytes": 12391472,
+      "usedJsHeapAfterBytes": 14164944,
+      "webgl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "engine": "phaser",
+      "assets": [
+        {
+          "file": "/",
+          "encodedBodyBytes": 494,
+          "decodedBodyBytes": 494
+        },
+        {
+          "file": "/assets/index-COph28xt.js",
+          "encodedBodyBytes": 8815,
+          "decodedBodyBytes": 20918
+        },
+        {
+          "file": "/assets/index-B7wTWUr0.css",
+          "encodedBodyBytes": 1559,
+          "decodedBodyBytes": 3709
+        },
+        {
+          "file": "/assets/phaser-rAn-pMQ8.js",
+          "encodedBodyBytes": 317340,
+          "decodedBodyBytes": 1195043
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "encodedBodyBytes": 779,
+          "decodedBodyBytes": 779
+        }
+      ],
+      "samples": 240,
+      "frameIntervalMs": {
+        "median": 4.199999999999932,
+        "p95": 4.300000000000011
+      },
+      "projectionAndSubmissionMs": {
+        "median": 0.10000014305114746,
+        "p95": 0.20000004768371582
+      },
+      "intervalsOver25ms": 0,
+      "usedJsHeapBeforeBytes": 12387968,
+      "usedJsHeapAfterBytes": 14156356,
+      "webgl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "engine": "pixi",
+      "assets": [
+        {
+          "file": "/",
+          "encodedBodyBytes": 494,
+          "decodedBodyBytes": 494
+        },
+        {
+          "file": "/assets/index-COph28xt.js",
+          "encodedBodyBytes": 8815,
+          "decodedBodyBytes": 20918
+        },
+        {
+          "file": "/assets/index-B7wTWUr0.css",
+          "encodedBodyBytes": 1559,
+          "decodedBodyBytes": 3709
+        },
+        {
+          "file": "/assets/pixi-6ezjMpZK.js",
+          "encodedBodyBytes": 38401,
+          "decodedBodyBytes": 125196
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "encodedBodyBytes": 779,
+          "decodedBodyBytes": 779
+        },
+        {
+          "file": "/assets/WebGLRenderer-DG-jgxg8.js",
+          "encodedBodyBytes": 20551,
+          "decodedBodyBytes": 75930
+        },
+        {
+          "file": "/assets/Geometry-BWYDR8-0.js",
+          "encodedBodyBytes": 8912,
+          "decodedBodyBytes": 27400
+        },
+        {
+          "file": "/assets/RenderTargetSystem-D1SKOlkv.js",
+          "encodedBodyBytes": 20569,
+          "decodedBodyBytes": 73664
+        },
+        {
+          "file": "/assets/getTexelRangeRects-BXLXQ1sO.js",
+          "encodedBodyBytes": 3008,
+          "decodedBodyBytes": 11437
+        },
+        {
+          "file": "/assets/browserAll-DrWyxv6C.js",
+          "encodedBodyBytes": 11252,
+          "decodedBodyBytes": 43507
+        },
+        {
+          "file": "/assets/init-609SCgjN.js",
+          "encodedBodyBytes": 4863,
+          "decodedBodyBytes": 15769
+        },
+        {
+          "file": "/assets/canvasUtils-DJVycLDV.js",
+          "encodedBodyBytes": 1931,
+          "decodedBodyBytes": 5859
+        }
+      ],
+      "samples": 240,
+      "frameIntervalMs": {
+        "median": 4.199999999999932,
+        "p95": 4.2999999999999545
+      },
+      "projectionAndSubmissionMs": {
+        "median": 0.10000014305114746,
+        "p95": 0.20000004768371582
+      },
+      "intervalsOver25ms": 0,
+      "usedJsHeapBeforeBytes": 5200887,
+      "usedJsHeapAfterBytes": 6265191,
+      "webgl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "engine": "pixi",
+      "assets": [
+        {
+          "file": "/",
+          "encodedBodyBytes": 494,
+          "decodedBodyBytes": 494
+        },
+        {
+          "file": "/assets/index-COph28xt.js",
+          "encodedBodyBytes": 8815,
+          "decodedBodyBytes": 20918
+        },
+        {
+          "file": "/assets/index-B7wTWUr0.css",
+          "encodedBodyBytes": 1559,
+          "decodedBodyBytes": 3709
+        },
+        {
+          "file": "/assets/pixi-6ezjMpZK.js",
+          "encodedBodyBytes": 38401,
+          "decodedBodyBytes": 125196
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "encodedBodyBytes": 779,
+          "decodedBodyBytes": 779
+        },
+        {
+          "file": "/assets/WebGLRenderer-DG-jgxg8.js",
+          "encodedBodyBytes": 20551,
+          "decodedBodyBytes": 75930
+        },
+        {
+          "file": "/assets/RenderTargetSystem-D1SKOlkv.js",
+          "encodedBodyBytes": 20569,
+          "decodedBodyBytes": 73664
+        },
+        {
+          "file": "/assets/getTexelRangeRects-BXLXQ1sO.js",
+          "encodedBodyBytes": 3008,
+          "decodedBodyBytes": 11437
+        },
+        {
+          "file": "/assets/Geometry-BWYDR8-0.js",
+          "encodedBodyBytes": 8912,
+          "decodedBodyBytes": 27400
+        },
+        {
+          "file": "/assets/browserAll-DrWyxv6C.js",
+          "encodedBodyBytes": 11252,
+          "decodedBodyBytes": 43507
+        },
+        {
+          "file": "/assets/init-609SCgjN.js",
+          "encodedBodyBytes": 4863,
+          "decodedBodyBytes": 15769
+        },
+        {
+          "file": "/assets/canvasUtils-DJVycLDV.js",
+          "encodedBodyBytes": 1931,
+          "decodedBodyBytes": 5859
+        }
+      ],
+      "samples": 240,
+      "frameIntervalMs": {
+        "median": 4.199999999999932,
+        "p95": 4.300000000000011
+      },
+      "projectionAndSubmissionMs": {
+        "median": 0.10000014305114746,
+        "p95": 0.2999999523162842
+      },
+      "intervalsOver25ms": 0,
+      "usedJsHeapBeforeBytes": 5175963,
+      "usedJsHeapAfterBytes": 6231179,
+      "webgl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "engine": "phaser",
+      "assets": [
+        {
+          "file": "/",
+          "encodedBodyBytes": 494,
+          "decodedBodyBytes": 494
+        },
+        {
+          "file": "/assets/index-COph28xt.js",
+          "encodedBodyBytes": 8815,
+          "decodedBodyBytes": 20918
+        },
+        {
+          "file": "/assets/index-B7wTWUr0.css",
+          "encodedBodyBytes": 1559,
+          "decodedBodyBytes": 3709
+        },
+        {
+          "file": "/assets/phaser-rAn-pMQ8.js",
+          "encodedBodyBytes": 317340,
+          "decodedBodyBytes": 1195043
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "encodedBodyBytes": 779,
+          "decodedBodyBytes": 779
+        }
+      ],
+      "samples": 240,
+      "frameIntervalMs": {
+        "median": 4.199999999999932,
+        "p95": 4.2999999999999545
+      },
+      "projectionAndSubmissionMs": {
+        "median": 0.10000014305114746,
+        "p95": 0.20000004768371582
+      },
+      "intervalsOver25ms": 0,
+      "usedJsHeapBeforeBytes": 12363536,
+      "usedJsHeapAfterBytes": 14136040,
+      "webgl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}

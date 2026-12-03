@@ -1,0 +1,7 @@
+# ADR 0002 · Local offline build and observations
+
+**Status:** Accepted for the Issue #2 demo, pending project review.
+
+Build a static local page with lazy imports for the two engines. After a successful production load, cache the exact page URL and only the renderer assets loaded for it. This keeps the independent engine comparison meaningful and avoids a cold precache of both engines. Same-origin network fetches are attempted first to pick up fresh builds. Offline reloads require the previous cached URL and origin, and stale files may remain until site data is cleared. Browser offline behavior and updates should be retested before replacing this spike cache with production versioning. An always-running local server alone would leave offline reloads dependent on the host process. A full packaged app adds packaging and device work outside this spike.
+
+Keep observations in memory. On a valid movement, record one completed action with start and end coordinates in the scene. If touch is cancelled, restore the starting position and record nothing. Model taps, coordinates and control state are observable. They do not describe understanding. The provisional schema is scoped to this prototype, with a random local session, sequence, version and unknown assistance. It has no player identifiers or browser storage. The caregiver can explicitly export the latest 256 events for adult tests. A reload starts a new session. Persistent storage or cross-prototype linkage would add identity and retention decisions beyond this assignment.
