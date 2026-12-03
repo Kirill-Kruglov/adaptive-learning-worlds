@@ -1,0 +1,189 @@
+{
+  "animations": {
+    "frog_hop": [
+      "frog_rest",
+      "frog_crouch",
+      "frog_air",
+      "frog_rest"
+    ]
+  },
+  "frames": {
+    "fish": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5403225806451613
+      },
+      "frame": {
+        "h": 56,
+        "w": 129,
+        "x": 8,
+        "y": 336
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 56,
+        "w": 129,
+        "x": 12,
+        "y": 30
+      },
+      "trimmed": true
+    },
+    "frog_air": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8467741935483871
+      },
+      "frame": {
+        "h": 114,
+        "w": 110,
+        "x": 336,
+        "y": 8
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 114,
+        "w": 110,
+        "x": 18,
+        "y": 2
+      },
+      "trimmed": true
+    },
+    "frog_crouch": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8467741935483871
+      },
+      "frame": {
+        "h": 91,
+        "w": 112,
+        "x": 172,
+        "y": 8
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 91,
+        "w": 112,
+        "x": 16,
+        "y": 21
+      },
+      "trimmed": true
+    },
+    "frog_rest": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8467741935483871
+      },
+      "frame": {
+        "h": 98,
+        "w": 112,
+        "x": 8,
+        "y": 8
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 98,
+        "w": 112,
+        "x": 16,
+        "y": 14
+      },
+      "trimmed": true
+    },
+    "leaf": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5806451612903226
+      },
+      "frame": {
+        "h": 48,
+        "w": 114,
+        "x": 172,
+        "y": 172
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 48,
+        "w": 114,
+        "x": 14,
+        "y": 45
+      },
+      "trimmed": true
+    },
+    "lily": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5806451612903226
+      },
+      "frame": {
+        "h": 63,
+        "w": 141,
+        "x": 8,
+        "y": 172
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 63,
+        "w": 141,
+        "x": 2,
+        "y": 37
+      },
+      "trimmed": true
+    },
+    "reed": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9516129032258065
+      },
+      "frame": {
+        "h": 116,
+        "w": 116,
+        "x": 336,
+        "y": 172
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 124,
+        "w": 144
+      },
+      "spriteSourceSize": {
+        "h": 116,
+        "w": 116,
+        "x": 17,
+        "y": 5
+      },
+      "trimmed": true
+    }
+  },
+  "meta": {
+    "format": "RGBA8888",
+    "image": "pond-atlas.png",
+    "scale": "1",
+    "size": {
+      "h": 512,
+      "w": 512
+    }
+  }
+}
