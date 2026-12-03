@@ -48,7 +48,9 @@ For an owner-only visual smoke test on a trusted LAN, find this PC's private IPv
 & $ps7 -NoProfile -File $launcher Restart -LanAddress 192.168.1.132
 ```
 
-Use the LAN URL printed by the launcher. To return to loopback-only mode, run Stop followed by Start. The LAN IP can change with DHCP.
+For a fresh start, the Windows launcher also accepts the companion workflow's [`POND_PREVIEW_HOST` setting](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/pull/17). Set it in the current shell to a specific RFC 1918 IPv4 address. An explicit `-LanAddress` takes precedence. The Windows launcher defaults to loopback when neither is supplied. Both previews default to port 4173. The Windows launcher reuses the staged release and manages a background process. The companion `pnpm run start:lan` command builds from its current checkout and runs in the foreground.
+
+Use the LAN URL printed by the launcher. To return to loopback-only mode, run Stop followed by Start with `POND_PREVIEW_HOST` unset. The LAN IP can change with DHCP.
 
 Plain LAN HTTP supports a visual smoke test. To test service workers and offline reload on a physical device, use one of these secure-context routes.
 
@@ -60,5 +62,7 @@ The launcher does not adjust execution policy, certificate trust, firewall rules
 ## Windows verification
 
 Source revision `315737db88f5920220f243aaa92dcaf7e3486836`. PowerShell 7 found the cached Node.js 24.22.1 and pnpm 11.25.0 with Node and pnpm absent from the shell PATH. The launcher's frozen offline build reused all 32 packages from the existing store. The prototype's 8 unit and 17 Chrome browser tests passed. On the live preview Chrome rendered the pond, opened the caregiver panel and reloaded offline on loopback. The LAN address rendered from the Windows host. Start, stop, restart and unchanged update were exercised. The LAN HTTPS path returned HTTP 200 using a temporary certificate trusted for one test request, with no trust-store change.
+
+In a separate checkout on port 4189, the environment option bound the expected LAN address and returned the source revision. An explicit empty `-LanAddress` kept it on loopback, and a wildcard environment value was rejected before binding.
 
 This verification did not use a separate LAN client or an owner-controlled physical device. Keep Issue #15's physical-device evidence separate from these Windows results.

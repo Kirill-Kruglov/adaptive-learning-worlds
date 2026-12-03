@@ -282,6 +282,9 @@ try {
         'Build' { Set-Active (Build-Release) }
         'Start' {
             if ($running) { Show-Status $previous; break }
+            if (-not $launcherOptions.ContainsKey('LanAddress')) {
+                $LanAddress = $env:POND_PREVIEW_HOST
+            }
             Start-Preview (Get-Active) (Get-Settings)
         }
         'Restart' {
