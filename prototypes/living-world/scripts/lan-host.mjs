@@ -31,3 +31,12 @@ export function selectLanHost({ interfaces, requested, defaultInterface }) {
 
   throw new Error('Could not select one private LAN address. Set POND_PREVIEW_HOST to an assigned RFC1918 IPv4 address.');
 }
+
+export function selectPreviewPort(value) {
+  if (value === undefined) return 4173;
+  const port = Number(value);
+  if (!/^\d+$/.test(value) || port < 1024 || port > 65535) {
+    throw new Error('POND_PREVIEW_PORT must be a whole number from 1024 to 65535.');
+  }
+  return port;
+}

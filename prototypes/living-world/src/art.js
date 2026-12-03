@@ -93,6 +93,28 @@ const stone = svg(92, 64, `
 
 const imageSource = (source) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
 export const activityArt = { frog: imageSource(frog), lily_pad: imageSource(lily), stone: imageSource(stone) };
+export const lifeCycleArt = {
+  frog_eggs: imageSource(svg(150, 112, `
+    <g fill="#d4e8ad" stroke="#628163" stroke-width="3">
+      <circle cx="53" cy="48" r="22"/><circle cx="84" cy="40" r="21"/>
+      <circle cx="105" cy="65" r="22"/><circle cx="72" cy="72" r="23"/><circle cx="41" cy="75" r="18"/>
+    </g><g fill="#385044"><circle cx="51" cy="48" r="7"/><circle cx="84" cy="39" r="7"/>
+      <circle cx="107" cy="66" r="7"/><circle cx="71" cy="73" r="7"/><circle cx="38" cy="76" r="6"/></g>`)),
+  tadpole: imageSource(svg(150, 112, `
+    <path d="M70 43q32-22 65-13-22 9-37 29-9 15-29 14z" fill="#83a469" stroke="#415b44" stroke-width="4"/>
+    <ellipse cx="53" cy="57" rx="29" ry="25" fill="#506e4d" stroke="#344f42" stroke-width="4"/>
+    <circle cx="40" cy="52" r="6" fill="#eee5a7"/><circle cx="40" cy="52" r="3" fill="#233f35"/>`)),
+  froglet: imageSource(svg(150, 112, `
+    <path d="M95 53q19-11 37-8-9 12-31 22z" fill="#759a62" stroke="#355746" stroke-width="3"/>
+    <path d="M55 66l-17 18-14-2m42-14-5 22-14 2m39-19 15 15 14-5m-21-21 20 4 9-7" fill="none" stroke="#496c4a" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="74" cy="55" rx="29" ry="22" fill="#85ad5e" stroke="#355746" stroke-width="4"/>
+    <circle cx="49" cy="48" r="12" fill="#a9be69" stroke="#355746" stroke-width="3"/>
+    <circle cx="48" cy="47" r="5" fill="#344f42"/>`)),
+  adult_frog: activityArt.frog,
+};
+export const routeReeds = imageSource(svg(76, 67, `
+  <path d="M32 61 22 16m18 45 2-53m5 53 15-36M31 58 12 40m34 18 17-13" fill="none" stroke="#396249" stroke-width="5" stroke-linecap="round"/>
+  <path d="m21 12-3-6m24-1v9m20 8 4-9" stroke="#895b41" stroke-width="8" stroke-linecap="round"/>`));
 export const illustrations = {
   day: backdrop(false), night: backdrop(true), lily, leaf, frog, ring, 'frog-glow': glow, 'leaf-contact': leafContact,
 };
