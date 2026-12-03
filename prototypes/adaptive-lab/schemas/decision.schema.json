@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.decision.v0.1",
+  "title": "Planner decision record (decision trail from ADAPTIVE_ENGINE)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "decision_id", "planner_version", "inputs_digest", "request", "selected", "computed_choice", "candidates", "excluded", "constraint_checks", "evidence_considered"],
+  "properties": {
+    "schema": {"const": "alw.decision.v0.1"},
+    "decision_id": {"type": "string", "pattern": "^dec-[0-9a-f]{12}$"},
+    "planner_version": {"type": "string"},
+    "inputs_digest": {"type": "string", "description": "Hash of learner state, catalog, config, directives and request: same digest, same decision."},
+    "request": {"type": "object"},
+    "selected": {"$ref": "#/$defs/choice"},
+    "computed_choice": {"$ref": "#/$defs/choice", "description": "What the planner chose before any mentor override; kept so overrides stay reversible and auditable."},
+    "mentor_override": {"type": "object"},
+    "tie_break": {"type": "object", "required": ["tied", "rule"]},
+    "candidates": {"type": "array", "items": {"type": "object", "required": ["experience_id", "score", "components"], "properties": {"experience_id": {"type": "string"}, "score": {"type": "integer"}, "components": {"type": "array", "items": {"type": "object", "required": ["rule", "points", "reason"]}}}}},
+    "excluded": {"type": "array", "items": {"type": "object", "required": ["experience_id", "reasons"]}},
+    "constraint_checks": {"type": "array", "items": {"type": "object", "required": ["check", "result"]}},
+    "evidence_considered": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "choice": {
+      "type": "object",
+      "required": ["kind", "reasons"],
+      "properties": {
+        "kind": {"enum": ["experience", "break"]},
+        "experience_id": {"type": "string"},
+        "objective": {"type": "string"},
+        "target_dimensions": {"type": "array", "items": {"type": "string"}},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "description": "Too few answers, exploratory taps and a position preference: the same correct first answer has several explanations, and the planner looks for experiences that separate them.",
+  "learner": {
+    "age_years": 4,
+    "declared_interests": [],
+    "learner_ref": "syn-learner-03"
+  },
+  "scenario_id": "uncertainty",
+  "schema": "alw.scenario.v0.1",
+  "steps": [
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s21-e000",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s21"
+        },
+        {
+          "action": "object_tapped",
+          "assistance": "none",
+          "event_id": "syn-s21-e001",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "frog-1",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s21"
+        },
+        {
+          "action": "object_tapped",
+          "assistance": "none",
+          "event_id": "syn-s21-e002",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "frog-1",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s21"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s21-e003",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s21"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s21-e004",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "frog",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s21"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s21-e005",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s21"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s21-e006",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "exited"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s21"
+        }
+      ],
+      "label": "one answered trial, then exit; taps on the frog",
+      "session": {
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s21"
+      },
+      "type": "session"
+    },
+    {
+      "label": "after one answer",
+      "request": {
+        "day": 0,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s22-e000",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s22"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s22-e001",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s22"
+        },
+        {
+          "action": "item_selected",
+          "assistance": "none",
+          "event_id": "syn-s22-e002",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {
+            "index": 0,
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s22"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s22-e003",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s22"
+        },
+        {
+          "action": "item_selected",
+          "assistance": "none",
+          "event_id": "syn-s22-e004",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {
+            "index": 0,
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s22"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s22-e005",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s22"
+        }
+      ],
+      "label": "always taps the first bead",
+      "session": {
+        "day": 1,
+        "mode": "solo",
+        "session_id": "syn-s22"
+      },
+      "type": "session"
+    },
+    {
+      "label": "position preference suspected",
+      "request": {
+        "day": 1,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s23-e000",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s23-e001",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s23-e002",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "stomp",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s23-e003",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s23-e004",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s23-e005",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "clap",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s23-e006",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s23-e007",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s23-e008",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "snap",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 8,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s23-e009",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 9,
+          "session_id": "syn-s23"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s23-e010",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 10,
+          "session_id": "syn-s23"
+        }
+      ],
+      "label": "predictions: again always the first option",
+      "session": {
+        "day": 2,
+        "mode": "solo",
+        "session_id": "syn-s23"
+      },
+      "type": "session"
+    },
+    {
+      "label": "position preference now explains more than the rule",
+      "request": {
+        "day": 2,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s24-e000",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s24"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s24-e001",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s24"
+        },
+        {
+          "action": "item_selected",
+          "assistance": "none",
+          "event_id": "syn-s24-e002",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {
+            "index": 4,
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s24"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s24-e003",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s24"
+        },
+        {
+          "action": "item_selected",
+          "assistance": "none",
+          "event_id": "syn-s24-e004",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {
+            "index": 2,
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s24"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s24-e005",
+          "experience_id": "construction.bead_string_fix",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s24"
+        }
+      ],
+      "label": "finds the break although it is not the first bead",
+      "session": {
+        "day": 3,
+        "mode": "solo",
+        "session_id": "syn-s24"
+      },
+      "type": "session"
+    },
+    {
+      "label": "after reordered-options success",
+      "request": {
+        "day": 3,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

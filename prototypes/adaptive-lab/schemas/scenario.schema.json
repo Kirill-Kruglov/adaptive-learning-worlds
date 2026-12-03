@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.scenario.v0.1",
+  "title": "Synthetic replay scenario (fixture)",
+  "description": "A synthetic learner's history as ordered steps. Events inside 'session' steps are raw and are validated individually by the ingest layer, not by this schema, so invalid events can be fixtures too.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scenario_id", "description", "synthetic", "learner", "steps"],
+  "properties": {
+    "schema": {"const": "alw.scenario.v0.1"},
+    "scenario_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "description": {"type": "string"},
+    "synthetic": {"const": true},
+    "learner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["learner_ref", "age_years", "declared_interests"],
+      "properties": {
+        "learner_ref": {"type": "string", "pattern": "^syn-learner-[0-9]{2}$"},
+        "age_years": {"type": "integer", "minimum": 2, "maximum": 99},
+        "declared_interests": {"type": "array", "items": {"type": "string"}, "description": "Contexts a mentor said the learner enjoys. A soft preference, not a fact about the learner."}
+      }
+    },
+    "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["session", "plan", "mentor_directive"]},
+        "label": {"type": "string"},
+        "session": {"type": "object", "additionalProperties": false, "required": ["session_id", "day", "mode"], "properties": {"session_id": {"type": "string"}, "day": {"type": "integer", "minimum": 0}, "mode": {"enum": ["solo", "co_play", "paired", "classroom", "guided_offline"]}}},
+        "events": {"type": "array"},
+        "mentor_observations": {"type": "array"},
+        "request": {"type": "object", "additionalProperties": false, "required": ["day", "mode", "mentor_available"], "properties": {"day": {"type": "integer", "minimum": 0}, "mode": {"enum": ["solo", "co_play", "paired", "classroom", "guided_offline"]}, "mentor_available": {"type": "boolean"}}},
+        "directive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["directive_id", "action", "mentor_role", "reason"],
+          "properties": {
+            "directive_id": {"type": "string"},
+            "action": {"enum": ["exclude_experience", "exclude_context", "select_next", "revoke"]},
+            "target": {"type": "string"},
+            "mentor_role": {"enum": ["parent", "caregiver", "educator", "specialist"]},
+            "reason": {"type": "string", "maxLength": 200}
+          }
+        }
+      }
+    }
+  }
+}

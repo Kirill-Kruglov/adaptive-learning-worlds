@@ -1,0 +1,97 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "nature.leaf_path_predict",
+  "version": "0.1.0",
+  "title": "Which leaf blows in next?",
+  "summary": "Choose the next leaf before the wind reveals it.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.repeat.ab"
+  ],
+  "context": "nature",
+  "representation": "visual_spatial",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.repeat.ab",
+      "dimension": "prediction",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "predict",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "red_leaf",
+        "yellow_leaf"
+      ],
+      "shown": [
+        "red_leaf",
+        "yellow_leaf",
+        "red_leaf"
+      ],
+      "options": [
+        "yellow_leaf",
+        "red_leaf"
+      ]
+    },
+    {
+      "trial_id": "t2",
+      "task": "predict",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "yellow_leaf",
+        "red_leaf"
+      ],
+      "shown": [
+        "yellow_leaf",
+        "red_leaf",
+        "yellow_leaf",
+        "red_leaf"
+      ],
+      "options": [
+        "red_leaf",
+        "yellow_leaf"
+      ]
+    },
+    {
+      "trial_id": "t3",
+      "task": "predict",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "red_leaf",
+        "yellow_leaf"
+      ],
+      "shown": [
+        "red_leaf",
+        "yellow_leaf",
+        "red_leaf",
+        "yellow_leaf",
+        "red_leaf"
+      ],
+      "options": [
+        "brown_leaf",
+        "red_leaf",
+        "yellow_leaf"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.learner_state.v0.1",
+  "title": "Learner state (per concept, per dimension; no single score)",
+  "description": "Labels, not probabilities (LEARNER_MODEL). 'unknown' means no evidence and is not failure. Confidence is capped at 'medium' until a calibrated method exists. Holdout evidence is never part of this state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "learner_ref", "interpreter_version", "concepts", "evidence_count"],
+  "properties": {
+    "schema": {"const": "alw.learner_state.v0.1"},
+    "learner_ref": {"type": "string", "pattern": "^syn-learner-[0-9]{2}$"},
+    "interpreter_version": {"type": "string"},
+    "evidence_count": {"type": "integer", "minimum": 0},
+    "concepts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimensions", "contexts_seen", "alternative_explanations"],
+        "properties": {
+          "contexts_seen": {"type": "array", "items": {"type": "string"}},
+          "alternative_explanations": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9]+/[0-9]+$"}, "description": "For each response strategy: rule-relevant answers it predicts / answers scored."},
+          "dimensions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/dimension_state"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimension_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "confidence", "by_context", "sources", "evidence_refs"],
+      "properties": {
+        "status": {"enum": ["unknown", "inconclusive", "emerging", "observed", "observed_with_assistance", "difficulty_observed", "context_dependent", "mixed"]},
+        "confidence": {"enum": ["none", "low", "medium"]},
+        "by_context": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+        "sources": {"type": "array", "items": {"enum": ["app", "mentor"]}},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "last_day": {"type": "integer"},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

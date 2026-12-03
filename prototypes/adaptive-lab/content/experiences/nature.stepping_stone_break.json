@@ -1,0 +1,89 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "nature.stepping_stone_break",
+  "version": "0.1.0",
+  "title": "The wobbly stepping stone",
+  "summary": "Tap the stone that does not fit the stepping-stone pattern.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.repeat.ab"
+  ],
+  "context": "nature",
+  "representation": "visual_spatial",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.repeat.ab",
+      "dimension": "recognition",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "find_break",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "round_stone",
+        "flat_stone"
+      ],
+      "shown": [
+        "round_stone",
+        "flat_stone",
+        "round_stone",
+        "round_stone",
+        "round_stone",
+        "flat_stone"
+      ],
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "trial_id": "t2",
+      "task": "find_break",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "flat_stone",
+        "round_stone"
+      ],
+      "shown": [
+        "flat_stone",
+        "round_stone",
+        "flat_stone",
+        "round_stone",
+        "round_stone",
+        "round_stone"
+      ],
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  }
+}

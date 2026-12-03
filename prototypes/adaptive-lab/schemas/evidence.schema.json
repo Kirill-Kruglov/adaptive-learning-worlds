@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.evidence.v0.1",
+  "title": "Evidence item (interpretation layer)",
+  "description": "Derived from observations by a versioned rule. It is an interpretation, so it keeps its competing explanations and references the raw observations it came from. 'chance_tail_probability' is the probability of at least this many rule-consistent answers if the learner chose uniformly at random among the displayed options. It is a null-model check, not a probability of mastery.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "evidence_id", "concept_id", "dimension", "direction", "strength", "context", "experience_id", "experience_version", "source", "assistance", "evaluation_role", "day", "observation_refs", "rule_id", "interpreter_version", "competing_explanations", "flags"],
+  "properties": {
+    "schema": {"const": "alw.evidence.v0.1"},
+    "evidence_id": {"type": "string", "pattern": "^ev-[0-9a-f]{12}$"},
+    "concept_id": {"type": "string"},
+    "dimension": {"enum": ["recognition", "execution", "prediction", "transfer", "explanation", "application", "retention"]},
+    "direction": {"enum": ["supports", "contradicts", "inconclusive"]},
+    "strength": {"enum": ["none", "weak", "moderate"]},
+    "context": {"type": "string"},
+    "experience_id": {"type": "string"},
+    "experience_version": {"type": "string"},
+    "source": {"enum": ["app", "mentor"]},
+    "assistance": {"enum": ["none", "assisted", "unknown"]},
+    "evaluation_role": {"enum": ["training", "holdout"]},
+    "day": {"type": "integer", "minimum": 0},
+    "observation_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "rule_id": {"type": "string", "pattern": "^R-[A-Z]+-[0-9]{2}$"},
+    "interpreter_version": {"type": "string"},
+    "basis": {"type": "object"},
+    "competing_explanations": {"type": "array", "items": {"type": "string"}},
+    "flags": {"type": "array", "items": {"type": "string"}}
+  }
+}

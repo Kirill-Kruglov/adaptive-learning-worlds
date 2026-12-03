@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.mentor_observation.v0.1",
+  "title": "Structured mentor observation (offline or co-play)",
+  "description": "What an adult saw, recorded as a structured behavior. 'mentor_interpretation' is the adult's own reading; it is stored for review but never converted into evidence. Free text is limited and must not contain personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "observation_id", "session_id", "activity_id", "activity_version", "observer_role", "observed_behavior", "assistance", "reliability"],
+  "properties": {
+    "schema": {"const": "alw.mentor_observation.v0.1"},
+    "observation_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,64}$"},
+    "session_id": {"type": "string", "pattern": "^(syn|local)-[A-Za-z0-9._-]{1,48}$"},
+    "activity_id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
+    "activity_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "observer_role": {"enum": ["parent", "caregiver", "educator", "specialist"]},
+    "observed_behavior": {"enum": ["extended_pattern_correctly", "extended_pattern_incorrectly", "described_rule", "demonstrated_rule_with_gesture", "found_pattern_unprompted", "pointed_out_break", "did_not_attempt", "declined_activity"]},
+    "assistance": {"enum": ["unknown", "none", "assisted"]},
+    "reliability": {"enum": ["single_observer", "multiple_observers", "recorded_artifact"]},
+    "context_note": {"type": "string", "maxLength": 200},
+    "mentor_interpretation": {"type": "string", "maxLength": 200}
+  }
+}

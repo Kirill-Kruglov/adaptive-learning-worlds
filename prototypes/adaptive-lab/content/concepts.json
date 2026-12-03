@@ -1,0 +1,37 @@
+[
+  {
+    "schema": "alw.concept.v0.1",
+    "id": "pattern.repeat.ab",
+    "version": "0.1.0",
+    "title": "Recognize and extend an alternating (AB) pattern",
+    "description": "Notice that a sequence alternates between two elements, say or show what comes next, spot an element that breaks the alternation, and use alternation in new materials. Synthetic prototype objective; not a reviewed curriculum statement.",
+    "prerequisites": [],
+    "dimensions": [
+      "recognition",
+      "execution",
+      "prediction",
+      "transfer",
+      "explanation",
+      "application",
+      "retention"
+    ],
+    "status": "draft"
+  },
+  {
+    "schema": "alw.concept.v0.1",
+    "id": "pattern.repeat.abb",
+    "version": "0.1.0",
+    "title": "Extend a three-element repeating unit (ABB)",
+    "description": "Continue a pattern whose repeating unit has three elements (for example drum, drum, clap). Related objective; also separates 'follows the repeating unit' from 'always switch to the other item', which AB tasks alone cannot do.",
+    "prerequisites": [
+      "pattern.repeat.ab"
+    ],
+    "dimensions": [
+      "recognition",
+      "execution",
+      "prediction",
+      "transfer"
+    ],
+    "status": "draft"
+  }
+]

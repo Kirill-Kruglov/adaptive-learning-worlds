@@ -1,0 +1,1651 @@
+{
+  "catalog_digest": "7c5a6febaba6",
+  "disclaimer": "Synthetic fixture replay. Demonstrates the auditability of the adaptation loop; says nothing about real learning.",
+  "evaluation": {
+    "evidence": [],
+    "note": "Held-out transfer evidence. Never used by the learner state or the planner; reported for evaluation only.",
+    "summary": []
+  },
+  "final_state": {
+    "concepts": {
+      "pattern.repeat.ab": {
+        "alternative_explanations": {
+          "alternate_last": "0/3",
+          "position_bias": "2/3",
+          "repeat_last": "2/3",
+          "rule": "0/3"
+        },
+        "contexts_seen": [
+          "construction",
+          "home",
+          "music"
+        ],
+        "dimensions": {
+          "application": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "execution": {
+            "by_context": {
+              "construction": {
+                "contradicts": 1
+              },
+              "home": {
+                "contradicts": 1
+              }
+            },
+            "confidence": "low",
+            "evidence_refs": [
+              "ev-16c57bfe750e",
+              "ev-bc4747f4f9b7"
+            ],
+            "last_day": 2,
+            "notes": [
+              "construction: app trials pooled 0/3 rule-consistent (chance upper tail 1.0, lower tail 0.1667) -> contradicts"
+            ],
+            "sources": [
+              "app",
+              "mentor"
+            ],
+            "status": "difficulty_observed"
+          },
+          "explanation": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "prediction": {
+            "by_context": {
+              "music": {
+                "assistance_unknown": 1,
+                "assisted": 1
+              }
+            },
+            "confidence": "low",
+            "evidence_refs": [
+              "ev-590ca6750455",
+              "ev-595c8e324886"
+            ],
+            "last_day": 1,
+            "sources": [
+              "app"
+            ],
+            "status": "observed_with_assistance"
+          },
+          "recognition": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "retention": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "transfer": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          }
+        }
+      },
+      "pattern.repeat.abb": {
+        "alternative_explanations": {},
+        "contexts_seen": [],
+        "dimensions": {
+          "execution": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "prediction": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "recognition": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "transfer": {
+            "by_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "sources": [],
+            "status": "unknown"
+          }
+        }
+      }
+    },
+    "evidence_count": 4,
+    "interpreter_version": "0.1.0",
+    "learner_ref": "syn-learner-02",
+    "schema": "alw.learner_state.v0.1"
+  },
+  "interpreter_version": "0.1.0",
+  "planner_version": "0.1.0",
+  "scenario_digest": "c25cc77e54a1",
+  "scenario_id": "difficulty",
+  "schema": "alw.trace.v0.1",
+  "steps": [
+    {
+      "followed_last_recommendation": null,
+      "interpreted": {
+        "evidence": [
+          {
+            "assistance": "none",
+            "basis": {
+              "chance_tail_lower": 0.1667,
+              "chance_tail_upper": 1.0,
+              "options_per_trial": [
+                2,
+                2,
+                3
+              ],
+              "rule_consistent": 0,
+              "scored_trials": 3,
+              "strategy_consistency": {
+                "alternate_last": "0/3",
+                "position_bias": "2/3",
+                "repeat_last": "2/3",
+                "rule": "0/3"
+              }
+            },
+            "competing_explanations": [
+              "unfamiliar materials, sounds or interface",
+              "motor difficulty with the interaction (drag/tap)",
+              "exploring the interface rather than attempting the task",
+              "task instruction not understood",
+              "consistent with: always picks the first (left-most) option (2/3)",
+              "consistent with: repeats the last visible item (2/3)"
+            ],
+            "concept_id": "pattern.repeat.ab",
+            "context": "construction",
+            "day": 0,
+            "dimension": "execution",
+            "direction": "contradicts",
+            "evaluation_role": "training",
+            "evidence_id": "ev-16c57bfe750e",
+            "experience_id": "construction.block_tower_extend",
+            "experience_version": "0.1.0",
+            "flags": [],
+            "interpreter_version": "0.1.0",
+            "observation_refs": [
+              "syn-s11-e001",
+              "syn-s11-e002",
+              "syn-s11-e003",
+              "syn-s11-e004",
+              "syn-s11-e005",
+              "syn-s11-e006"
+            ],
+            "rule_id": "R-EXT-01",
+            "schema": "alw.evidence.v0.1",
+            "source": "app",
+            "strength": "weak"
+          }
+        ],
+        "notes": [],
+        "routed_to_holdout_ledger": [],
+        "trial_outcomes": [
+          {
+            "answer": "blue_block",
+            "assistance": "none",
+            "concept_id": "pattern.repeat.ab",
+            "consistent": false,
+            "experience_id": "construction.block_tower_extend",
+            "flags": [],
+            "observation_refs": [
+              "syn-s11-e001",
+              "syn-s11-e002"
+            ],
+            "options": 2,
+            "rule_answer": "red_block",
+            "status": "scored",
+            "strategies_consistent": [
+              "repeat_last"
+            ],
+            "task": "extend",
+            "trial_id": "t1"
+          },
+          {
+            "answer": "blue_block",
+            "assistance": "none",
+            "concept_id": "pattern.repeat.ab",
+            "consistent": false,
+            "experience_id": "construction.block_tower_extend",
+            "flags": [],
+            "observation_refs": [
+              "syn-s11-e003",
+              "syn-s11-e004"
+            ],
+            "options": 2,
+            "rule_answer": "red_block",
+            "status": "scored",
+            "strategies_consistent": [
+              "position_bias",
+              "repeat_last"
+            ],
+            "task": "extend",
+            "trial_id": "t2"
+          },
+          {
+            "answer": "green_block",
+            "assistance": "none",
+            "concept_id": "pattern.repeat.ab",
+            "consistent": false,
+            "experience_id": "construction.block_tower_extend",
+            "flags": [],
+            "observation_refs": [
+              "syn-s11-e005",
+              "syn-s11-e006"
+            ],
+            "options": 3,
+            "rule_answer": "blue_block",
+            "status": "scored",
+            "strategies_consistent": [
+              "position_bias"
+            ],
+            "task": "extend",
+            "trial_id": "t3"
+          }
+        ]
+      },
+      "label": "construction: no rule-consistent answers",
+      "observed": {
+        "accepted_events": [
+          "syn-s11-e000",
+          "syn-s11-e001",
+          "syn-s11-e002",
+          "syn-s11-e003",
+          "syn-s11-e004",
+          "syn-s11-e005",
+          "syn-s11-e006",
+          "syn-s11-e007"
+        ],
+        "accepted_mentor_observations": [],
+        "ignored": [],
+        "rejected": [],
+        "warnings": []
+      },
+      "session": {
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s11"
+      },
+      "state_after": {
+        "pattern.repeat.ab": {
+          "alternative_explanations": {
+            "alternate_last": "0/3",
+            "position_bias": "2/3",
+            "repeat_last": "2/3",
+            "rule": "0/3"
+          },
+          "contexts_seen": [
+            "construction"
+          ],
+          "dimensions": {
+            "application": "unknown (none)",
+            "execution": "difficulty_observed (low)",
+            "explanation": "unknown (none)",
+            "prediction": "unknown (none)",
+            "recognition": "unknown (none)",
+            "retention": "unknown (none)",
+            "transfer": "unknown (none)"
+          }
+        },
+        "pattern.repeat.abb": {
+          "alternative_explanations": {},
+          "contexts_seen": [],
+          "dimensions": {
+            "execution": "unknown (none)",
+            "prediction": "unknown (none)",
+            "recognition": "unknown (none)",
+            "transfer": "unknown (none)"
+          }
+        }
+      },
+      "step": 0,
+      "type": "session"
+    },
+    {
+      "decision": {
+        "candidates": [
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'music' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "music.clap_stomp_predict",
+            "score": 9
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.leaf_path_predict",
+            "score": 9
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.stepping_stone_break",
+            "score": 9
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'music' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "music.drum_high_low_continue",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.frog_lily_extend",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'music' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "music.free_rhythm",
+            "score": 6
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.bead_string_fix",
+            "score": 5
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.free_build",
+            "score": 2
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": -4,
+                "reason": "same experience as the last episode",
+                "rule": "repeat"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.block_tower_extend",
+            "score": 0
+          }
+        ],
+        "computed_choice": {
+          "experience_id": "music.clap_stomp_predict",
+          "kind": "experience",
+          "objective": "pattern.repeat.ab",
+          "reasons": [
+            "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+            "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+            "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+            "'music' not used in the last 3 episodes"
+          ],
+          "target_dimensions": [
+            "pattern.repeat.ab:competing_explanations",
+            "pattern.repeat.ab:prediction"
+          ]
+        },
+        "constraint_checks": [
+          {
+            "check": "holdout_reserved",
+            "result": "holdout experiences never offered during training"
+          },
+          {
+            "check": "screen_budget",
+            "result": "1/3 digital episodes on day 0"
+          },
+          {
+            "check": "adult_available",
+            "result": false
+          },
+          {
+            "check": "mentor_directives_active",
+            "result": []
+          }
+        ],
+        "decision_id": "dec-3c98eb05ac59",
+        "evidence_considered": [],
+        "excluded": [
+          {
+            "experience_id": "construction.abb_tower_extend",
+            "reasons": [
+              "age guidance 4-6 does not include 3"
+            ]
+          },
+          {
+            "experience_id": "holdout.laundry_line_extend",
+            "reasons": [
+              "reserved for held-out transfer evaluation; never selected during training"
+            ]
+          },
+          {
+            "experience_id": "music.abb_rhythm_predict",
+            "reasons": [
+              "age guidance 4-6 does not include 3"
+            ]
+          },
+          {
+            "experience_id": "offline.kitchen_table_pattern",
+            "reasons": [
+              "off-screen activity needs an adult, and none is available"
+            ]
+          },
+          {
+            "experience_id": "offline.pattern_walk",
+            "reasons": [
+              "off-screen activity needs an adult, and none is available"
+            ]
+          }
+        ],
+        "inputs_digest": "5af972afce95",
+        "planner_version": "0.1.0",
+        "request": {
+          "day": 0,
+          "mentor_available": false,
+          "mode": "solo"
+        },
+        "schema": "alw.decision.v0.1",
+        "selected": {
+          "experience_id": "music.clap_stomp_predict",
+          "kind": "experience",
+          "objective": "pattern.repeat.ab",
+          "reasons": [
+            "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+            "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+            "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+            "'music' not used in the last 3 episodes"
+          ],
+          "target_dimensions": [
+            "pattern.repeat.ab:competing_explanations",
+            "pattern.repeat.ab:prediction"
+          ]
+        },
+        "tie_break": {
+          "rule": "more foundational objective first (prerequisite depth), then experience id",
+          "tied": [
+            "music.clap_stomp_predict",
+            "nature.leaf_path_predict",
+            "nature.stepping_stone_break"
+          ]
+        }
+      },
+      "label": "after difficulty in construction",
+      "step": 1,
+      "type": "plan"
+    },
+    {
+      "followed_last_recommendation": true,
+      "interpreted": {
+        "evidence": [
+          {
+            "assistance": "assisted",
+            "basis": {
+              "chance_tail_lower": 1.0,
+              "chance_tail_upper": 0.25,
+              "options_per_trial": [
+                2,
+                2
+              ],
+              "rule_consistent": 2,
+              "scored_trials": 2,
+              "strategy_consistency": {
+                "alternate_last": "2/2",
+                "position_bias": "1/2",
+                "repeat_last": "0/2",
+                "rule": "2/2"
+              }
+            },
+            "competing_explanations": [
+              "random choice among the displayed options (P≥2/2 by chance = 0.25)",
+              "switches to the other item; enough for AB, but no repeating-unit idea",
+              "an adult or an in-app hint guided the answer"
+            ],
+            "concept_id": "pattern.repeat.ab",
+            "context": "music",
+            "day": 1,
+            "dimension": "prediction",
+            "direction": "supports",
+            "evaluation_role": "training",
+            "evidence_id": "ev-590ca6750455",
+            "experience_id": "music.clap_stomp_predict",
+            "experience_version": "0.1.0",
+            "flags": [
+              "hint_before_response"
+            ],
+            "interpreter_version": "0.1.0",
+            "observation_refs": [
+              "syn-s12-e001",
+              "syn-s12-e002",
+              "syn-s12-e004",
+              "syn-s12-e006",
+              "syn-s12-e005"
+            ],
+            "rule_id": "R-PRD-01",
+            "schema": "alw.evidence.v0.1",
+            "source": "app",
+            "strength": "weak"
+          },
+          {
+            "assistance": "unknown",
+            "basis": {
+              "chance_tail_lower": 1.0,
+              "chance_tail_upper": 0.3333,
+              "options_per_trial": [
+                3
+              ],
+              "rule_consistent": 1,
+              "scored_trials": 1,
+              "strategy_consistency": {
+                "alternate_last": "1/1",
+                "position_bias": "0/1",
+                "repeat_last": "0/1",
+                "rule": "1/1"
+              }
+            },
+            "competing_explanations": [
+              "too few scored trials to separate from random choice among the displayed options",
+              "whether anyone helped is unknown"
+            ],
+            "concept_id": "pattern.repeat.ab",
+            "context": "music",
+            "day": 1,
+            "dimension": "prediction",
+            "direction": "inconclusive",
+            "evaluation_role": "training",
+            "evidence_id": "ev-595c8e324886",
+            "experience_id": "music.clap_stomp_predict",
+            "experience_version": "0.1.0",
+            "flags": [],
+            "interpreter_version": "0.1.0",
+            "observation_refs": [
+              "syn-s12-e008",
+              "syn-s12-e009"
+            ],
+            "rule_id": "R-PRD-01",
+            "schema": "alw.evidence.v0.1",
+            "source": "app",
+            "strength": "none"
+          }
+        ],
+        "notes": [],
+        "routed_to_holdout_ledger": [],
+        "trial_outcomes": [
+          {
+            "answer": "stomp",
+            "assistance": "assisted",
+            "concept_id": "pattern.repeat.ab",
+            "consistent": true,
+            "experience_id": "music.clap_stomp_predict",
+            "flags": [],
+            "observation_refs": [
+              "syn-s12-e001",
+              "syn-s12-e002"
+            ],
+            "options": 2,
+            "rule_answer": "stomp",
+            "status": "scored",
+            "strategies_consistent": [
+              "rule",
+              "position_bias",
+              "alternate_last"
+            ],
+            "task": "predict",
+            "trial_id": "t1"
+          },
+          {
+            "answer": "stomp",
+            "assistance": "assisted",
+            "concept_id": "pattern.repeat.ab",
+            "consistent": true,
+            "experience_id": "music.clap_stomp_predict",
+            "flags": [
+              "hint_before_response"
+            ],
+            "observation_refs": [
+              "syn-s12-e004",
+              "syn-s12-e006",
+              "syn-s12-e005"
+            ],
+            "options": 2,
+            "rule_answer": "stomp",
+            "status": "scored",
+            "strategies_consistent": [
+              "rule",
+              "alternate_last"
+            ],
+            "task": "predict",
+            "trial_id": "t2"
+          },
+          {
+            "answer": "stomp",
+            "assistance": "unknown",
+            "concept_id": "pattern.repeat.ab",
+            "consistent": true,
+            "experience_id": "music.clap_stomp_predict",
+            "flags": [],
+            "observation_refs": [
+              "syn-s12-e008",
+              "syn-s12-e009"
+            ],
+            "options": 3,
+            "rule_answer": "stomp",
+            "status": "scored",
+            "strategies_consistent": [
+              "rule",
+              "alternate_last"
+            ],
+            "task": "predict",
+            "trial_id": "t3"
+          }
+        ]
+      },
+      "label": "music with an adult: rule-consistent, but assisted, hinted or unknown",
+      "observed": {
+        "accepted_events": [
+          "syn-s12-e000",
+          "syn-s12-e001",
+          "syn-s12-e002",
+          "syn-s12-e003",
+          "syn-s12-e004",
+          "syn-s12-e005",
+          "syn-s12-e006",
+          "syn-s12-e007",
+          "syn-s12-e008",
+          "syn-s12-e009",
+          "syn-s12-e010",
+          "syn-s12-e011"
+        ],
+        "accepted_mentor_observations": [],
+        "ignored": [],
+        "rejected": [],
+        "warnings": []
+      },
+      "session": {
+        "day": 1,
+        "mode": "co_play",
+        "session_id": "syn-s12"
+      },
+      "state_after": {
+        "pattern.repeat.ab": {
+          "alternative_explanations": {
+            "alternate_last": "0/3",
+            "position_bias": "2/3",
+            "repeat_last": "2/3",
+            "rule": "0/3"
+          },
+          "contexts_seen": [
+            "construction",
+            "music"
+          ],
+          "dimensions": {
+            "application": "unknown (none)",
+            "execution": "difficulty_observed (low)",
+            "explanation": "unknown (none)",
+            "prediction": "observed_with_assistance (low)",
+            "recognition": "unknown (none)",
+            "retention": "unknown (none)",
+            "transfer": "unknown (none)"
+          }
+        },
+        "pattern.repeat.abb": {
+          "alternative_explanations": {},
+          "contexts_seen": [],
+          "dimensions": {
+            "execution": "unknown (none)",
+            "prediction": "unknown (none)",
+            "recognition": "unknown (none)",
+            "transfer": "unknown (none)"
+          }
+        }
+      },
+      "step": 2,
+      "type": "session"
+    },
+    {
+      "decision": {
+        "candidates": [
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.stepping_stone_break",
+            "score": 9
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.frog_lily_extend",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "prediction of pattern.repeat.ab is 'observed_with_assistance' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.leaf_path_predict",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "explanation of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'home' (physical_manipulative) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "an adult is available: off-screen activity meets a need",
+                "rule": "offline"
+              },
+              {
+                "points": 2,
+                "reason": "pattern.repeat.ab:explanation can only be evidenced with an adult present",
+                "rule": "adult_only"
+              }
+            ],
+            "experience_id": "offline.kitchen_table_pattern",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              }
+            ],
+            "experience_id": "music.drum_high_low_continue",
+            "score": 7
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'home' (mixed) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "an adult is available: off-screen activity meets a need",
+                "rule": "offline"
+              }
+            ],
+            "experience_id": "offline.pattern_walk",
+            "score": 6
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.bead_string_fix",
+            "score": 5
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              }
+            ],
+            "experience_id": "music.free_rhythm",
+            "score": 5
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.block_tower_extend",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "prediction of pattern.repeat.ab is 'observed_with_assistance' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": -4,
+                "reason": "same experience as the last episode",
+                "rule": "repeat"
+              }
+            ],
+            "experience_id": "music.clap_stomp_predict",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.free_build",
+            "score": 2
+          }
+        ],
+        "computed_choice": {
+          "experience_id": "nature.stepping_stone_break",
+          "kind": "experience",
+          "objective": "pattern.repeat.ab",
+          "reasons": [
+            "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+            "can separate the rule from position_bias for pattern.repeat.ab",
+            "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+            "'nature' not used in the last 3 episodes"
+          ],
+          "target_dimensions": [
+            "pattern.repeat.ab:competing_explanations",
+            "pattern.repeat.ab:recognition"
+          ]
+        },
+        "constraint_checks": [
+          {
+            "check": "holdout_reserved",
+            "result": "holdout experiences never offered during training"
+          },
+          {
+            "check": "screen_budget",
+            "result": "0/3 digital episodes on day 2"
+          },
+          {
+            "check": "adult_available",
+            "result": true
+          },
+          {
+            "check": "mentor_directives_active",
+            "result": []
+          }
+        ],
+        "decision_id": "dec-da2560982afc",
+        "evidence_considered": [],
+        "excluded": [
+          {
+            "experience_id": "construction.abb_tower_extend",
+            "reasons": [
+              "age guidance 4-6 does not include 3"
+            ]
+          },
+          {
+            "experience_id": "holdout.laundry_line_extend",
+            "reasons": [
+              "reserved for held-out transfer evaluation; never selected during training"
+            ]
+          },
+          {
+            "experience_id": "music.abb_rhythm_predict",
+            "reasons": [
+              "age guidance 4-6 does not include 3"
+            ]
+          }
+        ],
+        "inputs_digest": "27798584708a",
+        "planner_version": "0.1.0",
+        "request": {
+          "day": 2,
+          "mentor_available": true,
+          "mode": "co_play"
+        },
+        "schema": "alw.decision.v0.1",
+        "selected": {
+          "experience_id": "nature.stepping_stone_break",
+          "kind": "experience",
+          "objective": "pattern.repeat.ab",
+          "reasons": [
+            "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+            "can separate the rule from position_bias for pattern.repeat.ab",
+            "difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation",
+            "'nature' not used in the last 3 episodes"
+          ],
+          "target_dimensions": [
+            "pattern.repeat.ab:competing_explanations",
+            "pattern.repeat.ab:recognition"
+          ]
+        }
+      },
+      "label": "adult available",
+      "step": 3,
+      "type": "plan"
+    },
+    {
+      "followed_last_recommendation": false,
+      "interpreted": {
+        "evidence": [
+          {
+            "assistance": "none",
+            "basis": {
+              "observed_behavior": "extended_pattern_incorrectly"
+            },
+            "competing_explanations": [
+              "single adult's observation (observer expectation)",
+              "adult cueing during the activity",
+              "a familiar home routine rather than the pattern idea",
+              "setting, tiredness or interest at that moment"
+            ],
+            "concept_id": "pattern.repeat.ab",
+            "context": "home",
+            "day": 2,
+            "dimension": "execution",
+            "direction": "contradicts",
+            "evaluation_role": "training",
+            "evidence_id": "ev-bc4747f4f9b7",
+            "experience_id": "offline.kitchen_table_pattern",
+            "experience_version": "0.1.0",
+            "flags": [
+              "observer:parent",
+              "reliability:single_observer"
+            ],
+            "interpreter_version": "0.1.0",
+            "observation_refs": [
+              "syn-s13-m00"
+            ],
+            "rule_id": "R-MEN-01",
+            "schema": "alw.evidence.v0.1",
+            "source": "mentor",
+            "strength": "weak"
+          }
+        ],
+        "notes": [
+          {
+            "mentor_interpretation_stored_not_used": "she doesn't get patterns",
+            "observation_refs": [
+              "syn-s13-m00"
+            ]
+          }
+        ],
+        "routed_to_holdout_ledger": [],
+        "trial_outcomes": []
+      },
+      "label": "offline: adult saw an incorrect extension",
+      "observed": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [
+          "syn-s13-m00"
+        ],
+        "ignored": [],
+        "rejected": [],
+        "warnings": []
+      },
+      "session": {
+        "day": 2,
+        "mode": "guided_offline",
+        "session_id": "syn-s13"
+      },
+      "state_after": {
+        "pattern.repeat.ab": {
+          "alternative_explanations": {
+            "alternate_last": "0/3",
+            "position_bias": "2/3",
+            "repeat_last": "2/3",
+            "rule": "0/3"
+          },
+          "contexts_seen": [
+            "construction",
+            "home",
+            "music"
+          ],
+          "dimensions": {
+            "application": "unknown (none)",
+            "execution": "difficulty_observed (low)",
+            "explanation": "unknown (none)",
+            "prediction": "observed_with_assistance (low)",
+            "recognition": "unknown (none)",
+            "retention": "unknown (none)",
+            "transfer": "unknown (none)"
+          }
+        },
+        "pattern.repeat.abb": {
+          "alternative_explanations": {},
+          "contexts_seen": [],
+          "dimensions": {
+            "execution": "unknown (none)",
+            "prediction": "unknown (none)",
+            "recognition": "unknown (none)",
+            "transfer": "unknown (none)"
+          }
+        }
+      },
+      "step": 4,
+      "type": "session"
+    },
+    {
+      "decision": {
+        "candidates": [
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction', 'home']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.stepping_stone_break",
+            "score": 9
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction', 'home']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.frog_lily_extend",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "prediction of pattern.repeat.ab is 'observed_with_assistance' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction', 'home']; 'nature' (visual_spatial) is an alternative presentation",
+                "rule": "alt_repr"
+              },
+              {
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "experience_id": "nature.leaf_path_predict",
+            "score": 8
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "prediction of pattern.repeat.ab is 'observed_with_assistance' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction', 'home']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              }
+            ],
+            "experience_id": "music.clap_stomp_predict",
+            "score": 7
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction', 'home']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              }
+            ],
+            "experience_id": "music.drum_high_low_continue",
+            "score": 7
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.bead_string_fix",
+            "score": 5
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": 2,
+                "reason": "difficulty observed in ['construction', 'home']; 'music' (auditory_temporal) is an alternative presentation",
+                "rule": "alt_repr"
+              }
+            ],
+            "experience_id": "music.free_rhythm",
+            "score": 5
+          },
+          {
+            "components": [
+              {
+                "points": 2,
+                "reason": "execution of pattern.repeat.ab is 'difficulty_observed' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "points": 3,
+                "reason": "can separate the rule from position_bias, repeat_last for pattern.repeat.ab",
+                "rule": "diagnostic"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.block_tower_extend",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "points": 3,
+                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "points": -2,
+                "reason": "difficulty was observed in 'construction': do not blindly repeat",
+                "rule": "same_ctx"
+              },
+              {
+                "points": 1,
+                "reason": "mentor-declared interest in 'construction' (soft preference)",
+                "rule": "interest"
+              }
+            ],
+            "experience_id": "construction.free_build",
+            "score": 2
+          }
+        ],
+        "computed_choice": {
+          "experience_id": "nature.stepping_stone_break",
+          "kind": "experience",
+          "objective": "pattern.repeat.ab",
+          "reasons": [
+            "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+            "can separate the rule from position_bias for pattern.repeat.ab",
+            "difficulty observed in ['construction', 'home']; 'nature' (visual_spatial) is an alternative presentation",
+            "'nature' not used in the last 3 episodes"
+          ],
+          "target_dimensions": [
+            "pattern.repeat.ab:competing_explanations",
+            "pattern.repeat.ab:recognition"
+          ]
+        },
+        "constraint_checks": [
+          {
+            "check": "holdout_reserved",
+            "result": "holdout experiences never offered during training"
+          },
+          {
+            "check": "screen_budget",
+            "result": "0/3 digital episodes on day 3"
+          },
+          {
+            "check": "adult_available",
+            "result": false
+          },
+          {
+            "check": "mentor_directives_active",
+            "result": []
+          }
+        ],
+        "decision_id": "dec-5d343f28105a",
+        "evidence_considered": [],
+        "excluded": [
+          {
+            "experience_id": "construction.abb_tower_extend",
+            "reasons": [
+              "age guidance 4-6 does not include 3"
+            ]
+          },
+          {
+            "experience_id": "holdout.laundry_line_extend",
+            "reasons": [
+              "reserved for held-out transfer evaluation; never selected during training"
+            ]
+          },
+          {
+            "experience_id": "music.abb_rhythm_predict",
+            "reasons": [
+              "age guidance 4-6 does not include 3"
+            ]
+          },
+          {
+            "experience_id": "offline.kitchen_table_pattern",
+            "reasons": [
+              "off-screen activity needs an adult, and none is available"
+            ]
+          },
+          {
+            "experience_id": "offline.pattern_walk",
+            "reasons": [
+              "off-screen activity needs an adult, and none is available"
+            ]
+          }
+        ],
+        "inputs_digest": "c98d9054dec4",
+        "planner_version": "0.1.0",
+        "request": {
+          "day": 3,
+          "mentor_available": false,
+          "mode": "solo"
+        },
+        "schema": "alw.decision.v0.1",
+        "selected": {
+          "experience_id": "nature.stepping_stone_break",
+          "kind": "experience",
+          "objective": "pattern.repeat.ab",
+          "reasons": [
+            "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+            "can separate the rule from position_bias for pattern.repeat.ab",
+            "difficulty observed in ['construction', 'home']; 'nature' (visual_spatial) is an alternative presentation",
+            "'nature' not used in the last 3 episodes"
+          ],
+          "target_dimensions": [
+            "pattern.repeat.ab:competing_explanations",
+            "pattern.repeat.ab:recognition"
+          ]
+        }
+      },
+      "label": "next day, solo",
+      "step": 5,
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

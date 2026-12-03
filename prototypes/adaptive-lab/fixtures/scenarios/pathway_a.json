@@ -1,0 +1,262 @@
+{
+  "description": "Alternative pathway A: nature then music.",
+  "learner": {
+    "age_years": 4,
+    "declared_interests": [
+      "nature"
+    ],
+    "learner_ref": "syn-learner-06"
+  },
+  "scenario_id": "pathway_a",
+  "schema": "alw.scenario.v0.1",
+  "steps": [
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s41-e000",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s41-e001",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s41-e002",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "frog",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s41-e003",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s41-e004",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "lily",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s41-e005",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s41-e006",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "lily",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s41"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s41-e007",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s41"
+        }
+      ],
+      "label": "nature",
+      "session": {
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s41"
+      },
+      "type": "session"
+    },
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s42-e000",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s42-e001",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s42-e002",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "high_drum",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s42-e003",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s42-e004",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "high_drum",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s42-e005",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s42-e006",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "low_drum",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s42"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s42-e007",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s42"
+        }
+      ],
+      "label": "music",
+      "session": {
+        "day": 1,
+        "mode": "solo",
+        "session_id": "syn-s42"
+      },
+      "type": "session"
+    },
+    {
+      "label": "after pathway A",
+      "request": {
+        "day": 2,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

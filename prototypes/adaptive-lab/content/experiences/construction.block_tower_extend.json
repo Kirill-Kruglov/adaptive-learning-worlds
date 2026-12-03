@@ -1,0 +1,97 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "construction.block_tower_extend",
+  "version": "0.1.0",
+  "title": "Red, blue, red…",
+  "summary": "Add the next block to the tower.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.repeat.ab"
+  ],
+  "context": "construction",
+  "representation": "physical_manipulative",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.repeat.ab",
+      "dimension": "execution",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "extend",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "red_block",
+        "blue_block"
+      ],
+      "shown": [
+        "red_block",
+        "blue_block",
+        "red_block",
+        "blue_block"
+      ],
+      "options": [
+        "red_block",
+        "blue_block"
+      ]
+    },
+    {
+      "trial_id": "t2",
+      "task": "extend",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "blue_block",
+        "red_block"
+      ],
+      "shown": [
+        "blue_block",
+        "red_block",
+        "blue_block",
+        "red_block",
+        "blue_block"
+      ],
+      "options": [
+        "blue_block",
+        "red_block"
+      ]
+    },
+    {
+      "trial_id": "t3",
+      "task": "extend",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "red_block",
+        "blue_block"
+      ],
+      "shown": [
+        "red_block",
+        "blue_block",
+        "red_block"
+      ],
+      "options": [
+        "green_block",
+        "blue_block",
+        "red_block"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  }
+}

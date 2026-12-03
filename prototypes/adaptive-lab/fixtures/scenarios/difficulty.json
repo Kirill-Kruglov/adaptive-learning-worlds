@@ -1,0 +1,358 @@
+{
+  "description": "Errors in one context, then assisted success in another, then an adult's observation at home. Shows difficulty kept context-specific, an alternative presentation instead of repetition, and assisted success kept apart.",
+  "learner": {
+    "age_years": 3,
+    "declared_interests": [
+      "construction"
+    ],
+    "learner_ref": "syn-learner-02"
+  },
+  "scenario_id": "difficulty",
+  "schema": "alw.scenario.v0.1",
+  "steps": [
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s11-e000",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s11-e001",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s11-e002",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "blue_block",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s11-e003",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s11-e004",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "blue_block",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s11-e005",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s11-e006",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "green_block",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s11"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s11-e007",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s11"
+        }
+      ],
+      "label": "construction: no rule-consistent answers",
+      "session": {
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s11"
+      },
+      "type": "session"
+    },
+    {
+      "label": "after difficulty in construction",
+      "request": {
+        "day": 0,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s12-e000",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s12-e001",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "assisted",
+          "event_id": "syn-s12-e002",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "stomp",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s12-e003",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s12-e004",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "hint_shown",
+          "assistance": "none",
+          "event_id": "syn-s12-e005",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "level": 1,
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s12-e006",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "stomp",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s12-e007",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s12-e008",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 8,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "unknown",
+          "event_id": "syn-s12-e009",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "stomp",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 9,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s12-e010",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 10,
+          "session_id": "syn-s12"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s12-e011",
+          "experience_id": "music.clap_stomp_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 11,
+          "session_id": "syn-s12"
+        }
+      ],
+      "label": "music with an adult: rule-consistent, but assisted, hinted or unknown",
+      "session": {
+        "day": 1,
+        "mode": "co_play",
+        "session_id": "syn-s12"
+      },
+      "type": "session"
+    },
+    {
+      "label": "adult available",
+      "request": {
+        "day": 2,
+        "mentor_available": true,
+        "mode": "co_play"
+      },
+      "type": "plan"
+    },
+    {
+      "events": [],
+      "label": "offline: adult saw an incorrect extension",
+      "mentor_observations": [
+        {
+          "activity_id": "offline.kitchen_table_pattern",
+          "activity_version": "0.1.0",
+          "assistance": "none",
+          "context_note": "copied my last item",
+          "mentor_interpretation": "she doesn't get patterns",
+          "observation_id": "syn-s13-m00",
+          "observed_behavior": "extended_pattern_incorrectly",
+          "observer_role": "parent",
+          "reliability": "single_observer",
+          "schema": "alw.mentor_observation.v0.1",
+          "session_id": "syn-s13"
+        }
+      ],
+      "session": {
+        "day": 2,
+        "mode": "guided_offline",
+        "session_id": "syn-s13"
+      },
+      "type": "session"
+    },
+    {
+      "label": "next day, solo",
+      "request": {
+        "day": 3,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

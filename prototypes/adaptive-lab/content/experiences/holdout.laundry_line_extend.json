@@ -1,0 +1,77 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "holdout.laundry_line_extend",
+  "version": "0.1.0",
+  "title": "What goes on the line next?",
+  "summary": "Held-out transfer check: hang the next piece of laundry. Never selected by the planner.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.repeat.ab"
+  ],
+  "context": "laundry",
+  "representation": "visual_spatial",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "holdout",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.repeat.ab",
+      "dimension": "transfer",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "extend",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "sock",
+        "shirt"
+      ],
+      "shown": [
+        "sock",
+        "shirt",
+        "sock",
+        "shirt"
+      ],
+      "options": [
+        "shirt",
+        "sock"
+      ]
+    },
+    {
+      "trial_id": "t2",
+      "task": "extend",
+      "concept_id": "pattern.repeat.ab",
+      "unit": [
+        "shirt",
+        "sock"
+      ],
+      "shown": [
+        "shirt",
+        "sock",
+        "shirt"
+      ],
+      "options": [
+        "sock",
+        "hat",
+        "shirt"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  }
+}
