@@ -23,11 +23,16 @@ research/infrastructure/
       REPORT.md                  findings, measured vs theoretical, limitations, workflow proposals
       scripts/                   platform-specific benchmark drivers
       results/                   raw outputs (JSON + logs), inventory.md
-    windows-rtx4060/             NVIDIA RTX 4060 8 GB, Windows, CUDA — NOT YET INVENTORIED (see its README)
+    windows-rtx4060/             NVIDIA RTX 4060 8 GB, Windows, CUDA (companion PR #5)
+      REPORT.md                  Windows inventory, measurements and limitations
+      scripts/                   Windows benchmark drivers
+      results/                   measured Windows trials
 ```
 
 One directory per hardware platform. A platform directory is self-contained: its scripts take every
 machine-specific path from environment variables, and its `results/` holds only what was measured there.
+
+The Windows platform is delivered independently in [PR #5](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/pull/5). Use that PR for the Windows report until it lands. Windows BERT input slots per second and Ubuntu autoregressive generation tokens per second measure different workloads.
 
 ## Rules for this study
 
