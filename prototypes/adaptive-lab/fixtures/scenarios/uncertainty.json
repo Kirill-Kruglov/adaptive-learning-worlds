@@ -6,7 +6,7 @@
     "learner_ref": "syn-learner-03"
   },
   "scenario_id": "uncertainty",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "events": [
@@ -103,6 +103,7 @@
       ],
       "label": "one answered trial, then exit; taps on the frog",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s21"
@@ -203,6 +204,7 @@
       ],
       "label": "always taps the first bead",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 1,
         "mode": "solo",
         "session_id": "syn-s22"
@@ -370,6 +372,7 @@
       ],
       "label": "predictions: again always the first option",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 2,
         "mode": "solo",
         "session_id": "syn-s23"
@@ -468,8 +471,9 @@
           "session_id": "syn-s24"
         }
       ],
-      "label": "finds the break although it is not the first bead",
+      "label": "the same bead items again: practice, not new evidence",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 3,
         "mode": "solo",
         "session_id": "syn-s24"

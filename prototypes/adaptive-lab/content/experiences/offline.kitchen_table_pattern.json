@@ -10,7 +10,7 @@
     5
   ],
   "objectives": [
-    "pattern.repeat.ab"
+    "pattern.ab_alternation"
   ],
   "context": "home",
   "representation": "physical_manipulative",
@@ -22,12 +22,12 @@
   "evaluation_role": "training",
   "evidence_opportunities": [
     {
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "dimension": "execution",
       "source": "mentor"
     },
     {
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "dimension": "explanation",
       "source": "mentor"
     }

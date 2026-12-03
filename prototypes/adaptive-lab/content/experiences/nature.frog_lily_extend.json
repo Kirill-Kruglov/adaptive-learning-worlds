@@ -10,7 +10,7 @@
     5
   ],
   "objectives": [
-    "pattern.repeat.ab"
+    "pattern.ab_alternation"
   ],
   "context": "nature",
   "representation": "visual_spatial",
@@ -22,7 +22,7 @@
   "evaluation_role": "training",
   "evidence_opportunities": [
     {
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "dimension": "execution",
       "source": "app"
     }
@@ -31,7 +31,7 @@
     {
       "trial_id": "t1",
       "task": "extend",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "frog",
         "lily"
@@ -50,7 +50,7 @@
     {
       "trial_id": "t2",
       "task": "extend",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "lily",
         "frog"
@@ -69,7 +69,7 @@
     {
       "trial_id": "t3",
       "task": "extend",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "frog",
         "lily"

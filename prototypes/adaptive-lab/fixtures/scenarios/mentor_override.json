@@ -8,7 +8,7 @@
     "learner_ref": "syn-learner-05"
   },
   "scenario_id": "mentor_override",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "label": "before any directive",

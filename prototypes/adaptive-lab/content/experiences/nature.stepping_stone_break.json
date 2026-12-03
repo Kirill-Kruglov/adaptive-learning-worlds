@@ -10,7 +10,7 @@
     5
   ],
   "objectives": [
-    "pattern.repeat.ab"
+    "pattern.ab_alternation"
   ],
   "context": "nature",
   "representation": "visual_spatial",
@@ -22,7 +22,7 @@
   "evaluation_role": "training",
   "evidence_opportunities": [
     {
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "dimension": "recognition",
       "source": "app"
     }
@@ -31,7 +31,7 @@
     {
       "trial_id": "t1",
       "task": "find_break",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "round_stone",
         "flat_stone"
@@ -56,7 +56,7 @@
     {
       "trial_id": "t2",
       "task": "find_break",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "flat_stone",
         "round_stone"

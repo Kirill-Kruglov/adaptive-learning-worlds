@@ -1,7 +1,7 @@
 {
   "schema": "alw.planner_config.v0.1",
   "planner_version": "0.1.0",
-  "_note": "All weights are provisional design choices, not calibrated values. Changing any of them changes decisions; traces record the config digest.",
+  "_note": "All weights are provisional design choices, not calibrated values. Changing any of them changes decisions; traces record the config digest. v0.2 adds only a need value for the new 'unverified_performance' label (= 'inconclusive': verified evidence is still missing). max_digital_episodes_per_day is a PLACEHOLDER until a caregiver/institution policy is supplied in the request (Sprint 1).",
   "need_points": {
     "unknown": 3,
     "inconclusive": 3,
@@ -10,7 +10,8 @@
     "difficulty_observed": 2,
     "context_dependent": 2,
     "observed_with_assistance": 2,
-    "observed": 0
+    "observed": 0,
+    "unverified_performance": 3
   },
   "diagnostic_points": 3,
   "alternative_representation_points": 2,

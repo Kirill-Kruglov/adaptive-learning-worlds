@@ -17,10 +17,16 @@ is a frog-and-lily pattern row inside the pond scene, using the AGENTS.md envelo
  "object_id": "slot-5", "payload": {"trial_id": "t1", "item": "frog"}, "assistance": "none"}
 ```
 
-A test (`tests/test_replay.py::IntegrationFixtureTest`) checks three things:
+A test (`tests/test_replay.py::IntegrationFixtureTest`) checks four things:
 - the fixture passes ingest;
 - the hinted answer is interpreted as *assisted*;
+- the clean answer is *unknown*, because a runtime export carries no verified independence protocol;
 - the frog taps are recorded but not interpreted.
+
+**v0.2 lifecycle requirement.** A response is scored only inside its own open presentation, inside an
+open episode of the same experience (`experience_started` → `trial_presented` → optional `hint_shown`
+/ `outcome_revealed` → response → `experience_ended`). An answer given after `outcome_revealed` is
+not scored. A sequence gap inside an attempt makes its independence unverifiable.
 
 ## Minimal action vocabulary needed by Adaptive Lab
 
@@ -42,14 +48,28 @@ A test (`tests/test_replay.py::IntegrationFixtureTest`) checks three things:
    to Adaptive Lab (AGENTS.md).
 2. **Order events reliably.** Emit `outcome_revealed` as its own event, so a prediction can be told
    apart from a reaction to what the child already saw.
-3. **Be honest about assistance.** Default `assistance` to `unknown` in co-play; use `none` only in
-   solo mode; mark `assisted` when the runtime itself helps (hints are also events).
+3. **Be honest about assistance.** Default `assistance` to `unknown` in **every** mode, including solo.
+   Solo, keyboard or touch input gives no basis for independence. Mark `assisted` when the runtime
+   itself helps (hints are also events). Independence comes only from a separately verified
+   protocol in session metadata. (This revises the v0.1 request, which said `none` in solo; see
+   review finding 5.)
 4. **Use the specification's trial ids** (`t1`, `t2`, …) and its option names. Responses outside the
    displayed options are rejected, which also keeps free text out of the record.
 5. **No personal fields and no wall-clock timestamps.** Use a session id with a `syn-` or `local-`
    prefix and a per-session day offset. Payload keys that look like personal data are rejected.
 6. **Version the experience.** `experience_version` must match the catalog. A mismatch is rejected,
    never guessed.
+
+## Shared-contract proposals (Issue #11)
+
+These are proposals for the shared contract, not decisions:
+- a runtime-provided attempt/presentation id;
+- an explicit cancellation transition;
+- session metadata (`day` offset, `mode`, `assistance_verification`);
+- the concept id migration (`pattern.repeat.ab` → `pattern.ab_alternation`).
+
+See [ASSUMPTIONS Part 3](ASSUMPTIONS.md). Until they are agreed, the lab derives attempt
+instances from event order.
 
 ## Open points
 

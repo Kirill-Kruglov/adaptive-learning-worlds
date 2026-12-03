@@ -10,5 +10,5 @@ An auditable adaptation loop over synthetic observations. Three layers are kept 
 Nothing here measures real learning; fixtures are synthetic.
 """
 
-PLANNER_VERSION = "0.1.0"
-INTERPRETER_VERSION = "0.1.0"
+PLANNER_VERSION = "0.2.0"
+INTERPRETER_VERSION = "0.2.0"

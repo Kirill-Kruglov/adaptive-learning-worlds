@@ -8,7 +8,7 @@
     "learner_ref": "syn-learner-07"
   },
   "scenario_id": "pathway_b",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "events": [
@@ -123,6 +123,7 @@
       ],
       "label": "construction",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s51"
@@ -139,13 +140,15 @@
           "assistance": "none",
           "observation_id": "syn-s52-m00",
           "observed_behavior": "extended_pattern_correctly",
+          "observer_count": 2,
           "observer_role": "parent",
           "reliability": "multiple_observers",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s52"
         }
       ],
       "session": {
+        "assistance_verification": "unverified",
         "day": 1,
         "mode": "guided_offline",
         "session_id": "syn-s52"

@@ -1,8 +1,9 @@
 """Minimal JSON Schema (2020-12 subset) validator, stdlib only.
 
 Supported keywords: type, enum, const, required, properties, additionalProperties,
-patternProperties (not used), items, minItems, maxItems, uniqueItems, minLength, maxLength,
-pattern, minimum, maximum, $ref (local "#/$defs/..."), $defs, allOf, anyOf, not.
+items, minItems, maxItems, uniqueItems, minLength, maxLength, pattern, minimum, maximum,
+$ref (local "#/$defs/..."), $defs, allOf, anyOf, oneOf, not.
+`const` and `enum` compare with JSON type sensitivity: true != 1 and 1 != "1".
 The schema files stay standard JSON Schema, so a full validator (e.g. `jsonschema`) can replace
 this module later without changing them.
 """
@@ -39,6 +40,21 @@ def _resolve(root: dict, ref: str) -> dict:
     return node
 
 
+def json_equal(a: Any, b: Any) -> bool:
+    """Equality with JSON semantics: booleans are not numbers (Python's True == 1 is not used)."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if _is_type(a, "number") and _is_type(b, "number"):
+        return a == b
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(json_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(json_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def errors(instance: Any, schema: dict, root: dict | None = None, path: str = "$") -> list[str]:
     root = root if root is not None else schema
     out: list[str] = []
@@ -48,9 +64,9 @@ def errors(instance: Any, schema: dict, root: dict | None = None, path: str = "$
         types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
         if not any(_is_type(instance, t) for t in types):
             return out + [f"{path}: expected {'/'.join(types)}, got {type(instance).__name__}"]
-    if "const" in schema and instance != schema["const"]:
+    if "const" in schema and not json_equal(instance, schema["const"]):
         out.append(f"{path}: must equal {schema['const']!r}")
-    if "enum" in schema and instance not in schema["enum"]:
+    if "enum" in schema and not any(json_equal(instance, e) for e in schema["enum"]):
         out.append(f"{path}: {instance!r} not in {schema['enum']}")
     if isinstance(instance, str):
         if "minLength" in schema and len(instance) < schema["minLength"]:
@@ -95,6 +111,16 @@ def errors(instance: Any, schema: dict, root: dict | None = None, path: str = "$
     if "anyOf" in schema:
         if all(errors(instance, sub, root, path) for sub in schema["anyOf"]):
             out.append(f"{path}: matches none of anyOf")
+    if "oneOf" in schema:
+        matches = [sub for sub in schema["oneOf"] if not errors(instance, sub, root, path)]
+        if len(matches) != 1:
+            # report the branch errors of the closest tagged alternative, if any
+            hint = []
+            for sub in schema["oneOf"]:
+                hint = errors(instance, sub, root, path)
+                if hint and not any("must equal" in h and path + ".type" in h for h in hint):
+                    break
+            out.append(f"{path}: must match exactly one alternative (matched {len(matches)})" + (f"; {hint[0]}" if hint else ""))
     if "not" in schema and not errors(instance, schema["not"], root, path):
         out.append(f"{path}: must not match {schema['not']}")
     return out

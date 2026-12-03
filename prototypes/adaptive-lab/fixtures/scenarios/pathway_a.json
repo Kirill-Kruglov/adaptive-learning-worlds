@@ -8,7 +8,7 @@
     "learner_ref": "syn-learner-06"
   },
   "scenario_id": "pathway_a",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "events": [
@@ -123,6 +123,7 @@
       ],
       "label": "nature",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s41"
@@ -242,6 +243,7 @@
       ],
       "label": "music",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 1,
         "mode": "solo",
         "session_id": "syn-s42"

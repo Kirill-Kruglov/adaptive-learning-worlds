@@ -1,90 +1,109 @@
 {
-  "catalog_digest": "7c5a6febaba6",
+  "catalog_digest": "1a7e4ee7eb0c",
   "disclaimer": "Synthetic fixture replay. Demonstrates the auditability of the adaptation loop; says nothing about real learning.",
   "evaluation": {
-    "evidence": [
+    "ledger": [
       {
         "assistance": "none",
-        "basis": {
-          "chance_tail_lower": 1.0,
-          "chance_tail_upper": 0.1667,
-          "options_per_trial": [
-            2,
-            3
-          ],
-          "rule_consistent": 2,
-          "scored_trials": 2,
-          "strategy_consistency": {
-            "alternate_last": "2/2",
-            "position_bias": "1/2",
-            "repeat_last": "0/2",
-            "rule": "2/2"
-          }
-        },
-        "competing_explanations": [
-          "random choice among the displayed options (P≥2/2 by chance = 0.1667)",
-          "switches to the other item; enough for AB, but no repeating-unit idea"
-        ],
-        "concept_id": "pattern.repeat.ab",
         "context": "laundry",
-        "day": 12,
+        "day": 13,
         "dimension": "execution",
         "direction": "supports",
-        "evaluation_role": "holdout",
-        "evidence_id": "ev-a4a866dd7058",
+        "evidence_id": "ev-fe2c0f8c0a56",
         "experience_id": "holdout.laundry_line_extend",
-        "experience_version": "0.1.0",
+        "label": "held_out_transfer_candidate",
+        "note": "held-out task performance; called a transfer candidate only with a chronologically earlier independent training anchor. Its item structures were practiced in training, so only context/surface novelty applies.",
+        "rivals_explaining_all_answers": [
+          "switches to the other item (alternation only, no repeating-unit idea)"
+        ],
+        "rule_fit": "2/2",
+        "strength": "weak",
+        "structures_already_practiced_in_training": 1,
+        "training_anchor": "ev-4bed6cd6bd68"
+      }
+    ],
+    "note": "Evaluator view only. Held-out task performance, never used by the learner state or the planner. Labels are provisional; 'transfer candidate' needs an earlier independent training anchor.",
+    "trial_outcomes": [
+      {
+        "answer": "sock",
+        "assistance": "none",
+        "attempt_id": "holdout:syn-h01:holdout.laundry_line_extend#1:t1#1",
+        "concept_id": "pattern.ab_alternation",
+        "consistent": true,
+        "context": "laundry",
+        "day": 13,
+        "dimension": "execution",
+        "episode": "syn-h01:holdout.laundry_line_extend#1",
+        "experience_id": "holdout.laundry_line_extend",
+        "family": "pattern.ab_alternation:extend",
+        "first_pos": 1,
         "flags": [],
-        "interpreter_version": "0.1.0",
         "observation_refs": [
           "syn-h01-e001",
-          "syn-h01-e002",
+          "syn-h01-e002"
+        ],
+        "options": 2,
+        "rule_answer": "sock",
+        "status": "scored",
+        "strategies_applicable": [
+          "rule",
+          "position_bias",
+          "repeat_last",
+          "alternate_last",
+          "short_window"
+        ],
+        "strategies_consistent": [
+          "rule",
+          "alternate_last"
+        ],
+        "structure": "b95d23bb0be8",
+        "support_unit": "first_exposure",
+        "task": "extend",
+        "trial_id": "t1"
+      },
+      {
+        "answer": "sock",
+        "assistance": "none",
+        "attempt_id": "holdout:syn-h01:holdout.laundry_line_extend#1:t2#1",
+        "concept_id": "pattern.ab_alternation",
+        "consistent": true,
+        "context": "laundry",
+        "day": 13,
+        "dimension": "execution",
+        "episode": "syn-h01:holdout.laundry_line_extend#1",
+        "experience_id": "holdout.laundry_line_extend",
+        "family": "pattern.ab_alternation:extend",
+        "first_pos": 2,
+        "flags": [],
+        "observation_refs": [
           "syn-h01-e003",
           "syn-h01-e004"
         ],
-        "rule_id": "R-EXT-01",
-        "schema": "alw.evidence.v0.1",
-        "source": "app",
-        "strength": "weak"
-      }
-    ],
-    "note": "Held-out transfer evidence. Never used by the learner state or the planner; reported for evaluation only.",
-    "summary": [
-      {
-        "assistance": "none",
-        "basis": {
-          "chance_tail_lower": 1.0,
-          "chance_tail_upper": 0.1667,
-          "options_per_trial": [
-            2,
-            3
-          ],
-          "rule_consistent": 2,
-          "scored_trials": 2,
-          "strategy_consistency": {
-            "alternate_last": "2/2",
-            "position_bias": "1/2",
-            "repeat_last": "0/2",
-            "rule": "2/2"
-          }
-        },
-        "context": "laundry",
-        "day": 12,
-        "direction": "supports",
-        "experience_id": "holdout.laundry_line_extend",
-        "strength": "weak"
+        "options": 3,
+        "rule_answer": "sock",
+        "status": "scored",
+        "strategies_applicable": [
+          "rule",
+          "position_bias",
+          "repeat_last",
+          "alternate_last",
+          "short_window"
+        ],
+        "strategies_consistent": [
+          "rule",
+          "position_bias",
+          "alternate_last"
+        ],
+        "structure": "7a8b20f630cd",
+        "support_unit": "first_exposure",
+        "task": "extend",
+        "trial_id": "t2"
       }
     ]
   },
   "final_state": {
     "concepts": {
-      "pattern.repeat.ab": {
-        "alternative_explanations": {
-          "alternate_last": "7/11",
-          "position_bias": "3/11",
-          "repeat_last": "2/11",
-          "rule": "11/11"
-        },
+      "pattern.ab_alternation": {
         "contexts_seen": [
           "construction",
           "home",
@@ -94,8 +113,10 @@
         "dimensions": {
           "application": {
             "by_context": {},
+            "by_source_context": {},
             "confidence": "none",
             "evidence_refs": [],
+            "source_conflicts": [],
             "sources": [],
             "status": "unknown"
           },
@@ -108,20 +129,33 @@
                 "supports": 1
               }
             },
-            "confidence": "medium",
+            "by_source_context": {
+              "app": {
+                "nature": {
+                  "supports": 1
+                }
+              },
+              "mentor": {
+                "home": {
+                  "supports": 1
+                }
+              }
+            },
+            "confidence": "low",
             "evidence_refs": [
-              "ev-6b2ab7689cc6",
-              "ev-b4bd132c10c3"
+              "ev-4bed6cd6bd68",
+              "ev-bd1e9ebef27b"
             ],
             "last_day": 3,
             "notes": [
-              "nature: app trials pooled 3/3 rule-consistent (chance upper tail 0.0833, lower tail 1.0) -> supports"
+              "nature: 3/3 first-exposure answers rule-consistent; chance tails 0.083333/1.0; look 1, moderate threshold 0.02500 -> supports (weak)"
             ],
+            "source_conflicts": [],
             "sources": [
               "app",
               "mentor"
             ],
-            "status": "observed"
+            "status": "emerging"
           },
           "explanation": {
             "by_context": {
@@ -129,11 +163,19 @@
                 "supports": 1
               }
             },
+            "by_source_context": {
+              "mentor": {
+                "home": {
+                  "supports": 1
+                }
+              }
+            },
             "confidence": "low",
             "evidence_refs": [
-              "ev-03c73e177969"
+              "ev-c09176a61677"
             ],
             "last_day": 3,
+            "source_conflicts": [],
             "sources": [
               "mentor"
             ],
@@ -143,16 +185,32 @@
             "by_context": {
               "music": {
                 "supports": 1
+              },
+              "nature": {
+                "structural_repeat": 1
+              }
+            },
+            "by_source_context": {
+              "app": {
+                "music": {
+                  "supports": 1
+                },
+                "nature": {
+                  "structural_repeat": 1
+                }
               }
             },
             "confidence": "low",
             "evidence_refs": [
-              "ev-1ae7a4970ca6"
+              "ev-2451454e0f29",
+              "ev-ed56ccd88a50"
             ],
-            "last_day": 2,
+            "last_day": 12,
             "notes": [
-              "music: app trials pooled 3/3 rule-consistent (chance upper tail 0.0833, lower tail 1.0) -> supports"
+              "music: 3/3 first-exposure answers rule-consistent; chance tails 0.083333/1.0; look 1, moderate threshold 0.02500 -> supports (weak)",
+              "1 evidence group(s) from repeated items or structures: practice history, not pooled"
             ],
+            "source_conflicts": [],
             "sources": [
               "app"
             ],
@@ -164,126 +222,327 @@
                 "supports": 1
               }
             },
-            "confidence": "low",
-            "evidence_refs": [
-              "ev-1559671c9e26"
-            ],
-            "last_day": 11,
-            "notes": [
-              "construction: app trials pooled 2/2 rule-consistent (chance upper tail 0.0278, lower tail 1.0) -> supports"
-            ],
-            "sources": [
-              "app"
-            ],
-            "status": "observed"
-          },
-          "retention": {
-            "by_context": {
-              "construction": {
-                "supports": 1
+            "by_source_context": {
+              "app": {
+                "construction": {
+                  "supports": 1
+                }
               }
             },
             "confidence": "low",
             "evidence_refs": [
-              "ev-6e42ec99028f"
-            ],
-            "last_day": 11,
-            "sources": [
-              "app"
-            ],
-            "status": "emerging"
-          },
-          "transfer": {
-            "by_context": {
-              "construction": {
-                "supports": 1
-              },
-              "home": {
-                "supports": 1
-              },
-              "music": {
-                "supports": 1
-              }
-            },
-            "confidence": "medium",
-            "evidence_refs": [
-              "ev-c9c1b9428005",
-              "ev-8e6121084095",
-              "ev-20cf2306dbf2"
-            ],
-            "last_day": 11,
-            "sources": [
-              "app",
-              "mentor"
-            ],
-            "status": "observed"
-          }
-        }
-      },
-      "pattern.repeat.abb": {
-        "alternative_explanations": {
-          "alternate_last": "1/3",
-          "position_bias": "1/3",
-          "repeat_last": "2/3",
-          "rule": "3/3"
-        },
-        "contexts_seen": [
-          "construction"
-        ],
-        "dimensions": {
-          "execution": {
-            "by_context": {
-              "construction": {
-                "supports": 1
-              }
-            },
-            "confidence": "low",
-            "evidence_refs": [
-              "ev-7295ce0c6c90"
+              "ev-e34871e0ceeb"
             ],
             "last_day": 1,
             "notes": [
-              "construction: app trials pooled 3/3 rule-consistent (chance upper tail 0.125, lower tail 1.0) -> supports"
+              "construction: 2/2 first-exposure answers rule-consistent; chance tails 0.027778/1.0; look 1, moderate threshold 0.02500 -> supports (weak)"
             ],
+            "source_conflicts": [],
             "sources": [
               "app"
             ],
             "status": "emerging"
           },
-          "prediction": {
+          "retention": {
+            "by_context": {
+              "nature": {
+                "supports": 1
+              }
+            },
+            "by_source_context": {
+              "app": {
+                "nature": {
+                  "supports": 1
+                }
+              }
+            },
+            "confidence": "low",
+            "evidence_refs": [
+              "ev-07981992ffde"
+            ],
+            "last_day": 12,
+            "source_conflicts": [],
+            "sources": [
+              "app"
+            ],
+            "status": "emerging"
+          },
+          "transfer": {
+            "by_context": {
+              "home": {
+                "supports": 1
+              }
+            },
+            "by_source_context": {
+              "mentor": {
+                "home": {
+                  "supports": 1
+                }
+              }
+            },
+            "confidence": "low",
+            "evidence_refs": [
+              "ev-718bbaa00c23"
+            ],
+            "last_day": 3,
+            "source_conflicts": [],
+            "sources": [
+              "mentor"
+            ],
+            "status": "emerging"
+          }
+        },
+        "families": {
+          "pattern.ab_alternation:extend": {
+            "claim": "answers fit the rule and equally: switches to the other item (alternation only, no repeating-unit idea) — only this narrow task behaviour is supported",
+            "rivals": {
+              "alternate_last": {
+                "fit": "3/3",
+                "ruled_out_by": [],
+                "state": "unresolved"
+              },
+              "position_bias": {
+                "fit": "1/3",
+                "ruled_out_by": [
+                  "training:syn-s01:nature.frog_lily_extend#1:t2#1",
+                  "training:syn-s01:nature.frog_lily_extend#1:t3#1"
+                ],
+                "state": "ruled_out"
+              },
+              "repeat_last": {
+                "fit": "0/3",
+                "ruled_out_by": [
+                  "training:syn-s01:nature.frog_lily_extend#1:t1#1",
+                  "training:syn-s01:nature.frog_lily_extend#1:t2#1",
+                  "training:syn-s01:nature.frog_lily_extend#1:t3#1"
+                ],
+                "state": "ruled_out"
+              },
+              "run_center": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "not_applicable"
+              },
+              "short_window": {
+                "fit": "0/3",
+                "ruled_out_by": [
+                  "training:syn-s01:nature.frog_lily_extend#1:t1#1",
+                  "training:syn-s01:nature.frog_lily_extend#1:t2#1",
+                  "training:syn-s01:nature.frog_lily_extend#1:t3#1"
+                ],
+                "state": "ruled_out"
+              }
+            },
+            "rule_fit": "3/3",
+            "unresolved_rivals": [
+              "alternate_last"
+            ]
+          },
+          "pattern.ab_alternation:find_break": {
+            "claim": "answers fit the rule and equally: taps the middle of a run of three identical items — only this narrow task behaviour is supported",
+            "rivals": {
+              "alternate_last": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "not_applicable"
+              },
+              "position_bias": {
+                "fit": "0/2",
+                "ruled_out_by": [
+                  "training:syn-s02:construction.bead_string_fix#1:t1#1",
+                  "training:syn-s02:construction.bead_string_fix#1:t2#1"
+                ],
+                "state": "ruled_out"
+              },
+              "repeat_last": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "not_applicable"
+              },
+              "run_center": {
+                "fit": "2/2",
+                "ruled_out_by": [],
+                "state": "unresolved"
+              },
+              "short_window": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "not_applicable"
+              }
+            },
+            "rule_fit": "2/2",
+            "unresolved_rivals": [
+              "run_center"
+            ]
+          },
+          "pattern.ab_alternation:predict": {
+            "claim": "answers fit the rule and equally: switches to the other item (alternation only, no repeating-unit idea) — only this narrow task behaviour is supported",
+            "rivals": {
+              "alternate_last": {
+                "fit": "6/6",
+                "ruled_out_by": [],
+                "state": "unresolved"
+              },
+              "position_bias": {
+                "fit": "2/6",
+                "ruled_out_by": [
+                  "training:syn-s03:music.clap_stomp_predict#1:t2#1",
+                  "training:syn-s03:music.clap_stomp_predict#1:t3#1",
+                  "training:syn-s05:nature.leaf_path_predict#1:t2#1"
+                ],
+                "state": "ruled_out"
+              },
+              "repeat_last": {
+                "fit": "0/6",
+                "ruled_out_by": [
+                  "training:syn-s03:music.clap_stomp_predict#1:t1#1",
+                  "training:syn-s03:music.clap_stomp_predict#1:t2#1",
+                  "training:syn-s03:music.clap_stomp_predict#1:t3#1"
+                ],
+                "state": "ruled_out"
+              },
+              "run_center": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "not_applicable"
+              },
+              "short_window": {
+                "fit": "0/6",
+                "ruled_out_by": [
+                  "training:syn-s03:music.clap_stomp_predict#1:t1#1",
+                  "training:syn-s03:music.clap_stomp_predict#1:t2#1",
+                  "training:syn-s03:music.clap_stomp_predict#1:t3#1"
+                ],
+                "state": "ruled_out"
+              }
+            },
+            "rule_fit": "6/6",
+            "unresolved_rivals": [
+              "alternate_last"
+            ]
+          }
+        },
+        "general_repeating_unit": "not supported: needs matched ABB/AAB/ABC tasks that defeat the alternation and short-window rivals, plus independent evidence across them (Issue #12)"
+      },
+      "pattern.abb_extension": {
+        "contexts_seen": [],
+        "dimensions": {
+          "execution": {
             "by_context": {},
+            "by_source_context": {},
             "confidence": "none",
             "evidence_refs": [],
+            "source_conflicts": [],
+            "sources": [],
+            "status": "unknown"
+          },
+          "prediction": {
+            "by_context": {},
+            "by_source_context": {},
+            "confidence": "none",
+            "evidence_refs": [],
+            "source_conflicts": [],
             "sources": [],
             "status": "unknown"
           },
           "recognition": {
             "by_context": {},
+            "by_source_context": {},
             "confidence": "none",
             "evidence_refs": [],
+            "source_conflicts": [],
             "sources": [],
             "status": "unknown"
           },
           "transfer": {
             "by_context": {},
+            "by_source_context": {},
             "confidence": "none",
             "evidence_refs": [],
+            "source_conflicts": [],
             "sources": [],
             "status": "unknown"
           }
-        }
+        },
+        "families": {
+          "pattern.abb_extension:extend": {
+            "claim": "no independent answers yet",
+            "rivals": {
+              "alternate_last": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "position_bias": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "repeat_last": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "run_center": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "short_window": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              }
+            },
+            "rule_fit": "0/0",
+            "unresolved_rivals": []
+          },
+          "pattern.abb_extension:predict": {
+            "claim": "no independent answers yet",
+            "rivals": {
+              "alternate_last": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "position_bias": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "repeat_last": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "run_center": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              },
+              "short_window": {
+                "fit": "0/0",
+                "ruled_out_by": [],
+                "state": "untested"
+              }
+            },
+            "rule_fit": "0/0",
+            "unresolved_rivals": []
+          }
+        },
+        "general_repeating_unit": "not supported: needs matched ABB/AAB/ABC tasks that defeat the alternation and short-window rivals, plus independent evidence across them (Issue #12)"
       }
     },
-    "evidence_count": 10,
-    "interpreter_version": "0.1.0",
+    "evidence_count": 8,
+    "interpreter_version": "0.2.0",
     "learner_ref": "syn-learner-01",
-    "schema": "alw.learner_state.v0.1"
+    "schema": "alw.learner_state.v0.2"
   },
-  "interpreter_version": "0.1.0",
-  "planner_version": "0.1.0",
-  "scenario_digest": "698b60de52c2",
+  "interpreter_version": "0.2.0",
+  "planner_version": "0.2.0",
+  "scenario_digest": "1053c69127bf",
   "scenario_id": "success",
-  "schema": "alw.trace.v0.1",
+  "schema": "alw.trace.v0.2",
   "steps": [
     {
       "decision": {
@@ -291,201 +550,239 @@
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "execution of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "execution of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'nature' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "nature.frog_lily_extend",
             "score": 5
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'nature' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "nature.leaf_path_predict",
             "score": 5
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "recognition of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'nature' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "nature.stepping_stone_break",
             "score": 5
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "recognition of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "construction.bead_string_fix",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "execution of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "execution of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "construction.block_tower_extend",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "construction.free_build",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.clap_stomp_predict",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "execution of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "execution of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.drum_high_low_continue",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.free_rhythm",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "execution of pattern.repeat.abb is 'unknown' (confidence none)",
+                "reason": "execution of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": -3,
-                "reason": "soft prerequisite pattern.repeat.ab not yet evidenced (lower priority, not a label)",
+                "reason": "soft prerequisite pattern.ab_alternation not yet independently evidenced (lower priority, not a label)",
                 "rule": "prerequisite"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 0,
             "experience_id": "construction.abb_tower_extend",
             "score": 1
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.abb is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": -3,
-                "reason": "soft prerequisite pattern.repeat.ab not yet evidenced (lower priority, not a label)",
+                "reason": "soft prerequisite pattern.ab_alternation not yet independently evidenced (lower priority, not a label)",
                 "rule": "prerequisite"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 0,
             "experience_id": "music.abb_rhythm_predict",
             "score": 1
           }
@@ -493,24 +790,24 @@
         "computed_choice": {
           "experience_id": "nature.frog_lily_extend",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "execution of pattern.repeat.ab is 'unknown' (confidence none)",
-            "mentor-declared interest in 'nature' (soft preference)",
+            "execution of pattern.ab_alternation is 'unknown' (confidence none)",
+            "mentor-declared interest in 'nature' (soft preference, not evidence)",
             "'nature' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:execution"
+            "pattern.ab_alternation:execution"
           ]
         },
         "constraint_checks": [
           {
             "check": "holdout_reserved",
-            "result": "holdout experiences never offered during training"
+            "result": "holdout experiences are never offered during training"
           },
           {
             "check": "screen_budget",
-            "result": "0/3 digital episodes on day 0"
+            "result": "0/3 digital episodes on day 0; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)"
           },
           {
             "check": "adult_available",
@@ -521,47 +818,53 @@
             "result": []
           }
         ],
-        "decision_id": "dec-cb6fe90b096e",
+        "decision_basis": {
+          "kind": "preference_or_tie",
+          "note": "evidence does not separate the selected option from nature.leaf_path_predict, nature.stepping_stone_break, construction.bead_string_fix, construction.block_tower_extend, construction.free_build …; preference components or the tie-break decided"
+        },
+        "decision_id": "dec-08ef3eb684d7",
         "evidence_considered": [],
         "excluded": [
           {
             "experience_id": "holdout.laundry_line_extend",
             "reasons": [
-              "reserved for held-out transfer evaluation; never selected during training"
+              "holdout: reserved for held-out evaluation; never selected during training"
             ]
           },
           {
             "experience_id": "offline.kitchen_table_pattern",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline', 'co_play']"
             ]
           },
           {
             "experience_id": "offline.pattern_walk",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline']"
             ]
           }
         ],
-        "inputs_digest": "e655f437d5f7",
-        "planner_version": "0.1.0",
+        "inputs_digest": "b0d956e68076",
+        "planner_version": "0.2.0",
         "request": {
           "day": 0,
           "mentor_available": false,
           "mode": "solo"
         },
-        "schema": "alw.decision.v0.1",
+        "schema": "alw.decision.v0.2",
         "selected": {
           "experience_id": "nature.frog_lily_extend",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "execution of pattern.repeat.ab is 'unknown' (confidence none)",
-            "mentor-declared interest in 'nature' (soft preference)",
+            "execution of pattern.ab_alternation is 'unknown' (confidence none)",
+            "mentor-declared interest in 'nature' (soft preference, not evidence)",
             "'nature' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:execution"
+            "pattern.ab_alternation:execution"
           ]
         },
         "tie_break": {
@@ -578,14 +881,29 @@
       "type": "plan"
     },
     {
+      "evaluation_intake": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [],
+        "evidence": [],
+        "warnings": []
+      },
       "followed_last_recommendation": true,
       "interpreted": {
         "evidence": [
           {
             "assistance": "none",
             "basis": {
+              "attempts": [
+                "training:syn-s01:nature.frog_lily_extend#1:t1#1",
+                "training:syn-s01:nature.frog_lily_extend#1:t2#1",
+                "training:syn-s01:nature.frog_lily_extend#1:t3#1"
+              ],
               "chance_tail_lower": 1.0,
-              "chance_tail_upper": 0.0833,
+              "chance_tail_upper": 0.083333,
+              "episodes": [
+                "syn-s01:nature.frog_lily_extend#1"
+              ],
+              "first_pos": 1,
               "options_per_trial": [
                 2,
                 2,
@@ -593,28 +911,33 @@
               ],
               "rule_consistent": 3,
               "scored_trials": 3,
-              "strategy_consistency": {
+              "strategy_fit": {
                 "alternate_last": "3/3",
                 "position_bias": "1/3",
                 "repeat_last": "0/3",
-                "rule": "3/3"
-              }
+                "rule": "3/3",
+                "run_center": "0/0",
+                "short_window": "0/3"
+              },
+              "task_families": [
+                "pattern.ab_alternation:extend"
+              ]
             },
             "competing_explanations": [
-              "random choice among the displayed options (P≥3/3 by chance = 0.0833)",
-              "switches to the other item; enough for AB, but no repeating-unit idea"
+              "random choice among the displayed options (P≥3/3 by chance = 0.083333)",
+              "switches to the other item (alternation only, no repeating-unit idea)"
             ],
-            "concept_id": "pattern.repeat.ab",
+            "concept_id": "pattern.ab_alternation",
             "context": "nature",
             "day": 0,
             "dimension": "execution",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-6b2ab7689cc6",
+            "evidence_id": "ev-4bed6cd6bd68",
             "experience_id": "nature.frog_lily_extend",
             "experience_version": "0.1.0",
             "flags": [],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
               "syn-s01-e001",
               "syn-s01-e002",
@@ -624,20 +947,28 @@
               "syn-s01-e006"
             ],
             "rule_id": "R-EXT-01",
-            "schema": "alw.evidence.v0.1",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s01",
             "source": "app",
-            "strength": "weak"
+            "strength": "weak",
+            "support_unit": "first_exposure"
           }
         ],
         "notes": [],
-        "routed_to_holdout_ledger": [],
         "trial_outcomes": [
           {
             "answer": "frog",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s01:nature.frog_lily_extend#1:t1#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
+            "context": "nature",
+            "day": 0,
+            "dimension": "execution",
+            "episode": "syn-s01:nature.frog_lily_extend#1",
             "experience_id": "nature.frog_lily_extend",
+            "family": "pattern.ab_alternation:extend",
+            "first_pos": 1,
             "flags": [],
             "observation_refs": [
               "syn-s01-e001",
@@ -646,20 +977,36 @@
             "options": 2,
             "rule_answer": "frog",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
             "strategies_consistent": [
               "rule",
               "position_bias",
               "alternate_last"
             ],
+            "structure": "313ba229cab0",
+            "support_unit": "first_exposure",
             "task": "extend",
             "trial_id": "t1"
           },
           {
             "answer": "lily",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s01:nature.frog_lily_extend#1:t2#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
+            "context": "nature",
+            "day": 0,
+            "dimension": "execution",
+            "episode": "syn-s01:nature.frog_lily_extend#1",
             "experience_id": "nature.frog_lily_extend",
+            "family": "pattern.ab_alternation:extend",
+            "first_pos": 2,
             "flags": [],
             "observation_refs": [
               "syn-s01-e003",
@@ -668,19 +1015,35 @@
             "options": 2,
             "rule_answer": "lily",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
             "strategies_consistent": [
               "rule",
               "alternate_last"
             ],
+            "structure": "b95d23bb0be8",
+            "support_unit": "first_exposure",
             "task": "extend",
             "trial_id": "t2"
           },
           {
             "answer": "lily",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s01:nature.frog_lily_extend#1:t3#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
+            "context": "nature",
+            "day": 0,
+            "dimension": "execution",
+            "episode": "syn-s01:nature.frog_lily_extend#1",
             "experience_id": "nature.frog_lily_extend",
+            "family": "pattern.ab_alternation:extend",
+            "first_pos": 3,
             "flags": [],
             "observation_refs": [
               "syn-s01-e005",
@@ -689,16 +1052,25 @@
             "options": 3,
             "rule_answer": "lily",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
             "strategies_consistent": [
               "rule",
               "alternate_last"
             ],
+            "structure": "762ec89aa17a",
+            "support_unit": "first_exposure",
             "task": "extend",
             "trial_id": "t3"
           }
         ]
       },
-      "label": "nature: all three extend trials rule-consistent",
+      "label": "nature: three extend trials, rule-consistent",
       "observed": {
         "accepted_events": [
           "syn-s01-e000",
@@ -716,18 +1088,13 @@
         "warnings": []
       },
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s01"
       },
       "state_after": {
-        "pattern.repeat.ab": {
-          "alternative_explanations": {
-            "alternate_last": "3/3",
-            "position_bias": "1/3",
-            "repeat_last": "0/3",
-            "rule": "3/3"
-          },
+        "pattern.ab_alternation": {
           "contexts_seen": [
             "nature"
           ],
@@ -739,17 +1106,25 @@
             "recognition": "unknown (none)",
             "retention": "unknown (none)",
             "transfer": "unknown (none)"
+          },
+          "families": {
+            "pattern.ab_alternation:extend": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            }
           }
         },
-        "pattern.repeat.abb": {
-          "alternative_explanations": {},
+        "pattern.abb_extension": {
           "contexts_seen": [],
           "dimensions": {
             "execution": "unknown (none)",
             "prediction": "unknown (none)",
             "recognition": "unknown (none)",
             "transfer": "unknown (none)"
-          }
+          },
+          "families": {}
         }
       },
       "step": 1,
@@ -761,217 +1136,245 @@
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "execution of pattern.repeat.abb is 'unknown' (confidence none)",
+                "reason": "recognition of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
-                "points": 3,
-                "reason": "can separate the rule from alternate_last for pattern.repeat.ab",
-                "rule": "diagnostic"
-              },
-              {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
-            "experience_id": "construction.abb_tower_extend",
-            "score": 7
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "prediction of pattern.repeat.abb is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
-                "points": 3,
-                "reason": "can separate the rule from alternate_last for pattern.repeat.ab",
-                "rule": "diagnostic"
-              },
-              {
-                "points": 1,
-                "reason": "'music' not used in the last 3 episodes",
-                "rule": "novelty"
-              }
-            ],
-            "experience_id": "music.abb_rhythm_predict",
-            "score": 7
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
-                "points": 1,
-                "reason": "'construction' not used in the last 3 episodes",
-                "rule": "novelty"
-              }
-            ],
+            "evidence_score": 3,
             "experience_id": "construction.bead_string_fix",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "construction.free_build",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.clap_stomp_predict",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.free_rhythm",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "nature.leaf_path_predict",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "recognition of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "nature.stepping_stone_break",
             "score": 4
           },
           {
             "components": [
               {
-                "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "execution of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
+            "experience_id": "construction.abb_tower_extend",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "prediction of pattern.abb_extension is 'unknown' (confidence none)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'music' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "evidence_score": 3,
+            "experience_id": "music.abb_rhythm_predict",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'construction' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "evidence_score": 2,
             "experience_id": "construction.block_tower_extend",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "music.drum_high_low_continue",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": -4,
-                "reason": "same experience as the last episode",
+                "reason": "same experience as the most recent episode (chronological)",
                 "rule": "repeat"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": -2,
             "experience_id": "nature.frog_lily_extend",
             "score": -1
           }
         ],
         "computed_choice": {
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "kind": "experience",
-          "objective": "pattern.repeat.abb",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "execution of pattern.repeat.abb is 'unknown' (confidence none)",
-            "can separate the rule from alternate_last for pattern.repeat.ab",
+            "recognition of pattern.ab_alternation is 'unknown' (confidence none)",
             "'construction' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:competing_explanations",
-            "pattern.repeat.abb:execution"
+            "pattern.ab_alternation:recognition"
           ]
         },
         "constraint_checks": [
           {
             "check": "holdout_reserved",
-            "result": "holdout experiences never offered during training"
+            "result": "holdout experiences are never offered during training"
           },
           {
             "check": "screen_budget",
-            "result": "0/3 digital episodes on day 1"
+            "result": "0/3 digital episodes on day 1; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)"
           },
           {
             "check": "adult_available",
@@ -982,53 +1385,72 @@
             "result": []
           }
         ],
-        "decision_id": "dec-369428f4e4cc",
+        "decision_basis": {
+          "kind": "preference_or_tie",
+          "note": "evidence does not separate the selected option from construction.free_build, music.clap_stomp_predict, music.free_rhythm, nature.leaf_path_predict, nature.stepping_stone_break …; preference components or the tie-break decided"
+        },
+        "decision_id": "dec-746f149a07b8",
+        "diagnostic_gaps": [
+          {
+            "family": "pattern.ab_alternation:extend",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          }
+        ],
         "evidence_considered": [],
         "excluded": [
           {
             "experience_id": "holdout.laundry_line_extend",
             "reasons": [
-              "reserved for held-out transfer evaluation; never selected during training"
+              "holdout: reserved for held-out evaluation; never selected during training"
             ]
           },
           {
             "experience_id": "offline.kitchen_table_pattern",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline', 'co_play']"
             ]
           },
           {
             "experience_id": "offline.pattern_walk",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline']"
             ]
           }
         ],
-        "inputs_digest": "0e4862363706",
-        "planner_version": "0.1.0",
+        "inputs_digest": "4e6db600e5f1",
+        "planner_version": "0.2.0",
         "request": {
           "day": 1,
           "mentor_available": false,
           "mode": "solo"
         },
-        "schema": "alw.decision.v0.1",
+        "schema": "alw.decision.v0.2",
         "selected": {
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "kind": "experience",
-          "objective": "pattern.repeat.abb",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "execution of pattern.repeat.abb is 'unknown' (confidence none)",
-            "can separate the rule from alternate_last for pattern.repeat.ab",
+            "recognition of pattern.ab_alternation is 'unknown' (confidence none)",
             "'construction' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:competing_explanations",
-            "pattern.repeat.abb:execution"
+            "pattern.ab_alternation:recognition"
           ]
         },
         "tie_break": {
           "rule": "more foundational objective first (prerequisite depth), then experience id",
           "tied": [
+            "construction.bead_string_fix",
+            "construction.free_build",
+            "music.clap_stomp_predict",
+            "music.free_rhythm",
+            "nature.leaf_path_predict",
+            "nature.stepping_stone_break",
             "construction.abb_tower_extend",
             "music.abb_rhythm_predict"
           ]
@@ -1039,126 +1461,150 @@
       "type": "plan"
     },
     {
+      "evaluation_intake": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [],
+        "evidence": [],
+        "warnings": []
+      },
       "followed_last_recommendation": true,
       "interpreted": {
         "evidence": [
           {
             "assistance": "none",
             "basis": {
-              "chance_tail_lower": 1.0,
-              "chance_tail_upper": 0.125,
-              "options_per_trial": [
-                2,
-                2,
-                2
+              "attempts": [
+                "training:syn-s02:construction.bead_string_fix#1:t1#1",
+                "training:syn-s02:construction.bead_string_fix#1:t2#1"
               ],
-              "rule_consistent": 3,
-              "scored_trials": 3,
-              "strategy_consistency": {
-                "alternate_last": "1/3",
-                "position_bias": "1/3",
-                "repeat_last": "2/3",
-                "rule": "3/3"
-              }
+              "chance_tail_lower": 1.0,
+              "chance_tail_upper": 0.027778,
+              "episodes": [
+                "syn-s02:construction.bead_string_fix#1"
+              ],
+              "first_pos": 4,
+              "options_per_trial": [
+                6,
+                6
+              ],
+              "rule_consistent": 2,
+              "scored_trials": 2,
+              "strategy_fit": {
+                "alternate_last": "0/0",
+                "position_bias": "0/2",
+                "repeat_last": "0/0",
+                "rule": "2/2",
+                "run_center": "2/2",
+                "short_window": "0/0"
+              },
+              "task_families": [
+                "pattern.ab_alternation:find_break"
+              ]
             },
             "competing_explanations": [
-              "random choice among the displayed options (P≥3/3 by chance = 0.125)"
+              "random choice among the displayed options (P≥2/2 by chance = 0.027778)",
+              "taps the middle of a run of three identical items"
             ],
-            "concept_id": "pattern.repeat.abb",
+            "concept_id": "pattern.ab_alternation",
             "context": "construction",
             "day": 1,
-            "dimension": "execution",
+            "dimension": "recognition",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-7295ce0c6c90",
-            "experience_id": "construction.abb_tower_extend",
+            "evidence_id": "ev-e34871e0ceeb",
+            "experience_id": "construction.bead_string_fix",
             "experience_version": "0.1.0",
             "flags": [],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
               "syn-s02-e001",
               "syn-s02-e002",
               "syn-s02-e003",
-              "syn-s02-e004",
-              "syn-s02-e005",
-              "syn-s02-e006"
+              "syn-s02-e004"
             ],
-            "rule_id": "R-EXT-01",
-            "schema": "alw.evidence.v0.1",
+            "rule_id": "R-REC-01",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s02",
             "source": "app",
-            "strength": "weak"
+            "strength": "moderate",
+            "support_unit": "first_exposure"
           }
         ],
         "notes": [],
-        "routed_to_holdout_ledger": [],
         "trial_outcomes": [
           {
-            "answer": "blue_block",
+            "answer": "4",
             "assistance": "none",
-            "concept_id": "pattern.repeat.abb",
+            "attempt_id": "training:syn-s02:construction.bead_string_fix#1:t1#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
-            "experience_id": "construction.abb_tower_extend",
+            "context": "construction",
+            "day": 1,
+            "dimension": "recognition",
+            "episode": "syn-s02:construction.bead_string_fix#1",
+            "experience_id": "construction.bead_string_fix",
+            "family": "pattern.ab_alternation:find_break",
+            "first_pos": 4,
             "flags": [],
             "observation_refs": [
               "syn-s02-e001",
               "syn-s02-e002"
             ],
-            "options": 2,
-            "rule_answer": "blue_block",
+            "options": 6,
+            "rule_answer": "4",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "run_center"
+            ],
             "strategies_consistent": [
               "rule",
-              "repeat_last"
+              "run_center"
             ],
-            "task": "extend",
+            "structure": "d05e4b9b031c",
+            "support_unit": "first_exposure",
+            "task": "find_break",
             "trial_id": "t1"
           },
           {
-            "answer": "red_block",
+            "answer": "2",
             "assistance": "none",
-            "concept_id": "pattern.repeat.abb",
+            "attempt_id": "training:syn-s02:construction.bead_string_fix#1:t2#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
-            "experience_id": "construction.abb_tower_extend",
+            "context": "construction",
+            "day": 1,
+            "dimension": "recognition",
+            "episode": "syn-s02:construction.bead_string_fix#1",
+            "experience_id": "construction.bead_string_fix",
+            "family": "pattern.ab_alternation:find_break",
+            "first_pos": 5,
             "flags": [],
             "observation_refs": [
               "syn-s02-e003",
               "syn-s02-e004"
             ],
-            "options": 2,
-            "rule_answer": "red_block",
+            "options": 6,
+            "rule_answer": "2",
             "status": "scored",
-            "strategies_consistent": [
-              "rule",
-              "alternate_last"
-            ],
-            "task": "extend",
-            "trial_id": "t2"
-          },
-          {
-            "answer": "red_block",
-            "assistance": "none",
-            "concept_id": "pattern.repeat.abb",
-            "consistent": true,
-            "experience_id": "construction.abb_tower_extend",
-            "flags": [],
-            "observation_refs": [
-              "syn-s02-e005",
-              "syn-s02-e006"
-            ],
-            "options": 2,
-            "rule_answer": "red_block",
-            "status": "scored",
-            "strategies_consistent": [
+            "strategies_applicable": [
               "rule",
               "position_bias",
-              "repeat_last"
+              "run_center"
             ],
-            "task": "extend",
-            "trial_id": "t3"
+            "strategies_consistent": [
+              "rule",
+              "run_center"
+            ],
+            "structure": "4f61b4a38b57",
+            "support_unit": "first_exposure",
+            "task": "find_break",
+            "trial_id": "t2"
           }
         ]
       },
-      "label": "ABB tower: separates the rule from the 'switch' heuristic",
+      "label": "construction: recognition (run-center rival stays open)",
       "observed": {
         "accepted_events": [
           "syn-s02-e000",
@@ -1166,9 +1612,7 @@
           "syn-s02-e002",
           "syn-s02-e003",
           "syn-s02-e004",
-          "syn-s02-e005",
-          "syn-s02-e006",
-          "syn-s02-e007"
+          "syn-s02-e005"
         ],
         "accepted_mentor_observations": [],
         "ignored": [],
@@ -1176,19 +1620,15 @@
         "warnings": []
       },
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 1,
         "mode": "solo",
         "session_id": "syn-s02"
       },
       "state_after": {
-        "pattern.repeat.ab": {
-          "alternative_explanations": {
-            "alternate_last": "4/6",
-            "position_bias": "2/6",
-            "repeat_last": "2/6",
-            "rule": "6/6"
-          },
+        "pattern.ab_alternation": {
           "contexts_seen": [
+            "construction",
             "nature"
           ],
           "dimensions": {
@@ -1196,27 +1636,34 @@
             "execution": "emerging (low)",
             "explanation": "unknown (none)",
             "prediction": "unknown (none)",
-            "recognition": "unknown (none)",
+            "recognition": "emerging (low)",
             "retention": "unknown (none)",
             "transfer": "unknown (none)"
+          },
+          "families": {
+            "pattern.ab_alternation:extend": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            },
+            "pattern.ab_alternation:find_break": {
+              "rule_fit": "2/2",
+              "unresolved_rivals": [
+                "run_center"
+              ]
+            }
           }
         },
-        "pattern.repeat.abb": {
-          "alternative_explanations": {
-            "alternate_last": "1/3",
-            "position_bias": "1/3",
-            "repeat_last": "2/3",
-            "rule": "3/3"
-          },
-          "contexts_seen": [
-            "construction"
-          ],
+        "pattern.abb_extension": {
+          "contexts_seen": [],
           "dimensions": {
-            "execution": "emerging (low)",
+            "execution": "unknown (none)",
             "prediction": "unknown (none)",
             "recognition": "unknown (none)",
             "transfer": "unknown (none)"
-          }
+          },
+          "families": {}
         }
       },
       "step": 3,
@@ -1228,185 +1675,225 @@
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.clap_stomp_predict",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.free_rhythm",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "nature.leaf_path_predict",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
-                "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              }
-            ],
-            "experience_id": "nature.stepping_stone_break",
-            "score": 4
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "prediction of pattern.repeat.abb is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.abb_rhythm_predict",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
-            "experience_id": "construction.bead_string_fix",
-            "score": 3
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              }
-            ],
+            "evidence_score": 3,
             "experience_id": "construction.free_build",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'music' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "music.drum_high_low_continue",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "nature.frog_lily_extend",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "nature.stepping_stone_break",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "execution of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 3,
+            "experience_id": "construction.abb_tower_extend",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 2,
             "experience_id": "construction.block_tower_extend",
             "score": 2
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.abb is 'emerging' (confidence low)",
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": -4,
-                "reason": "same experience as the last episode",
+                "reason": "same experience as the most recent episode (chronological)",
                 "rule": "repeat"
               }
             ],
-            "experience_id": "construction.abb_tower_extend",
+            "evidence_score": -2,
+            "experience_id": "construction.bead_string_fix",
             "score": -2
           }
         ],
         "computed_choice": {
           "experience_id": "music.clap_stomp_predict",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+            "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
             "'music' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:prediction"
+            "pattern.ab_alternation:prediction"
           ]
         },
         "constraint_checks": [
           {
             "check": "holdout_reserved",
-            "result": "holdout experiences never offered during training"
+            "result": "holdout experiences are never offered during training"
           },
           {
             "check": "screen_budget",
-            "result": "0/3 digital episodes on day 2"
+            "result": "0/3 digital episodes on day 2; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)"
           },
           {
             "check": "adult_available",
@@ -1417,46 +1904,68 @@
             "result": []
           }
         ],
-        "decision_id": "dec-3e903a9f0361",
+        "decision_basis": {
+          "kind": "preference_or_tie",
+          "note": "evidence does not separate the selected option from music.free_rhythm, nature.leaf_path_predict, music.abb_rhythm_predict, construction.free_build, construction.abb_tower_extend; preference components or the tie-break decided"
+        },
+        "decision_id": "dec-34280a4d6802",
+        "diagnostic_gaps": [
+          {
+            "family": "pattern.ab_alternation:extend",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:find_break",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "run_center"
+            ]
+          }
+        ],
         "evidence_considered": [],
         "excluded": [
           {
             "experience_id": "holdout.laundry_line_extend",
             "reasons": [
-              "reserved for held-out transfer evaluation; never selected during training"
+              "holdout: reserved for held-out evaluation; never selected during training"
             ]
           },
           {
             "experience_id": "offline.kitchen_table_pattern",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline', 'co_play']"
             ]
           },
           {
             "experience_id": "offline.pattern_walk",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline']"
             ]
           }
         ],
-        "inputs_digest": "c205590ba574",
-        "planner_version": "0.1.0",
+        "inputs_digest": "60913a04a1e2",
+        "planner_version": "0.2.0",
         "request": {
           "day": 2,
           "mentor_available": false,
           "mode": "solo"
         },
-        "schema": "alw.decision.v0.1",
+        "schema": "alw.decision.v0.2",
         "selected": {
           "experience_id": "music.clap_stomp_predict",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "prediction of pattern.repeat.ab is 'unknown' (confidence none)",
+            "prediction of pattern.ab_alternation is 'unknown' (confidence none)",
             "'music' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:prediction"
+            "pattern.ab_alternation:prediction"
           ]
         },
         "tie_break": {
@@ -1465,24 +1974,38 @@
             "music.clap_stomp_predict",
             "music.free_rhythm",
             "nature.leaf_path_predict",
-            "nature.stepping_stone_break",
             "music.abb_rhythm_predict"
           ]
         }
       },
-      "label": "after the diagnostic task",
+      "label": "after recognition",
       "step": 4,
       "type": "plan"
     },
     {
+      "evaluation_intake": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [],
+        "evidence": [],
+        "warnings": []
+      },
       "followed_last_recommendation": true,
       "interpreted": {
         "evidence": [
           {
             "assistance": "none",
             "basis": {
+              "attempts": [
+                "training:syn-s03:music.clap_stomp_predict#1:t1#1",
+                "training:syn-s03:music.clap_stomp_predict#1:t2#1",
+                "training:syn-s03:music.clap_stomp_predict#1:t3#1"
+              ],
               "chance_tail_lower": 1.0,
-              "chance_tail_upper": 0.0833,
+              "chance_tail_upper": 0.083333,
+              "episodes": [
+                "syn-s03:music.clap_stomp_predict#1"
+              ],
+              "first_pos": 6,
               "options_per_trial": [
                 2,
                 2,
@@ -1490,28 +2013,33 @@
               ],
               "rule_consistent": 3,
               "scored_trials": 3,
-              "strategy_consistency": {
+              "strategy_fit": {
                 "alternate_last": "3/3",
                 "position_bias": "1/3",
                 "repeat_last": "0/3",
-                "rule": "3/3"
-              }
+                "rule": "3/3",
+                "run_center": "0/0",
+                "short_window": "0/3"
+              },
+              "task_families": [
+                "pattern.ab_alternation:predict"
+              ]
             },
             "competing_explanations": [
-              "random choice among the displayed options (P≥3/3 by chance = 0.0833)",
-              "switches to the other item; enough for AB, but no repeating-unit idea"
+              "random choice among the displayed options (P≥3/3 by chance = 0.083333)",
+              "switches to the other item (alternation only, no repeating-unit idea)"
             ],
-            "concept_id": "pattern.repeat.ab",
+            "concept_id": "pattern.ab_alternation",
             "context": "music",
             "day": 2,
             "dimension": "prediction",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-1ae7a4970ca6",
+            "evidence_id": "ev-2451454e0f29",
             "experience_id": "music.clap_stomp_predict",
             "experience_version": "0.1.0",
             "flags": [],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
               "syn-s03-e001",
               "syn-s03-e002",
@@ -1521,60 +2049,28 @@
               "syn-s03-e008"
             ],
             "rule_id": "R-PRD-01",
-            "schema": "alw.evidence.v0.1",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s03",
             "source": "app",
-            "strength": "weak"
-          },
-          {
-            "assistance": "none",
-            "basis": {
-              "base_evidence": "ev-1ae7a4970ca6",
-              "from_contexts": [
-                "nature"
-              ],
-              "to_context": "music"
-            },
-            "competing_explanations": [
-              "the new context may share surface features with earlier ones",
-              "random choice among the displayed options (P≥3/3 by chance = 0.0833)",
-              "switches to the other item; enough for AB, but no repeating-unit idea"
-            ],
-            "concept_id": "pattern.repeat.ab",
-            "context": "music",
-            "day": 2,
-            "dimension": "transfer",
-            "direction": "supports",
-            "evaluation_role": "training",
-            "evidence_id": "ev-c9c1b9428005",
-            "experience_id": "music.clap_stomp_predict",
-            "experience_version": "0.1.0",
-            "flags": [
-              "derived"
-            ],
-            "interpreter_version": "0.1.0",
-            "observation_refs": [
-              "syn-s03-e001",
-              "syn-s03-e002",
-              "syn-s03-e004",
-              "syn-s03-e005",
-              "syn-s03-e007",
-              "syn-s03-e008"
-            ],
-            "rule_id": "R-TRF-01",
-            "schema": "alw.evidence.v0.1",
-            "source": "app",
-            "strength": "weak"
+            "strength": "weak",
+            "support_unit": "first_exposure"
           }
         ],
         "notes": [],
-        "routed_to_holdout_ledger": [],
         "trial_outcomes": [
           {
             "answer": "stomp",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s03:music.clap_stomp_predict#1:t1#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
+            "context": "music",
+            "day": 2,
+            "dimension": "prediction",
+            "episode": "syn-s03:music.clap_stomp_predict#1",
             "experience_id": "music.clap_stomp_predict",
+            "family": "pattern.ab_alternation:predict",
+            "first_pos": 6,
             "flags": [],
             "observation_refs": [
               "syn-s03-e001",
@@ -1583,20 +2079,36 @@
             "options": 2,
             "rule_answer": "stomp",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
             "strategies_consistent": [
               "rule",
               "position_bias",
               "alternate_last"
             ],
+            "structure": "9192e3c42d04",
+            "support_unit": "first_exposure",
             "task": "predict",
             "trial_id": "t1"
           },
           {
             "answer": "stomp",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s03:music.clap_stomp_predict#1:t2#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
+            "context": "music",
+            "day": 2,
+            "dimension": "prediction",
+            "episode": "syn-s03:music.clap_stomp_predict#1",
             "experience_id": "music.clap_stomp_predict",
+            "family": "pattern.ab_alternation:predict",
+            "first_pos": 7,
             "flags": [],
             "observation_refs": [
               "syn-s03-e004",
@@ -1605,19 +2117,35 @@
             "options": 2,
             "rule_answer": "stomp",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
             "strategies_consistent": [
               "rule",
               "alternate_last"
             ],
+            "structure": "4a18f0974940",
+            "support_unit": "first_exposure",
             "task": "predict",
             "trial_id": "t2"
           },
           {
             "answer": "stomp",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s03:music.clap_stomp_predict#1:t3#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
+            "context": "music",
+            "day": 2,
+            "dimension": "prediction",
+            "episode": "syn-s03:music.clap_stomp_predict#1",
             "experience_id": "music.clap_stomp_predict",
+            "family": "pattern.ab_alternation:predict",
+            "first_pos": 8,
             "flags": [],
             "observation_refs": [
               "syn-s03-e007",
@@ -1626,10 +2154,19 @@
             "options": 3,
             "rule_answer": "stomp",
             "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
             "strategies_consistent": [
               "rule",
               "alternate_last"
             ],
+            "structure": "b3627b795d8a",
+            "support_unit": "first_exposure",
             "task": "predict",
             "trial_id": "t3"
           }
@@ -1656,19 +2193,15 @@
         "warnings": []
       },
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 2,
         "mode": "solo",
         "session_id": "syn-s03"
       },
       "state_after": {
-        "pattern.repeat.ab": {
-          "alternative_explanations": {
-            "alternate_last": "7/9",
-            "position_bias": "3/9",
-            "repeat_last": "2/9",
-            "rule": "9/9"
-          },
+        "pattern.ab_alternation": {
           "contexts_seen": [
+            "construction",
             "music",
             "nature"
           ],
@@ -1677,27 +2210,40 @@
             "execution": "emerging (low)",
             "explanation": "unknown (none)",
             "prediction": "emerging (low)",
-            "recognition": "unknown (none)",
+            "recognition": "emerging (low)",
             "retention": "unknown (none)",
-            "transfer": "emerging (low)"
+            "transfer": "unknown (none)"
+          },
+          "families": {
+            "pattern.ab_alternation:extend": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            },
+            "pattern.ab_alternation:find_break": {
+              "rule_fit": "2/2",
+              "unresolved_rivals": [
+                "run_center"
+              ]
+            },
+            "pattern.ab_alternation:predict": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            }
           }
         },
-        "pattern.repeat.abb": {
-          "alternative_explanations": {
-            "alternate_last": "1/3",
-            "position_bias": "1/3",
-            "repeat_last": "2/3",
-            "rule": "3/3"
-          },
-          "contexts_seen": [
-            "construction"
-          ],
+        "pattern.abb_extension": {
+          "contexts_seen": [],
           "dimensions": {
-            "execution": "emerging (low)",
+            "execution": "unknown (none)",
             "prediction": "unknown (none)",
             "recognition": "unknown (none)",
             "transfer": "unknown (none)"
-          }
+          },
+          "families": {}
         }
       },
       "step": 5,
@@ -1709,178 +2255,226 @@
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "explanation of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "explanation of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "an adult is available: off-screen activity meets a need",
                 "rule": "offline"
               },
               {
+                "evidence_refs": [],
                 "points": 2,
-                "reason": "pattern.repeat.ab:explanation can only be evidenced with an adult present",
+                "reason": "pattern.ab_alternation:explanation can only be evidenced with an adult present",
                 "rule": "adult_only"
               }
             ],
+            "evidence_score": 5,
             "experience_id": "offline.kitchen_table_pattern",
             "score": 6
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
-                "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              }
-            ],
-            "experience_id": "nature.stepping_stone_break",
-            "score": 4
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "an adult is available: off-screen activity meets a need",
                 "rule": "offline"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "offline.pattern_walk",
+            "proposed_mode": "guided_offline",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
-            "experience_id": "construction.bead_string_fix",
-            "score": 3
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              }
-            ],
+            "evidence_score": 3,
             "experience_id": "construction.free_build",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.free_rhythm",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "nature.frog_lily_extend",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-2451454e0f29"
+                ],
                 "points": 2,
-                "reason": "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "prediction of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "nature.leaf_path_predict",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
+                "points": 2,
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "nature.stepping_stone_break",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.abb is 'unknown' (confidence none)",
+                "reason": "execution of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 3,
+            "experience_id": "construction.abb_tower_extend",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "prediction of pattern.abb_extension is 'unknown' (confidence none)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 3,
             "experience_id": "music.abb_rhythm_predict",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 2,
+            "experience_id": "construction.bead_string_fix",
+            "score": 2
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 2,
             "experience_id": "construction.block_tower_extend",
             "score": 2
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "music.drum_high_low_continue",
             "score": 2
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-2451454e0f29"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.abb is 'emerging' (confidence low)",
-                "rule": "need"
-              }
-            ],
-            "experience_id": "construction.abb_tower_extend",
-            "score": 2
-          },
-          {
-            "components": [
-              {
-                "points": 2,
-                "reason": "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "prediction of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": -4,
-                "reason": "same experience as the last episode",
+                "reason": "same experience as the most recent episode (chronological)",
                 "rule": "repeat"
               }
             ],
+            "evidence_score": -2,
             "experience_id": "music.clap_stomp_predict",
             "score": -2
           }
@@ -1888,25 +2482,25 @@
         "computed_choice": {
           "experience_id": "offline.kitchen_table_pattern",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "explanation of pattern.repeat.ab is 'unknown' (confidence none)",
+            "explanation of pattern.ab_alternation is 'unknown' (confidence none)",
             "an adult is available: off-screen activity meets a need",
-            "pattern.repeat.ab:explanation can only be evidenced with an adult present"
+            "pattern.ab_alternation:explanation can only be evidenced with an adult present"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:execution",
-            "pattern.repeat.ab:explanation"
+            "pattern.ab_alternation:execution",
+            "pattern.ab_alternation:explanation"
           ]
         },
         "constraint_checks": [
           {
             "check": "holdout_reserved",
-            "result": "holdout experiences never offered during training"
+            "result": "holdout experiences are never offered during training"
           },
           {
             "check": "screen_budget",
-            "result": "0/3 digital episodes on day 3"
+            "result": "0/3 digital episodes on day 3; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)"
           },
           {
             "check": "adult_available",
@@ -1917,38 +2511,63 @@
             "result": []
           }
         ],
-        "decision_id": "dec-b378487fc49f",
-        "evidence_considered": [
-          "ev-6b2ab7689cc6"
+        "decision_basis": {
+          "kind": "evidence",
+          "note": "evidence-based components alone rank the selected option first"
+        },
+        "decision_id": "dec-dd3bc1019cae",
+        "diagnostic_gaps": [
+          {
+            "family": "pattern.ab_alternation:extend",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:find_break",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "run_center"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:predict",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          }
         ],
+        "evidence_considered": [],
         "excluded": [
           {
             "experience_id": "holdout.laundry_line_extend",
             "reasons": [
-              "reserved for held-out transfer evaluation; never selected during training"
+              "holdout: reserved for held-out evaluation; never selected during training"
             ]
           }
         ],
-        "inputs_digest": "1075eb95ad4b",
-        "planner_version": "0.1.0",
+        "inputs_digest": "35b00935b987",
+        "planner_version": "0.2.0",
         "request": {
           "day": 3,
           "mentor_available": true,
           "mode": "co_play"
         },
-        "schema": "alw.decision.v0.1",
+        "schema": "alw.decision.v0.2",
         "selected": {
           "experience_id": "offline.kitchen_table_pattern",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "explanation of pattern.repeat.ab is 'unknown' (confidence none)",
+            "explanation of pattern.ab_alternation is 'unknown' (confidence none)",
             "an adult is available: off-screen activity meets a need",
-            "pattern.repeat.ab:explanation can only be evidenced with an adult present"
+            "pattern.ab_alternation:explanation can only be evidenced with an adult present"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:execution",
-            "pattern.repeat.ab:explanation"
+            "pattern.ab_alternation:execution",
+            "pattern.ab_alternation:explanation"
           ]
         }
       },
@@ -1957,12 +2576,23 @@
       "type": "plan"
     },
     {
+      "evaluation_intake": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [],
+        "evidence": [],
+        "warnings": []
+      },
       "followed_last_recommendation": true,
       "interpreted": {
         "evidence": [
           {
             "assistance": "none",
             "basis": {
+              "corroborated": false,
+              "episodes": [
+                "mentor:syn-s04-m00"
+              ],
+              "first_pos": 9,
               "observed_behavior": "extended_pattern_correctly"
             },
             "competing_explanations": [
@@ -1970,31 +2600,38 @@
               "adult cueing during the activity",
               "a familiar home routine rather than the pattern idea"
             ],
-            "concept_id": "pattern.repeat.ab",
+            "concept_id": "pattern.ab_alternation",
             "context": "home",
             "day": 3,
             "dimension": "execution",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-b4bd132c10c3",
+            "evidence_id": "ev-bd1e9ebef27b",
             "experience_id": "offline.kitchen_table_pattern",
             "experience_version": "0.1.0",
             "flags": [
               "observer:parent",
               "reliability:single_observer"
             ],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
               "syn-s04-m00"
             ],
             "rule_id": "R-MEN-01",
-            "schema": "alw.evidence.v0.1",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s04",
             "source": "mentor",
-            "strength": "weak"
+            "strength": "weak",
+            "support_unit": "observation"
           },
           {
             "assistance": "none",
             "basis": {
+              "corroborated": false,
+              "episodes": [
+                "mentor:syn-s04-m01"
+              ],
+              "first_pos": 10,
               "observed_behavior": "described_rule"
             },
             "competing_explanations": [
@@ -2002,37 +2639,50 @@
               "adult cueing during the activity",
               "a familiar home routine rather than the pattern idea"
             ],
-            "concept_id": "pattern.repeat.ab",
+            "concept_id": "pattern.ab_alternation",
             "context": "home",
             "day": 3,
             "dimension": "explanation",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-03c73e177969",
+            "evidence_id": "ev-c09176a61677",
             "experience_id": "offline.kitchen_table_pattern",
             "experience_version": "0.1.0",
             "flags": [
               "observer:parent",
               "reliability:single_observer"
             ],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
               "syn-s04-m01"
             ],
             "rule_id": "R-MEN-01",
-            "schema": "alw.evidence.v0.1",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s04",
             "source": "mentor",
-            "strength": "weak"
+            "strength": "weak",
+            "support_unit": "observation"
           },
           {
             "assistance": "none",
             "basis": {
-              "base_evidence": "ev-b4bd132c10c3",
-              "from_contexts": [
-                "music",
-                "nature"
+              "anchor_context": "nature",
+              "anchor_day": 0,
+              "anchor_evidence": "ev-4bed6cd6bd68",
+              "anchor_observation_refs": [
+                "syn-s01-e001",
+                "syn-s01-e002",
+                "syn-s01-e003",
+                "syn-s01-e004",
+                "syn-s01-e005",
+                "syn-s01-e006"
               ],
-              "to_context": "home"
+              "target_context": "home",
+              "target_day": 3,
+              "target_evidence": "ev-bd1e9ebef27b",
+              "target_observation_refs": [
+                "syn-s04-m00"
+              ]
             },
             "competing_explanations": [
               "the new context may share surface features with earlier ones",
@@ -2040,26 +2690,35 @@
               "adult cueing during the activity",
               "a familiar home routine rather than the pattern idea"
             ],
-            "concept_id": "pattern.repeat.ab",
+            "concept_id": "pattern.ab_alternation",
             "context": "home",
             "day": 3,
             "dimension": "transfer",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-8e6121084095",
+            "evidence_id": "ev-718bbaa00c23",
             "experience_id": "offline.kitchen_table_pattern",
             "experience_version": "0.1.0",
             "flags": [
-              "derived"
+              "derived",
+              "transfer_of:execution"
             ],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
+              "syn-s01-e001",
+              "syn-s01-e002",
+              "syn-s01-e003",
+              "syn-s01-e004",
+              "syn-s01-e005",
+              "syn-s01-e006",
               "syn-s04-m00"
             ],
             "rule_id": "R-TRF-01",
-            "schema": "alw.evidence.v0.1",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s04",
             "source": "mentor",
-            "strength": "weak"
+            "strength": "weak",
+            "support_unit": "derived"
           }
         ],
         "notes": [
@@ -2070,10 +2729,9 @@
             ]
           }
         ],
-        "routed_to_holdout_ledger": [],
         "trial_outcomes": []
       },
-      "label": "offline: mentor observations",
+      "label": "offline: adult observations (single observer)",
       "observed": {
         "accepted_events": [],
         "accepted_mentor_observations": [
@@ -2085,49 +2743,58 @@
         "warnings": []
       },
       "session": {
+        "assistance_verification": "unverified",
         "day": 3,
         "mode": "guided_offline",
         "session_id": "syn-s04"
       },
       "state_after": {
-        "pattern.repeat.ab": {
-          "alternative_explanations": {
-            "alternate_last": "7/9",
-            "position_bias": "3/9",
-            "repeat_last": "2/9",
-            "rule": "9/9"
-          },
+        "pattern.ab_alternation": {
           "contexts_seen": [
+            "construction",
             "home",
             "music",
             "nature"
           ],
           "dimensions": {
             "application": "unknown (none)",
-            "execution": "observed (medium)",
+            "execution": "emerging (low)",
             "explanation": "emerging (low)",
             "prediction": "emerging (low)",
-            "recognition": "unknown (none)",
+            "recognition": "emerging (low)",
             "retention": "unknown (none)",
-            "transfer": "observed (medium)"
+            "transfer": "emerging (low)"
+          },
+          "families": {
+            "pattern.ab_alternation:extend": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            },
+            "pattern.ab_alternation:find_break": {
+              "rule_fit": "2/2",
+              "unresolved_rivals": [
+                "run_center"
+              ]
+            },
+            "pattern.ab_alternation:predict": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            }
           }
         },
-        "pattern.repeat.abb": {
-          "alternative_explanations": {
-            "alternate_last": "1/3",
-            "position_bias": "1/3",
-            "repeat_last": "2/3",
-            "rule": "3/3"
-          },
-          "contexts_seen": [
-            "construction"
-          ],
+        "pattern.abb_extension": {
+          "contexts_seen": [],
           "dimensions": {
-            "execution": "emerging (low)",
+            "execution": "unknown (none)",
             "prediction": "unknown (none)",
             "recognition": "unknown (none)",
             "transfer": "unknown (none)"
-          }
+          },
+          "families": {}
         }
       },
       "step": 7,
@@ -2139,223 +2806,221 @@
           {
             "components": [
               {
-                "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68",
+                  "ev-bd1e9ebef27b"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               },
               {
-                "points": 2,
-                "reason": "pattern.repeat.ab observed elsewhere; 'construction' is a new context for it",
-                "rule": "transfer"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              }
-            ],
-            "experience_id": "construction.bead_string_fix",
-            "score": 7
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
-                "points": 2,
-                "reason": "pattern.repeat.ab observed elsewhere; 'construction' is a new context for it",
-                "rule": "transfer"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              }
-            ],
-            "experience_id": "construction.free_build",
-            "score": 7
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              },
-              {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
                 "rule": "interest"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
                 "reason": "'nature' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
-            "experience_id": "nature.stepping_stone_break",
-            "score": 7
-          },
-          {
-            "components": [
-              {
-                "points": 2,
-                "reason": "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
-                "rule": "need"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              },
-              {
-                "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              },
-              {
-                "points": 1,
-                "reason": "'nature' not used in the last 3 episodes",
-                "rule": "novelty"
-              }
-            ],
-            "experience_id": "nature.leaf_path_predict",
-            "score": 6
-          },
-          {
-            "components": [
-              {
-                "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
-                "rule": "need"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              }
-            ],
-            "experience_id": "music.free_rhythm",
-            "score": 5
-          },
-          {
-            "components": [
-              {
-                "points": 2,
-                "reason": "pattern.repeat.ab observed elsewhere; 'construction' is a new context for it",
-                "rule": "transfer"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              }
-            ],
-            "experience_id": "construction.block_tower_extend",
-            "score": 4
-          },
-          {
-            "components": [
-              {
-                "points": 2,
-                "reason": "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
-                "rule": "need"
-              },
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              }
-            ],
-            "experience_id": "music.clap_stomp_predict",
-            "score": 4
-          },
-          {
-            "components": [
-              {
-                "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
-              },
-              {
-                "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              },
-              {
-                "points": 1,
-                "reason": "'nature' not used in the last 3 episodes",
-                "rule": "novelty"
-              }
-            ],
+            "evidence_score": 2,
             "experience_id": "nature.frog_lily_extend",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-2451454e0f29"
+                ],
+                "points": 2,
+                "reason": "prediction of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "nature.leaf_path_predict",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
+                "points": 2,
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'nature' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "nature.stepping_stone_break",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.abb is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 3,
+            "experience_id": "construction.free_build",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 3,
+            "experience_id": "music.free_rhythm",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "execution of pattern.abb_extension is 'unknown' (confidence none)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 3,
+            "experience_id": "construction.abb_tower_extend",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "prediction of pattern.abb_extension is 'unknown' (confidence none)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 3,
             "experience_id": "music.abb_rhythm_predict",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
                 "points": 2,
-                "reason": "8 days since the last evidence for pattern.repeat.ab: retention can be checked",
-                "rule": "retention"
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
               }
             ],
-            "experience_id": "music.drum_high_low_continue",
+            "evidence_score": 2,
+            "experience_id": "construction.bead_string_fix",
             "score": 2
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68",
+                  "ev-bd1e9ebef27b"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.abb is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               }
             ],
-            "experience_id": "construction.abb_tower_extend",
+            "evidence_score": 2,
+            "experience_id": "construction.block_tower_extend",
+            "score": 2
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-2451454e0f29"
+                ],
+                "points": 2,
+                "reason": "prediction of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "music.clap_stomp_predict",
+            "score": 2
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68",
+                  "ev-bd1e9ebef27b"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "music.drum_high_low_continue",
             "score": 2
           }
         ],
         "computed_choice": {
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.frog_lily_extend",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
-            "pattern.repeat.ab observed elsewhere; 'construction' is a new context for it",
-            "8 days since the last evidence for pattern.repeat.ab: retention can be checked"
+            "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+            "mentor-declared interest in 'nature' (soft preference, not evidence)",
+            "'nature' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:recognition",
-            "pattern.repeat.ab:retention",
-            "pattern.repeat.ab:transfer"
+            "pattern.ab_alternation:execution"
           ]
         },
         "constraint_checks": [
           {
             "check": "holdout_reserved",
-            "result": "holdout experiences never offered during training"
+            "result": "holdout experiences are never offered during training"
           },
           {
             "check": "screen_budget",
-            "result": "0/3 digital episodes on day 11"
+            "result": "0/3 digital episodes on day 12; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)"
           },
           {
             "check": "adult_available",
@@ -2366,231 +3031,373 @@
             "result": []
           }
         ],
-        "decision_id": "dec-85f1be587d72",
-        "evidence_considered": [],
+        "decision_basis": {
+          "kind": "preference_or_tie",
+          "note": "evidence does not separate the selected option from nature.leaf_path_predict, nature.stepping_stone_break, construction.free_build, music.free_rhythm, construction.abb_tower_extend …; preference components or the tie-break decided"
+        },
+        "decision_id": "dec-e8af92db5a2d",
+        "diagnostic_gaps": [
+          {
+            "family": "pattern.ab_alternation:extend",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:find_break",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "run_center"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:predict",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          }
+        ],
+        "evidence_considered": [
+          "ev-4bed6cd6bd68",
+          "ev-bd1e9ebef27b"
+        ],
         "excluded": [
           {
             "experience_id": "holdout.laundry_line_extend",
             "reasons": [
-              "reserved for held-out transfer evaluation; never selected during training"
+              "holdout: reserved for held-out evaluation; never selected during training"
             ]
           },
           {
             "experience_id": "offline.kitchen_table_pattern",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline', 'co_play']"
             ]
           },
           {
             "experience_id": "offline.pattern_walk",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline']"
             ]
           }
         ],
-        "inputs_digest": "b0794f8a0692",
-        "planner_version": "0.1.0",
+        "inputs_digest": "5af07817231f",
+        "planner_version": "0.2.0",
         "request": {
-          "day": 11,
+          "day": 12,
           "mentor_available": false,
           "mode": "solo"
         },
-        "schema": "alw.decision.v0.1",
+        "schema": "alw.decision.v0.2",
         "selected": {
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.frog_lily_extend",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "recognition of pattern.repeat.ab is 'unknown' (confidence none)",
-            "pattern.repeat.ab observed elsewhere; 'construction' is a new context for it",
-            "8 days since the last evidence for pattern.repeat.ab: retention can be checked"
+            "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+            "mentor-declared interest in 'nature' (soft preference, not evidence)",
+            "'nature' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:recognition",
-            "pattern.repeat.ab:retention",
-            "pattern.repeat.ab:transfer"
+            "pattern.ab_alternation:execution"
           ]
         },
         "tie_break": {
           "rule": "more foundational objective first (prerequisite depth), then experience id",
           "tied": [
-            "construction.bead_string_fix",
-            "construction.free_build",
+            "nature.frog_lily_extend",
+            "nature.leaf_path_predict",
             "nature.stepping_stone_break"
           ]
         }
       },
-      "label": "eight days later",
+      "label": "nine days later",
       "step": 8,
       "type": "plan"
     },
     {
-      "followed_last_recommendation": true,
+      "evaluation_intake": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [],
+        "evidence": [],
+        "warnings": []
+      },
+      "followed_last_recommendation": false,
       "interpreted": {
         "evidence": [
           {
             "assistance": "none",
             "basis": {
+              "attempts": [
+                "training:syn-s05:nature.leaf_path_predict#1:t1#1",
+                "training:syn-s05:nature.leaf_path_predict#1:t2#1",
+                "training:syn-s05:nature.leaf_path_predict#1:t3#1"
+              ],
               "chance_tail_lower": 1.0,
-              "chance_tail_upper": 0.0278,
+              "chance_tail_upper": 0.083333,
+              "episodes": [
+                "syn-s05:nature.leaf_path_predict#1"
+              ],
+              "first_pos": 11,
               "options_per_trial": [
-                6,
-                6
+                2,
+                2,
+                3
               ],
-              "rule_consistent": 2,
-              "scored_trials": 2,
-              "strategy_consistency": {
-                "alternate_last": "0/2",
-                "position_bias": "0/2",
-                "repeat_last": "0/2",
-                "rule": "2/2"
-              }
+              "rule_consistent": 3,
+              "scored_trials": 3,
+              "strategy_fit": {
+                "alternate_last": "3/3",
+                "position_bias": "1/3",
+                "repeat_last": "0/3",
+                "rule": "3/3",
+                "run_center": "0/0",
+                "short_window": "0/3"
+              },
+              "task_families": [
+                "pattern.ab_alternation:predict"
+              ]
             },
             "competing_explanations": [
-              "random choice among the displayed options (P≥2/2 by chance = 0.0278)"
+              "random choice among the displayed options (P≥3/3 by chance = 0.083333)",
+              "switches to the other item (alternation only, no repeating-unit idea)",
+              "same structure seen before with other symbols: not an additional independent success"
             ],
-            "concept_id": "pattern.repeat.ab",
-            "context": "construction",
-            "day": 11,
-            "dimension": "recognition",
+            "concept_id": "pattern.ab_alternation",
+            "context": "nature",
+            "day": 12,
+            "dimension": "prediction",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-1559671c9e26",
-            "experience_id": "construction.bead_string_fix",
-            "experience_version": "0.1.0",
-            "flags": [],
-            "interpreter_version": "0.1.0",
-            "observation_refs": [
-              "syn-s05-e001",
-              "syn-s05-e002",
-              "syn-s05-e003",
-              "syn-s05-e004"
-            ],
-            "rule_id": "R-REC-01",
-            "schema": "alw.evidence.v0.1",
-            "source": "app",
-            "strength": "moderate"
-          },
-          {
-            "assistance": "none",
-            "basis": {
-              "base_evidence": "ev-1559671c9e26",
-              "from_contexts": [
-                "home",
-                "music",
-                "nature"
-              ],
-              "to_context": "construction"
-            },
-            "competing_explanations": [
-              "the new context may share surface features with earlier ones",
-              "random choice among the displayed options (P≥2/2 by chance = 0.0278)"
-            ],
-            "concept_id": "pattern.repeat.ab",
-            "context": "construction",
-            "day": 11,
-            "dimension": "transfer",
-            "direction": "supports",
-            "evaluation_role": "training",
-            "evidence_id": "ev-20cf2306dbf2",
-            "experience_id": "construction.bead_string_fix",
+            "evidence_id": "ev-ed56ccd88a50",
+            "experience_id": "nature.leaf_path_predict",
             "experience_version": "0.1.0",
             "flags": [
-              "derived"
+              "structural_repeat"
             ],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
             "observation_refs": [
               "syn-s05-e001",
               "syn-s05-e002",
-              "syn-s05-e003",
-              "syn-s05-e004"
+              "syn-s05-e004",
+              "syn-s05-e005",
+              "syn-s05-e007",
+              "syn-s05-e008"
             ],
-            "rule_id": "R-TRF-01",
-            "schema": "alw.evidence.v0.1",
+            "rule_id": "R-PRD-01",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s05",
             "source": "app",
-            "strength": "moderate"
+            "strength": "weak",
+            "support_unit": "structural_repeat"
           },
           {
             "assistance": "none",
             "basis": {
-              "base_evidence": "ev-1559671c9e26",
-              "days_since_last_independent_support": 8
+              "anchor_day": 2,
+              "anchor_evidence": "ev-2451454e0f29",
+              "anchor_observation_refs": [
+                "syn-s03-e001",
+                "syn-s03-e002",
+                "syn-s03-e004",
+                "syn-s03-e005",
+                "syn-s03-e007",
+                "syn-s03-e008"
+              ],
+              "days_since_anchor": 10,
+              "days_since_last_exposure": 10,
+              "target_evidence": "ev-ed56ccd88a50",
+              "target_observation_refs": [
+                "syn-s05-e001",
+                "syn-s05-e002",
+                "syn-s05-e004",
+                "syn-s05-e005",
+                "syn-s05-e007",
+                "syn-s05-e008"
+              ]
             },
             "competing_explanations": [
               "practice outside the app in between is unknown",
-              "random choice among the displayed options (P≥2/2 by chance = 0.0278)"
+              "random choice among the displayed options (P≥3/3 by chance = 0.083333)",
+              "switches to the other item (alternation only, no repeating-unit idea)",
+              "same structure seen before with other symbols: not an additional independent success"
             ],
-            "concept_id": "pattern.repeat.ab",
-            "context": "construction",
-            "day": 11,
+            "concept_id": "pattern.ab_alternation",
+            "context": "nature",
+            "day": 12,
             "dimension": "retention",
             "direction": "supports",
             "evaluation_role": "training",
-            "evidence_id": "ev-6e42ec99028f",
-            "experience_id": "construction.bead_string_fix",
+            "evidence_id": "ev-07981992ffde",
+            "experience_id": "nature.leaf_path_predict",
             "experience_version": "0.1.0",
             "flags": [
-              "derived"
+              "derived",
+              "retention_of:prediction"
             ],
-            "interpreter_version": "0.1.0",
+            "interpreter_version": "0.2.0",
+            "observation_refs": [
+              "syn-s03-e001",
+              "syn-s03-e002",
+              "syn-s03-e004",
+              "syn-s03-e005",
+              "syn-s03-e007",
+              "syn-s03-e008",
+              "syn-s05-e001",
+              "syn-s05-e002",
+              "syn-s05-e004",
+              "syn-s05-e005",
+              "syn-s05-e007",
+              "syn-s05-e008"
+            ],
+            "rule_id": "R-RET-01",
+            "schema": "alw.evidence.v0.2",
+            "session_id": "syn-s05",
+            "source": "app",
+            "strength": "weak",
+            "support_unit": "derived"
+          }
+        ],
+        "notes": [
+          {
+            "note": "transfer not derived for pattern.ab_alternation:prediction in 'nature': the target context was seen before (first exposure there: day 0, presentation)",
             "observation_refs": [
               "syn-s05-e001",
               "syn-s05-e002",
-              "syn-s05-e003",
-              "syn-s05-e004"
+              "syn-s05-e004",
+              "syn-s05-e005",
+              "syn-s05-e007",
+              "syn-s05-e008"
             ],
-            "rule_id": "R-RET-01",
-            "schema": "alw.evidence.v0.1",
-            "source": "app",
-            "strength": "weak"
+            "rule_id": "R-TRF-01"
           }
         ],
-        "notes": [],
-        "routed_to_holdout_ledger": [],
         "trial_outcomes": [
           {
-            "answer": "4",
+            "answer": "yellow_leaf",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s05:nature.leaf_path_predict#1:t1#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
-            "experience_id": "construction.bead_string_fix",
-            "flags": [],
+            "context": "nature",
+            "day": 12,
+            "dimension": "prediction",
+            "episode": "syn-s05:nature.leaf_path_predict#1",
+            "experience_id": "nature.leaf_path_predict",
+            "family": "pattern.ab_alternation:predict",
+            "first_pos": 11,
+            "flags": [
+              "structural_repeat"
+            ],
             "observation_refs": [
               "syn-s05-e001",
               "syn-s05-e002"
             ],
-            "options": 6,
-            "rule_answer": "4",
+            "options": 2,
+            "rule_answer": "yellow_leaf",
             "status": "scored",
-            "strategies_consistent": [
-              "rule"
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
             ],
-            "task": "find_break",
+            "strategies_consistent": [
+              "rule",
+              "position_bias",
+              "alternate_last"
+            ],
+            "structure": "9192e3c42d04",
+            "support_unit": "structural_repeat",
+            "task": "predict",
             "trial_id": "t1"
           },
           {
-            "answer": "2",
+            "answer": "yellow_leaf",
             "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
+            "attempt_id": "training:syn-s05:nature.leaf_path_predict#1:t2#1",
+            "concept_id": "pattern.ab_alternation",
             "consistent": true,
-            "experience_id": "construction.bead_string_fix",
-            "flags": [],
+            "context": "nature",
+            "day": 12,
+            "dimension": "prediction",
+            "episode": "syn-s05:nature.leaf_path_predict#1",
+            "experience_id": "nature.leaf_path_predict",
+            "family": "pattern.ab_alternation:predict",
+            "first_pos": 12,
+            "flags": [
+              "structural_repeat"
+            ],
             "observation_refs": [
-              "syn-s05-e003",
-              "syn-s05-e004"
+              "syn-s05-e004",
+              "syn-s05-e005"
             ],
-            "options": 6,
-            "rule_answer": "2",
+            "options": 2,
+            "rule_answer": "yellow_leaf",
             "status": "scored",
-            "strategies_consistent": [
-              "rule"
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
             ],
-            "task": "find_break",
+            "strategies_consistent": [
+              "rule",
+              "alternate_last"
+            ],
+            "structure": "4a18f0974940",
+            "support_unit": "structural_repeat",
+            "task": "predict",
             "trial_id": "t2"
+          },
+          {
+            "answer": "yellow_leaf",
+            "assistance": "none",
+            "attempt_id": "training:syn-s05:nature.leaf_path_predict#1:t3#1",
+            "concept_id": "pattern.ab_alternation",
+            "consistent": true,
+            "context": "nature",
+            "day": 12,
+            "dimension": "prediction",
+            "episode": "syn-s05:nature.leaf_path_predict#1",
+            "experience_id": "nature.leaf_path_predict",
+            "family": "pattern.ab_alternation:predict",
+            "first_pos": 13,
+            "flags": [
+              "structural_repeat"
+            ],
+            "observation_refs": [
+              "syn-s05-e007",
+              "syn-s05-e008"
+            ],
+            "options": 3,
+            "rule_answer": "yellow_leaf",
+            "status": "scored",
+            "strategies_applicable": [
+              "rule",
+              "position_bias",
+              "repeat_last",
+              "alternate_last",
+              "short_window"
+            ],
+            "strategies_consistent": [
+              "rule",
+              "alternate_last"
+            ],
+            "structure": "b3627b795d8a",
+            "support_unit": "structural_repeat",
+            "task": "predict",
+            "trial_id": "t3"
           }
         ]
       },
-      "label": "recognition after an 8-day gap",
+      "label": "predictions after 10 days without exposure: same structures as the music items (retention, not new evidence)",
       "observed": {
         "accepted_events": [
           "syn-s05-e000",
@@ -2598,7 +3405,12 @@
           "syn-s05-e002",
           "syn-s05-e003",
           "syn-s05-e004",
-          "syn-s05-e005"
+          "syn-s05-e005",
+          "syn-s05-e006",
+          "syn-s05-e007",
+          "syn-s05-e008",
+          "syn-s05-e009",
+          "syn-s05-e010"
         ],
         "accepted_mentor_observations": [],
         "ignored": [],
@@ -2606,18 +3418,13 @@
         "warnings": []
       },
       "session": {
-        "day": 11,
+        "assistance_verification": "verified_protocol",
+        "day": 12,
         "mode": "solo",
         "session_id": "syn-s05"
       },
       "state_after": {
-        "pattern.repeat.ab": {
-          "alternative_explanations": {
-            "alternate_last": "7/11",
-            "position_bias": "3/11",
-            "repeat_last": "2/11",
-            "rule": "11/11"
-          },
+        "pattern.ab_alternation": {
           "contexts_seen": [
             "construction",
             "home",
@@ -2626,91 +3433,50 @@
           ],
           "dimensions": {
             "application": "unknown (none)",
-            "execution": "observed (medium)",
+            "execution": "emerging (low)",
             "explanation": "emerging (low)",
             "prediction": "emerging (low)",
-            "recognition": "observed (low)",
+            "recognition": "emerging (low)",
             "retention": "emerging (low)",
-            "transfer": "observed (medium)"
+            "transfer": "emerging (low)"
+          },
+          "families": {
+            "pattern.ab_alternation:extend": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            },
+            "pattern.ab_alternation:find_break": {
+              "rule_fit": "2/2",
+              "unresolved_rivals": [
+                "run_center"
+              ]
+            },
+            "pattern.ab_alternation:predict": {
+              "rule_fit": "6/6",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            }
           }
         },
-        "pattern.repeat.abb": {
-          "alternative_explanations": {
-            "alternate_last": "1/3",
-            "position_bias": "1/3",
-            "repeat_last": "2/3",
-            "rule": "3/3"
-          },
-          "contexts_seen": [
-            "construction"
-          ],
+        "pattern.abb_extension": {
+          "contexts_seen": [],
           "dimensions": {
-            "execution": "emerging (low)",
+            "execution": "unknown (none)",
             "prediction": "unknown (none)",
             "recognition": "unknown (none)",
             "transfer": "unknown (none)"
-          }
+          },
+          "families": {}
         }
       },
       "step": 9,
       "type": "session"
     },
     {
-      "followed_last_recommendation": null,
-      "interpreted": {
-        "evidence": [],
-        "notes": [],
-        "routed_to_holdout_ledger": [
-          "ev-a4a866dd7058"
-        ],
-        "trial_outcomes": [
-          {
-            "answer": "sock",
-            "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
-            "consistent": true,
-            "experience_id": "holdout.laundry_line_extend",
-            "flags": [],
-            "observation_refs": [
-              "syn-h01-e001",
-              "syn-h01-e002"
-            ],
-            "options": 2,
-            "rule_answer": "sock",
-            "status": "scored",
-            "strategies_consistent": [
-              "rule",
-              "alternate_last"
-            ],
-            "task": "extend",
-            "trial_id": "t1"
-          },
-          {
-            "answer": "sock",
-            "assistance": "none",
-            "concept_id": "pattern.repeat.ab",
-            "consistent": true,
-            "experience_id": "holdout.laundry_line_extend",
-            "flags": [],
-            "observation_refs": [
-              "syn-h01-e003",
-              "syn-h01-e004"
-            ],
-            "options": 3,
-            "rule_answer": "sock",
-            "status": "scored",
-            "strategies_consistent": [
-              "rule",
-              "position_bias",
-              "alternate_last"
-            ],
-            "task": "extend",
-            "trial_id": "t2"
-          }
-        ]
-      },
-      "label": "held-out transfer check (evaluation only)",
-      "observed": {
+      "evaluation_intake": {
         "accepted_events": [
           "syn-h01-e000",
           "syn-h01-e001",
@@ -2720,23 +3486,33 @@
           "syn-h01-e005"
         ],
         "accepted_mentor_observations": [],
+        "evidence": [
+          "ev-fe2c0f8c0a56"
+        ],
+        "warnings": []
+      },
+      "followed_last_recommendation": null,
+      "interpreted": {
+        "evidence": [],
+        "notes": [],
+        "trial_outcomes": []
+      },
+      "label": "held-out check (evaluation only)",
+      "observed": {
+        "accepted_events": [],
+        "accepted_mentor_observations": [],
         "ignored": [],
         "rejected": [],
         "warnings": []
       },
       "session": {
-        "day": 12,
+        "assistance_verification": "verified_protocol",
+        "day": 13,
         "mode": "solo",
         "session_id": "syn-h01"
       },
       "state_after": {
-        "pattern.repeat.ab": {
-          "alternative_explanations": {
-            "alternate_last": "7/11",
-            "position_bias": "3/11",
-            "repeat_last": "2/11",
-            "rule": "11/11"
-          },
+        "pattern.ab_alternation": {
           "contexts_seen": [
             "construction",
             "home",
@@ -2745,30 +3521,43 @@
           ],
           "dimensions": {
             "application": "unknown (none)",
-            "execution": "observed (medium)",
+            "execution": "emerging (low)",
             "explanation": "emerging (low)",
             "prediction": "emerging (low)",
-            "recognition": "observed (low)",
+            "recognition": "emerging (low)",
             "retention": "emerging (low)",
-            "transfer": "observed (medium)"
+            "transfer": "emerging (low)"
+          },
+          "families": {
+            "pattern.ab_alternation:extend": {
+              "rule_fit": "3/3",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            },
+            "pattern.ab_alternation:find_break": {
+              "rule_fit": "2/2",
+              "unresolved_rivals": [
+                "run_center"
+              ]
+            },
+            "pattern.ab_alternation:predict": {
+              "rule_fit": "6/6",
+              "unresolved_rivals": [
+                "alternate_last"
+              ]
+            }
           }
         },
-        "pattern.repeat.abb": {
-          "alternative_explanations": {
-            "alternate_last": "1/3",
-            "position_bias": "1/3",
-            "repeat_last": "2/3",
-            "rule": "3/3"
-          },
-          "contexts_seen": [
-            "construction"
-          ],
+        "pattern.abb_extension": {
+          "contexts_seen": [],
           "dimensions": {
-            "execution": "emerging (low)",
+            "execution": "unknown (none)",
             "prediction": "unknown (none)",
             "recognition": "unknown (none)",
             "transfer": "unknown (none)"
-          }
+          },
+          "families": {}
         }
       },
       "step": 10,
@@ -2780,154 +3569,234 @@
           {
             "components": [
               {
-                "points": 2,
-                "reason": "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
+                "evidence_refs": [],
+                "points": 3,
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               },
               {
+                "evidence_refs": [],
                 "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              },
-              {
-                "points": 1,
-                "reason": "'nature' not used in the last 3 episodes",
+                "reason": "'construction' not used in the last 3 episodes",
                 "rule": "novelty"
               }
             ],
-            "experience_id": "nature.leaf_path_predict",
+            "evidence_score": 3,
+            "experience_id": "construction.free_build",
             "score": 4
           },
           {
             "components": [
               {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "execution of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'construction' not used in the last 3 episodes",
+                "rule": "novelty"
               }
             ],
-            "experience_id": "construction.free_build",
+            "evidence_score": 3,
+            "experience_id": "construction.abb_tower_extend",
+            "score": 4
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
+                "points": 2,
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'construction' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "construction.bead_string_fix",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68",
+                  "ev-bd1e9ebef27b"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "'construction' not used in the last 3 episodes",
+                "rule": "novelty"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "construction.block_tower_extend",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "application of pattern.repeat.ab is 'unknown' (confidence none)",
+                "reason": "application of pattern.ab_alternation is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.free_rhythm",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68",
+                  "ev-bd1e9ebef27b"
+                ],
+                "points": 2,
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "nature.frog_lily_extend",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [
+                  "ev-e34871e0ceeb"
+                ],
+                "points": 2,
+                "reason": "recognition of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
+              }
+            ],
+            "evidence_score": 2,
+            "experience_id": "nature.stepping_stone_break",
+            "score": 3
+          },
+          {
+            "components": [
+              {
+                "evidence_refs": [],
                 "points": 3,
-                "reason": "prediction of pattern.repeat.abb is 'unknown' (confidence none)",
+                "reason": "prediction of pattern.abb_extension is 'unknown' (confidence none)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 3,
             "experience_id": "music.abb_rhythm_predict",
             "score": 3
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-2451454e0f29",
+                  "ev-ed56ccd88a50"
+                ],
                 "points": 2,
-                "reason": "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
+                "reason": "prediction of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               }
             ],
+            "evidence_score": 2,
             "experience_id": "music.clap_stomp_predict",
             "score": 2
           },
           {
             "components": [
               {
-                "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              },
-              {
-                "points": 1,
-                "reason": "'nature' not used in the last 3 episodes",
-                "rule": "novelty"
-              }
-            ],
-            "experience_id": "nature.frog_lily_extend",
-            "score": 2
-          },
-          {
-            "components": [
-              {
-                "points": 1,
-                "reason": "mentor-declared interest in 'nature' (soft preference)",
-                "rule": "interest"
-              },
-              {
-                "points": 1,
-                "reason": "'nature' not used in the last 3 episodes",
-                "rule": "novelty"
-              }
-            ],
-            "experience_id": "nature.stepping_stone_break",
-            "score": 2
-          },
-          {
-            "components": [
-              {
+                "evidence_refs": [
+                  "ev-4bed6cd6bd68",
+                  "ev-bd1e9ebef27b"
+                ],
                 "points": 2,
-                "reason": "execution of pattern.repeat.abb is 'emerging' (confidence low)",
+                "reason": "execution of pattern.ab_alternation is 'emerging' (confidence low)",
                 "rule": "need"
               }
             ],
-            "experience_id": "construction.abb_tower_extend",
-            "score": 2
-          },
-          {
-            "components": [],
-            "experience_id": "construction.block_tower_extend",
-            "score": 0
-          },
-          {
-            "components": [],
+            "evidence_score": 2,
             "experience_id": "music.drum_high_low_continue",
-            "score": 0
+            "score": 2
           },
           {
             "components": [
               {
+                "evidence_refs": [
+                  "ev-2451454e0f29",
+                  "ev-ed56ccd88a50"
+                ],
+                "points": 2,
+                "reason": "prediction of pattern.ab_alternation is 'emerging' (confidence low)",
+                "rule": "need"
+              },
+              {
+                "evidence_refs": [],
                 "points": -4,
-                "reason": "same experience as the last episode",
+                "reason": "same experience as the most recent episode (chronological)",
                 "rule": "repeat"
+              },
+              {
+                "evidence_refs": [],
+                "points": 1,
+                "reason": "mentor-declared interest in 'nature' (soft preference, not evidence)",
+                "rule": "interest"
               }
             ],
-            "experience_id": "construction.bead_string_fix",
-            "score": -4
+            "evidence_score": -2,
+            "experience_id": "nature.leaf_path_predict",
+            "score": -1
           }
         ],
         "computed_choice": {
-          "experience_id": "nature.leaf_path_predict",
+          "experience_id": "construction.free_build",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
-            "mentor-declared interest in 'nature' (soft preference)",
-            "'nature' not used in the last 3 episodes"
+            "application of pattern.ab_alternation is 'unknown' (confidence none)",
+            "'construction' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:prediction"
+            "pattern.ab_alternation:application"
           ]
         },
         "constraint_checks": [
           {
             "check": "holdout_reserved",
-            "result": "holdout experiences never offered during training"
+            "result": "holdout experiences are never offered during training"
           },
           {
             "check": "screen_budget",
-            "result": "0/3 digital episodes on day 12"
+            "result": "0/3 digital episodes on day 13; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)"
           },
           {
             "check": "adult_available",
@@ -2938,49 +3807,82 @@
             "result": []
           }
         ],
-        "decision_id": "dec-6ae492adda99",
-        "evidence_considered": [
-          "ev-1ae7a4970ca6"
+        "decision_basis": {
+          "kind": "preference_or_tie",
+          "note": "evidence does not separate the selected option from construction.abb_tower_extend, music.free_rhythm, music.abb_rhythm_predict; preference components or the tie-break decided"
+        },
+        "decision_id": "dec-edf0228cf359",
+        "diagnostic_gaps": [
+          {
+            "family": "pattern.ab_alternation:extend",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:find_break",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "run_center"
+            ]
+          },
+          {
+            "family": "pattern.ab_alternation:predict",
+            "note": "these competing explanations stay open; broader diagnostic tasks are Issue #12",
+            "rivals_no_catalog_task_can_separate": [
+              "alternate_last"
+            ]
+          }
         ],
+        "evidence_considered": [],
         "excluded": [
           {
             "experience_id": "holdout.laundry_line_extend",
             "reasons": [
-              "reserved for held-out transfer evaluation; never selected during training"
+              "holdout: reserved for held-out evaluation; never selected during training"
             ]
           },
           {
             "experience_id": "offline.kitchen_table_pattern",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline', 'co_play']"
             ]
           },
           {
             "experience_id": "offline.pattern_walk",
             "reasons": [
-              "off-screen activity needs an adult, and none is available"
+              "adult: off-screen activity needs an adult, and none is available",
+              "mode: 'solo' is not a declared mode ['guided_offline']"
             ]
           }
         ],
-        "inputs_digest": "5d4fcbcc513e",
-        "planner_version": "0.1.0",
+        "inputs_digest": "f0f87eca8cea",
+        "planner_version": "0.2.0",
         "request": {
-          "day": 12,
+          "day": 13,
           "mentor_available": false,
           "mode": "solo"
         },
-        "schema": "alw.decision.v0.1",
+        "schema": "alw.decision.v0.2",
         "selected": {
-          "experience_id": "nature.leaf_path_predict",
+          "experience_id": "construction.free_build",
           "kind": "experience",
-          "objective": "pattern.repeat.ab",
+          "objective": "pattern.ab_alternation",
           "reasons": [
-            "prediction of pattern.repeat.ab is 'emerging' (confidence low)",
-            "mentor-declared interest in 'nature' (soft preference)",
-            "'nature' not used in the last 3 episodes"
+            "application of pattern.ab_alternation is 'unknown' (confidence none)",
+            "'construction' not used in the last 3 episodes"
           ],
           "target_dimensions": [
-            "pattern.repeat.ab:prediction"
+            "pattern.ab_alternation:application"
+          ]
+        },
+        "tie_break": {
+          "rule": "more foundational objective first (prerequisite depth), then experience id",
+          "tied": [
+            "construction.free_build",
+            "construction.abb_tower_extend"
           ]
         }
       },
@@ -2989,5 +3891,6 @@
       "type": "plan"
     }
   ],
-  "synthetic": true
+  "synthetic": true,
+  "view": "evaluator"
 }

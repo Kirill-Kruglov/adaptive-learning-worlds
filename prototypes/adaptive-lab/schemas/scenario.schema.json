@@ -1,52 +1,230 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "alw.scenario.v0.1",
+  "$id": "alw.scenario.v0.2",
   "title": "Synthetic replay scenario (fixture)",
-  "description": "A synthetic learner's history as ordered steps. Events inside 'session' steps are raw and are validated individually by the ingest layer, not by this schema, so invalid events can be fixtures too.",
+  "description": "A synthetic learner's history as ordered steps. Each step type requires its own body (tagged union). Events and mentor observations inside a session are raw and validated individually by ingest, so invalid records can be fixtures too.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "scenario_id", "description", "synthetic", "learner", "steps"],
+  "required": [
+    "schema",
+    "scenario_id",
+    "description",
+    "synthetic",
+    "learner",
+    "steps"
+  ],
   "properties": {
-    "schema": {"const": "alw.scenario.v0.1"},
-    "scenario_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-    "description": {"type": "string"},
-    "synthetic": {"const": true},
+    "schema": {
+      "const": "alw.scenario.v0.2"
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true
+    },
     "learner": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["learner_ref", "age_years", "declared_interests"],
+      "required": [
+        "learner_ref",
+        "age_years",
+        "declared_interests"
+      ],
       "properties": {
-        "learner_ref": {"type": "string", "pattern": "^syn-learner-[0-9]{2}$"},
-        "age_years": {"type": "integer", "minimum": 2, "maximum": 99},
-        "declared_interests": {"type": "array", "items": {"type": "string"}, "description": "Contexts a mentor said the learner enjoys. A soft preference, not a fact about the learner."}
+        "learner_ref": {
+          "type": "string",
+          "pattern": "^syn-learner-[0-9]{2}$"
+        },
+        "age_years": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 99
+        },
+        "declared_interests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Contexts a mentor said the learner enjoys. A soft preference, not a fact about the learner."
+        }
       }
     },
-    "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    }
   },
   "$defs": {
     "step": {
-      "type": "object",
-      "required": ["type"],
-      "properties": {
-        "type": {"enum": ["session", "plan", "mentor_directive"]},
-        "label": {"type": "string"},
-        "session": {"type": "object", "additionalProperties": false, "required": ["session_id", "day", "mode"], "properties": {"session_id": {"type": "string"}, "day": {"type": "integer", "minimum": 0}, "mode": {"enum": ["solo", "co_play", "paired", "classroom", "guided_offline"]}}},
-        "events": {"type": "array"},
-        "mentor_observations": {"type": "array"},
-        "request": {"type": "object", "additionalProperties": false, "required": ["day", "mode", "mentor_available"], "properties": {"day": {"type": "integer", "minimum": 0}, "mode": {"enum": ["solo", "co_play", "paired", "classroom", "guided_offline"]}, "mentor_available": {"type": "boolean"}}},
-        "directive": {
+      "oneOf": [
+        {
           "type": "object",
           "additionalProperties": false,
-          "required": ["directive_id", "action", "mentor_role", "reason"],
+          "required": [
+            "type",
+            "session",
+            "events"
+          ],
           "properties": {
-            "directive_id": {"type": "string"},
-            "action": {"enum": ["exclude_experience", "exclude_context", "select_next", "revoke"]},
-            "target": {"type": "string"},
-            "mentor_role": {"enum": ["parent", "caregiver", "educator", "specialist"]},
-            "reason": {"type": "string", "maxLength": 200}
+            "type": {
+              "const": "session"
+            },
+            "label": {
+              "type": "string"
+            },
+            "session": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "session_id",
+                "day",
+                "mode"
+              ],
+              "properties": {
+                "session_id": {
+                  "type": "string"
+                },
+                "day": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mode": {
+                  "enum": [
+                    "solo",
+                    "co_play",
+                    "paired",
+                    "classroom",
+                    "guided_offline"
+                  ]
+                },
+                "assistance_verification": {
+                  "enum": [
+                    "unverified",
+                    "verified_protocol"
+                  ],
+                  "description": "Default unverified. 'verified_protocol' stands for an independently verified assessment protocol (e.g. assessor-observed); mode alone never implies independence. Proposed for the shared contract in Issue #11."
+                }
+              }
+            },
+            "events": {
+              "type": "array"
+            },
+            "mentor_observations": {
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "request"
+          ],
+          "properties": {
+            "type": {
+              "const": "plan"
+            },
+            "label": {
+              "type": "string"
+            },
+            "request": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "day",
+                "mode",
+                "mentor_available"
+              ],
+              "properties": {
+                "day": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mode": {
+                  "enum": [
+                    "solo",
+                    "co_play",
+                    "paired",
+                    "classroom",
+                    "guided_offline"
+                  ]
+                },
+                "mentor_available": {
+                  "type": "boolean"
+                },
+                "screen_budget_per_day": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Caregiver/institution policy (Sprint 1). Absent = placeholder default, flagged in the decision."
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "directive"
+          ],
+          "properties": {
+            "type": {
+              "const": "mentor_directive"
+            },
+            "label": {
+              "type": "string"
+            },
+            "directive": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "directive_id",
+                "action",
+                "mentor_role",
+                "reason"
+              ],
+              "properties": {
+                "directive_id": {
+                  "type": "string"
+                },
+                "action": {
+                  "enum": [
+                    "exclude_experience",
+                    "exclude_context",
+                    "select_next",
+                    "revoke"
+                  ]
+                },
+                "target": {
+                  "type": "string"
+                },
+                "mentor_role": {
+                  "enum": [
+                    "parent",
+                    "caregiver",
+                    "educator",
+                    "specialist"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
           }
         }
-      }
+      ]
     }
   }
 }

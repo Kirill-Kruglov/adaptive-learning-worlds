@@ -8,7 +8,7 @@
     "learner_ref": "syn-learner-04"
   },
   "scenario_id": "contradiction",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "events": [
@@ -123,6 +123,7 @@
       ],
       "label": "music: all rule-consistent",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s31"
@@ -142,11 +143,12 @@
           "observed_behavior": "extended_pattern_incorrectly",
           "observer_role": "parent",
           "reliability": "single_observer",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s32"
         }
       ],
       "session": {
+        "assistance_verification": "unverified",
         "day": 1,
         "mode": "guided_offline",
         "session_id": "syn-s32"

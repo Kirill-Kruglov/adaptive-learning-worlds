@@ -1,5 +1,5 @@
 {
-  "description": "Independent success in one context, a diagnostic ABB task, a new context, an offline explanation, a retention check after a gap and a held-out transfer check that the planner never sees.",
+  "description": "Verified independent success in one context, recognition, predictions in a new context (transfer), an adult-observed explanation, a delayed check on structurally repeated items (retention without novelty), and a held-out check the planner never sees. Narrow claims only: AB alternation; rivals that the catalog cannot separate stay listed.",
   "learner": {
     "age_years": 4,
     "declared_interests": [
@@ -8,7 +8,7 @@
     "learner_ref": "syn-learner-01"
   },
   "scenario_id": "success",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "label": "first decision: nothing known yet",
@@ -130,8 +130,9 @@
           "session_id": "syn-s01"
         }
       ],
-      "label": "nature: all three extend trials rule-consistent",
+      "label": "nature: three extend trials, rule-consistent",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s01"
@@ -153,7 +154,7 @@
           "action": "experience_started",
           "assistance": "none",
           "event_id": "syn-s02-e000",
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "experience_version": "0.1.0",
           "payload": {},
           "schema": "alw.observation.v0.1",
@@ -164,7 +165,7 @@
           "action": "trial_presented",
           "assistance": "none",
           "event_id": "syn-s02-e001",
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "experience_version": "0.1.0",
           "object_id": "row-t1",
           "payload": {
@@ -175,13 +176,13 @@
           "session_id": "syn-s02"
         },
         {
-          "action": "item_placed",
+          "action": "item_selected",
           "assistance": "none",
           "event_id": "syn-s02-e002",
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "experience_version": "0.1.0",
           "payload": {
-            "item": "blue_block",
+            "index": 4,
             "trial_id": "t1"
           },
           "schema": "alw.observation.v0.1",
@@ -192,7 +193,7 @@
           "action": "trial_presented",
           "assistance": "none",
           "event_id": "syn-s02-e003",
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "experience_version": "0.1.0",
           "object_id": "row-t2",
           "payload": {
@@ -203,13 +204,13 @@
           "session_id": "syn-s02"
         },
         {
-          "action": "item_placed",
+          "action": "item_selected",
           "assistance": "none",
           "event_id": "syn-s02-e004",
-          "experience_id": "construction.abb_tower_extend",
+          "experience_id": "construction.bead_string_fix",
           "experience_version": "0.1.0",
           "payload": {
-            "item": "red_block",
+            "index": 2,
             "trial_id": "t2"
           },
           "schema": "alw.observation.v0.1",
@@ -217,49 +218,22 @@
           "session_id": "syn-s02"
         },
         {
-          "action": "trial_presented",
-          "assistance": "none",
-          "event_id": "syn-s02-e005",
-          "experience_id": "construction.abb_tower_extend",
-          "experience_version": "0.1.0",
-          "object_id": "row-t3",
-          "payload": {
-            "trial_id": "t3"
-          },
-          "schema": "alw.observation.v0.1",
-          "sequence": 5,
-          "session_id": "syn-s02"
-        },
-        {
-          "action": "item_placed",
-          "assistance": "none",
-          "event_id": "syn-s02-e006",
-          "experience_id": "construction.abb_tower_extend",
-          "experience_version": "0.1.0",
-          "payload": {
-            "item": "red_block",
-            "trial_id": "t3"
-          },
-          "schema": "alw.observation.v0.1",
-          "sequence": 6,
-          "session_id": "syn-s02"
-        },
-        {
           "action": "experience_ended",
           "assistance": "none",
-          "event_id": "syn-s02-e007",
-          "experience_id": "construction.abb_tower_extend",
+          "event_id": "syn-s02-e005",
+          "experience_id": "construction.bead_string_fix",
           "experience_version": "0.1.0",
           "payload": {
             "reason": "completed"
           },
           "schema": "alw.observation.v0.1",
-          "sequence": 7,
+          "sequence": 5,
           "session_id": "syn-s02"
         }
       ],
-      "label": "ABB tower: separates the rule from the 'switch' heuristic",
+      "label": "construction: recognition (run-center rival stays open)",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 1,
         "mode": "solo",
         "session_id": "syn-s02"
@@ -267,7 +241,7 @@
       "type": "session"
     },
     {
-      "label": "after the diagnostic task",
+      "label": "after recognition",
       "request": {
         "day": 2,
         "mentor_available": false,
@@ -427,6 +401,7 @@
       ],
       "label": "music: predictions in a new context",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 2,
         "mode": "solo",
         "session_id": "syn-s03"
@@ -444,7 +419,7 @@
     },
     {
       "events": [],
-      "label": "offline: mentor observations",
+      "label": "offline: adult observations (single observer)",
       "mentor_observations": [
         {
           "activity_id": "offline.kitchen_table_pattern",
@@ -454,7 +429,7 @@
           "observed_behavior": "extended_pattern_correctly",
           "observer_role": "parent",
           "reliability": "single_observer",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s04"
         },
         {
@@ -467,11 +442,12 @@
           "observed_behavior": "described_rule",
           "observer_role": "parent",
           "reliability": "single_observer",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s04"
         }
       ],
       "session": {
+        "assistance_verification": "unverified",
         "day": 3,
         "mode": "guided_offline",
         "session_id": "syn-s04"
@@ -479,9 +455,9 @@
       "type": "session"
     },
     {
-      "label": "eight days later",
+      "label": "nine days later",
       "request": {
-        "day": 11,
+        "day": 12,
         "mentor_available": false,
         "mode": "solo"
       },
@@ -493,7 +469,7 @@
           "action": "experience_started",
           "assistance": "none",
           "event_id": "syn-s05-e000",
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.leaf_path_predict",
           "experience_version": "0.1.0",
           "payload": {},
           "schema": "alw.observation.v0.1",
@@ -504,7 +480,7 @@
           "action": "trial_presented",
           "assistance": "none",
           "event_id": "syn-s05-e001",
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.leaf_path_predict",
           "experience_version": "0.1.0",
           "object_id": "row-t1",
           "payload": {
@@ -515,13 +491,13 @@
           "session_id": "syn-s05"
         },
         {
-          "action": "item_selected",
+          "action": "prediction_submitted",
           "assistance": "none",
           "event_id": "syn-s05-e002",
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.leaf_path_predict",
           "experience_version": "0.1.0",
           "payload": {
-            "index": 4,
+            "item": "yellow_leaf",
             "trial_id": "t1"
           },
           "schema": "alw.observation.v0.1",
@@ -529,27 +505,26 @@
           "session_id": "syn-s05"
         },
         {
-          "action": "trial_presented",
+          "action": "outcome_revealed",
           "assistance": "none",
           "event_id": "syn-s05-e003",
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.leaf_path_predict",
           "experience_version": "0.1.0",
-          "object_id": "row-t2",
           "payload": {
-            "trial_id": "t2"
+            "trial_id": "t1"
           },
           "schema": "alw.observation.v0.1",
           "sequence": 3,
           "session_id": "syn-s05"
         },
         {
-          "action": "item_selected",
+          "action": "trial_presented",
           "assistance": "none",
           "event_id": "syn-s05-e004",
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.leaf_path_predict",
           "experience_version": "0.1.0",
+          "object_id": "row-t2",
           "payload": {
-            "index": 2,
             "trial_id": "t2"
           },
           "schema": "alw.observation.v0.1",
@@ -557,22 +532,91 @@
           "session_id": "syn-s05"
         },
         {
-          "action": "experience_ended",
+          "action": "prediction_submitted",
           "assistance": "none",
           "event_id": "syn-s05-e005",
-          "experience_id": "construction.bead_string_fix",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "yellow_leaf",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s05"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s05-e006",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s05"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s05-e007",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s05"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s05-e008",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "yellow_leaf",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 8,
+          "session_id": "syn-s05"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s05-e009",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 9,
+          "session_id": "syn-s05"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s05-e010",
+          "experience_id": "nature.leaf_path_predict",
           "experience_version": "0.1.0",
           "payload": {
             "reason": "completed"
           },
           "schema": "alw.observation.v0.1",
-          "sequence": 5,
+          "sequence": 10,
           "session_id": "syn-s05"
         }
       ],
-      "label": "recognition after an 8-day gap",
+      "label": "predictions after 10 days without exposure: same structures as the music items (retention, not new evidence)",
       "session": {
-        "day": 11,
+        "assistance_verification": "verified_protocol",
+        "day": 12,
         "mode": "solo",
         "session_id": "syn-s05"
       },
@@ -661,9 +705,10 @@
           "session_id": "syn-h01"
         }
       ],
-      "label": "held-out transfer check (evaluation only)",
+      "label": "held-out check (evaluation only)",
       "session": {
-        "day": 12,
+        "assistance_verification": "verified_protocol",
+        "day": 13,
         "mode": "solo",
         "session_id": "syn-h01"
       },
@@ -672,7 +717,7 @@
     {
       "label": "final decision",
       "request": {
-        "day": 12,
+        "day": 13,
         "mentor_available": false,
         "mode": "solo"
       },

@@ -10,7 +10,7 @@
     6
   ],
   "objectives": [
-    "pattern.repeat.abb"
+    "pattern.abb_extension"
   ],
   "context": "music",
   "representation": "auditory_temporal",
@@ -22,7 +22,7 @@
   "evaluation_role": "training",
   "evidence_opportunities": [
     {
-      "concept_id": "pattern.repeat.abb",
+      "concept_id": "pattern.abb_extension",
       "dimension": "prediction",
       "source": "app"
     }
@@ -31,7 +31,7 @@
     {
       "trial_id": "t1",
       "task": "predict",
-      "concept_id": "pattern.repeat.abb",
+      "concept_id": "pattern.abb_extension",
       "unit": [
         "clap",
         "clap",
@@ -51,7 +51,7 @@
     {
       "trial_id": "t2",
       "task": "predict",
-      "concept_id": "pattern.repeat.abb",
+      "concept_id": "pattern.abb_extension",
       "unit": [
         "clap",
         "clap",
@@ -72,7 +72,7 @@
     {
       "trial_id": "t3",
       "task": "predict",
-      "concept_id": "pattern.repeat.abb",
+      "concept_id": "pattern.abb_extension",
       "unit": [
         "stomp",
         "stomp",
@@ -97,9 +97,6 @@
     "review_state": "draft_unreviewed",
     "assets": "none"
   },
-  "diagnostic_for": [
-    "pattern.repeat.ab"
-  ],
   "safety_notes": [
     "Volume capped by the runtime; sound toggle always visible."
   ]

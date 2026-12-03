@@ -1,291 +1,339 @@
-# Trace: success
+# Trace: success (evaluator view)
 
 > Synthetic fixture replay. Demonstrates the auditability of the adaptation loop; says nothing about real learning.
 
-Planner 0.1.0 · interpreter 0.1.0 · catalog `7c5a6febaba6` · scenario `698b60de52c2`
+Planner 0.2.0 · interpreter 0.2.0 · catalog `1a7e4ee7eb0c` · scenario `1053c69127bf`
+
+> Evaluator view: contains held-out results and reserved activity names. Share only the training view.
 
 ## Step 0: plan — first decision: nothing known yet
 
 **3 · Decided**
 
-Request: day 0, mode solo, adult available: False. Decision `dec-cb6fe90b096e`, inputs `e655f437d5f7`.
+Request: day 0, mode solo, adult available: False. Decision `dec-08ef3eb684d7`, inputs `b0d956e68076`.
 
-- **Selected: nature.frog_lily_extend** (objective pattern.repeat.ab; targets pattern.repeat.ab:execution)
-  - execution of pattern.repeat.ab is 'unknown' (confidence none)
-  - mentor-declared interest in 'nature' (soft preference)
+- **Selected: nature.frog_lily_extend** (objective pattern.ab_alternation; targets pattern.ab_alternation:execution)
+  - execution of pattern.ab_alternation is 'unknown' (confidence none)
+  - mentor-declared interest in 'nature' (soft preference, not evidence)
   - 'nature' not used in the last 3 episodes
+- Basis: **preference_or_tie** — evidence does not separate the selected option from nature.leaf_path_predict, nature.stepping_stone_break, construction.bead_string_fix, construction.block_tower_extend, construction.free_build …; preference components or the tie-break decided
 - Tie between nature.frog_lily_extend, nature.leaf_path_predict, nature.stepping_stone_break: more foundational objective first (prerequisite depth), then experience id
+- Evidence considered: 0 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| nature.frog_lily_extend | 5 | need +3; interest +1; novelty +1 |
-| nature.leaf_path_predict | 5 | need +3; interest +1; novelty +1 |
-| nature.stepping_stone_break | 5 | need +3; interest +1; novelty +1 |
-| construction.bead_string_fix | 4 | need +3; novelty +1 |
-| construction.block_tower_extend | 4 | need +3; novelty +1 |
-| construction.free_build | 4 | need +3; novelty +1 |
+| nature.frog_lily_extend | 5 (3) | need +3; interest +1; novelty +1 |
+| nature.leaf_path_predict | 5 (3) | need +3; interest +1; novelty +1 |
+| nature.stepping_stone_break | 5 (3) | need +3; interest +1; novelty +1 |
+| construction.bead_string_fix | 4 (3) | need +3; novelty +1 |
+| construction.block_tower_extend | 4 (3) | need +3; novelty +1 |
+| construction.free_build | 4 (3) | need +3; novelty +1 |
 | … 5 more in JSON | | |
 
 Excluded:
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 0/3 digital episodes on day 0; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
-## Step 1: session — nature: all three extend trials rule-consistent
+## Step 1: session — nature: three extend trials, rule-consistent
 
-Session `syn-s01`, day 0, mode solo. Followed the last recommendation: **yes** (fixtures are scripted).
+Session `syn-s01`, day 0, mode solo, independence verified protocol. Followed the last recommendation: **yes** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 8; mentor observations: 0
+- accepted training events: 8; mentor observations: 0
 
 **2 · Interpreted** (evidence with competing explanations)
 
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-6b2ab7689cc6` | pattern.repeat.ab | execution | **supports** (weak) | nature | app, assistance none | R-EXT-01 — 3/3 rule-consistent, P(≥3) by chance 0.0833<br>competing: random choice among the displayed options (P≥3/3 by chance = 0.0833); switches to the other item; enough for AB, but no repeating-unit idea |
+| `ev-4bed6cd6bd68` | pattern.ab_alternation | execution | **supports** (weak) | nature | app, assistance none, first_exposure | R-EXT-01 — 3/3 rule-consistent, P(≥3) by chance 0.083333<br>competing: random choice among the displayed options (P≥3/3 by chance = 0.083333); switches to the other item (alternation only, no repeating-unit idea) |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none); strategy fit {'rule': '3/3', 'position_bias': '1/3', 'repeat_last': '0/3', 'alternate_last': '3/3'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
+- **pattern.ab_alternation** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 3/3; unresolved rivals: alternate_last
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
 ## Step 2: plan — after first success
 
 **3 · Decided**
 
-Request: day 1, mode solo, adult available: False. Decision `dec-369428f4e4cc`, inputs `0e4862363706`.
+Request: day 1, mode solo, adult available: False. Decision `dec-746f149a07b8`, inputs `4e6db600e5f1`.
 
-- **Selected: construction.abb_tower_extend** (objective pattern.repeat.abb; targets pattern.repeat.ab:competing_explanations, pattern.repeat.abb:execution)
-  - execution of pattern.repeat.abb is 'unknown' (confidence none)
-  - can separate the rule from alternate_last for pattern.repeat.ab
+- **Selected: construction.bead_string_fix** (objective pattern.ab_alternation; targets pattern.ab_alternation:recognition)
+  - recognition of pattern.ab_alternation is 'unknown' (confidence none)
   - 'construction' not used in the last 3 episodes
-- Tie between construction.abb_tower_extend, music.abb_rhythm_predict: more foundational objective first (prerequisite depth), then experience id
+- Basis: **preference_or_tie** — evidence does not separate the selected option from construction.free_build, music.clap_stomp_predict, music.free_rhythm, nature.leaf_path_predict, nature.stepping_stone_break …; preference components or the tie-break decided
+- Tie between construction.bead_string_fix, construction.free_build, music.clap_stomp_predict, music.free_rhythm, nature.leaf_path_predict, nature.stepping_stone_break, construction.abb_tower_extend, music.abb_rhythm_predict: more foundational objective first (prerequisite depth), then experience id
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Evidence considered: 0 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| construction.abb_tower_extend | 7 | need +3; diagnostic +3; novelty +1 |
-| music.abb_rhythm_predict | 7 | need +3; diagnostic +3; novelty +1 |
-| construction.bead_string_fix | 4 | need +3; novelty +1 |
-| construction.free_build | 4 | need +3; novelty +1 |
-| music.clap_stomp_predict | 4 | need +3; novelty +1 |
-| music.free_rhythm | 4 | need +3; novelty +1 |
+| construction.bead_string_fix | 4 (3) | need +3; novelty +1 |
+| construction.free_build | 4 (3) | need +3; novelty +1 |
+| music.clap_stomp_predict | 4 (3) | need +3; novelty +1 |
+| music.free_rhythm | 4 (3) | need +3; novelty +1 |
+| nature.leaf_path_predict | 4 (3) | need +3; interest +1 |
+| nature.stepping_stone_break | 4 (3) | need +3; interest +1 |
 | … 5 more in JSON | | |
 
 Excluded:
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 0/3 digital episodes on day 1; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
-## Step 3: session — ABB tower: separates the rule from the 'switch' heuristic
+## Step 3: session — construction: recognition (run-center rival stays open)
 
-Session `syn-s02`, day 1, mode solo. Followed the last recommendation: **yes** (fixtures are scripted).
+Session `syn-s02`, day 1, mode solo, independence verified protocol. Followed the last recommendation: **yes** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 8; mentor observations: 0
+- accepted training events: 6; mentor observations: 0
 
 **2 · Interpreted** (evidence with competing explanations)
 
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-7295ce0c6c90` | pattern.repeat.abb | execution | **supports** (weak) | construction | app, assistance none | R-EXT-01 — 3/3 rule-consistent, P(≥3) by chance 0.125<br>competing: random choice among the displayed options (P≥3/3 by chance = 0.125) |
+| `ev-e34871e0ceeb` | pattern.ab_alternation | recognition | **supports** (moderate) | construction | app, assistance none, first_exposure | R-REC-01 — 2/2 rule-consistent, P(≥2) by chance 0.027778<br>competing: random choice among the displayed options (P≥2/2 by chance = 0.027778); taps the middle of a run of three identical items |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none); strategy fit {'rule': '6/6', 'position_bias': '2/6', 'repeat_last': '2/6', 'alternate_last': '4/6'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none); strategy fit {'rule': '3/3', 'position_bias': '1/3', 'repeat_last': '2/3', 'alternate_last': '1/3'}
+- **pattern.ab_alternation** — recognition: emerging (low), execution: emerging (low), prediction: unknown (none), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 3/3; unresolved rivals: alternate_last
+  - pattern.ab_alternation:find_break: rule fit 2/2; unresolved rivals: run_center
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
-## Step 4: plan — after the diagnostic task
+## Step 4: plan — after recognition
 
 **3 · Decided**
 
-Request: day 2, mode solo, adult available: False. Decision `dec-3e903a9f0361`, inputs `c205590ba574`.
+Request: day 2, mode solo, adult available: False. Decision `dec-34280a4d6802`, inputs `60913a04a1e2`.
 
-- **Selected: music.clap_stomp_predict** (objective pattern.repeat.ab; targets pattern.repeat.ab:prediction)
-  - prediction of pattern.repeat.ab is 'unknown' (confidence none)
+- **Selected: music.clap_stomp_predict** (objective pattern.ab_alternation; targets pattern.ab_alternation:prediction)
+  - prediction of pattern.ab_alternation is 'unknown' (confidence none)
   - 'music' not used in the last 3 episodes
-- Tie between music.clap_stomp_predict, music.free_rhythm, nature.leaf_path_predict, nature.stepping_stone_break, music.abb_rhythm_predict: more foundational objective first (prerequisite depth), then experience id
+- Basis: **preference_or_tie** — evidence does not separate the selected option from music.free_rhythm, nature.leaf_path_predict, music.abb_rhythm_predict, construction.free_build, construction.abb_tower_extend; preference components or the tie-break decided
+- Tie between music.clap_stomp_predict, music.free_rhythm, nature.leaf_path_predict, music.abb_rhythm_predict: more foundational objective first (prerequisite depth), then experience id
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Open rivals no catalog task can separate in pattern.ab_alternation:find_break: run_center
+- Evidence considered: 0 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| music.clap_stomp_predict | 4 | need +3; novelty +1 |
-| music.free_rhythm | 4 | need +3; novelty +1 |
-| nature.leaf_path_predict | 4 | need +3; interest +1 |
-| nature.stepping_stone_break | 4 | need +3; interest +1 |
-| music.abb_rhythm_predict | 4 | need +3; novelty +1 |
-| construction.bead_string_fix | 3 | need +3 |
+| music.clap_stomp_predict | 4 (3) | need +3; novelty +1 |
+| music.free_rhythm | 4 (3) | need +3; novelty +1 |
+| nature.leaf_path_predict | 4 (3) | need +3; interest +1 |
+| music.abb_rhythm_predict | 4 (3) | need +3; novelty +1 |
+| construction.free_build | 3 (3) | need +3 |
+| music.drum_high_low_continue | 3 (2) | need +2; novelty +1 |
 | … 5 more in JSON | | |
 
 Excluded:
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 0/3 digital episodes on day 2; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
 ## Step 5: session — music: predictions in a new context
 
-Session `syn-s03`, day 2, mode solo. Followed the last recommendation: **yes** (fixtures are scripted).
+Session `syn-s03`, day 2, mode solo, independence verified protocol. Followed the last recommendation: **yes** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 11; mentor observations: 0
+- accepted training events: 11; mentor observations: 0
 
 **2 · Interpreted** (evidence with competing explanations)
 
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-1ae7a4970ca6` | pattern.repeat.ab | prediction | **supports** (weak) | music | app, assistance none | R-PRD-01 — 3/3 rule-consistent, P(≥3) by chance 0.0833<br>competing: random choice among the displayed options (P≥3/3 by chance = 0.0833); switches to the other item; enough for AB, but no repeating-unit idea |
-| `ev-c9c1b9428005` | pattern.repeat.ab | transfer | **supports** (weak) | music | app, assistance none | R-TRF-01 — from nature to music<br>competing: the new context may share surface features with earlier ones; random choice among the displayed options (P≥3/3 by chance = 0.0833); switches to the other item; enough for AB, but no repeating-unit idea |
+| `ev-2451454e0f29` | pattern.ab_alternation | prediction | **supports** (weak) | music | app, assistance none, first_exposure | R-PRD-01 — 3/3 rule-consistent, P(≥3) by chance 0.083333<br>competing: random choice among the displayed options (P≥3/3 by chance = 0.083333); switches to the other item (alternation only, no repeating-unit idea) |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: emerging (low), prediction: emerging (low), transfer: emerging (low), explanation: unknown (none), application: unknown (none), retention: unknown (none); strategy fit {'rule': '9/9', 'position_bias': '3/9', 'repeat_last': '2/9', 'alternate_last': '7/9'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none); strategy fit {'rule': '3/3', 'position_bias': '1/3', 'repeat_last': '2/3', 'alternate_last': '1/3'}
+- **pattern.ab_alternation** — recognition: emerging (low), execution: emerging (low), prediction: emerging (low), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 3/3; unresolved rivals: alternate_last
+  - pattern.ab_alternation:find_break: rule fit 2/2; unresolved rivals: run_center
+  - pattern.ab_alternation:predict: rule fit 3/3; unresolved rivals: alternate_last
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
 ## Step 6: plan — adult available at home
 
 **3 · Decided**
 
-Request: day 3, mode co_play, adult available: True. Decision `dec-b378487fc49f`, inputs `1075eb95ad4b`.
+Request: day 3, mode co_play, adult available: True. Decision `dec-dd3bc1019cae`, inputs `35b00935b987`.
 
-- **Selected: offline.kitchen_table_pattern** (objective pattern.repeat.ab; targets pattern.repeat.ab:execution, pattern.repeat.ab:explanation)
-  - explanation of pattern.repeat.ab is 'unknown' (confidence none)
+- **Selected: offline.kitchen_table_pattern** (objective pattern.ab_alternation; targets pattern.ab_alternation:execution, pattern.ab_alternation:explanation)
+  - explanation of pattern.ab_alternation is 'unknown' (confidence none)
   - an adult is available: off-screen activity meets a need
-  - pattern.repeat.ab:explanation can only be evidenced with an adult present
+  - pattern.ab_alternation:explanation can only be evidenced with an adult present
+- Basis: **evidence** — evidence-based components alone rank the selected option first
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Open rivals no catalog task can separate in pattern.ab_alternation:find_break: run_center
+- Open rivals no catalog task can separate in pattern.ab_alternation:predict: alternate_last
+- Evidence considered: 0 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| offline.kitchen_table_pattern | 6 | need +3; offline +1; adult_only +2 |
-| nature.stepping_stone_break | 4 | need +3; interest +1 |
-| offline.pattern_walk | 4 | need +3; offline +1 |
-| construction.bead_string_fix | 3 | need +3 |
-| construction.free_build | 3 | need +3 |
-| music.free_rhythm | 3 | need +3 |
+| offline.kitchen_table_pattern | 6 (5) | need +3; offline +1; adult_only +2 |
+| offline.pattern_walk | 4 (3) | need +3; offline +1 |
+| construction.free_build | 3 (3) | need +3 |
+| music.free_rhythm | 3 (3) | need +3 |
+| nature.frog_lily_extend | 3 (2) | need +2; interest +1 |
+| nature.leaf_path_predict | 3 (2) | need +2; interest +1 |
 | … 7 more in JSON | | |
 
 Excluded:
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- check screen_budget: 0/3 digital episodes on day 3; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
-## Step 7: session — offline: mentor observations
+## Step 7: session — offline: adult observations (single observer)
 
-Session `syn-s04`, day 3, mode guided_offline. Followed the last recommendation: **yes** (fixtures are scripted).
+Session `syn-s04`, day 3, mode guided_offline, independence unverified. Followed the last recommendation: **yes** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 0; mentor observations: 2
+- accepted training events: 0; mentor observations: 2
 
 **2 · Interpreted** (evidence with competing explanations)
 
-- note:  (mentor's own reading stored, not used: "I think she really understands patterns now")
+- note:  (adult's own reading stored, not used: "I think she really understands patterns now")
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-b4bd132c10c3` | pattern.repeat.ab | execution | **supports** (weak) | home | mentor, assistance none | R-MEN-01 — mentor saw 'extended_pattern_correctly'<br>competing: single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea |
-| `ev-03c73e177969` | pattern.repeat.ab | explanation | **supports** (weak) | home | mentor, assistance none | R-MEN-01 — mentor saw 'described_rule'<br>competing: single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea |
-| `ev-8e6121084095` | pattern.repeat.ab | transfer | **supports** (weak) | home | mentor, assistance none | R-TRF-01 — from music, nature to home<br>competing: the new context may share surface features with earlier ones; single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea |
+| `ev-bd1e9ebef27b` | pattern.ab_alternation | execution | **supports** (weak) | home | mentor, assistance none, observation | R-MEN-01 — adult saw 'extended_pattern_correctly'<br>competing: single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea |
+| `ev-c09176a61677` | pattern.ab_alternation | explanation | **supports** (weak) | home | mentor, assistance none, observation | R-MEN-01 — adult saw 'described_rule'<br>competing: single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea |
+| `ev-718bbaa00c23` | pattern.ab_alternation | transfer | **supports** (weak) | home | mentor, assistance none, derived | R-TRF-01 — anchor `ev-4bed6cd6bd68` (nature, day 0) → home day 3<br>competing: the new context may share surface features with earlier ones; single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: observed (medium), prediction: emerging (low), transfer: observed (medium), explanation: emerging (low), application: unknown (none), retention: unknown (none); strategy fit {'rule': '9/9', 'position_bias': '3/9', 'repeat_last': '2/9', 'alternate_last': '7/9'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none); strategy fit {'rule': '3/3', 'position_bias': '1/3', 'repeat_last': '2/3', 'alternate_last': '1/3'}
+- **pattern.ab_alternation** — recognition: emerging (low), execution: emerging (low), prediction: emerging (low), transfer: emerging (low), explanation: emerging (low), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 3/3; unresolved rivals: alternate_last
+  - pattern.ab_alternation:find_break: rule fit 2/2; unresolved rivals: run_center
+  - pattern.ab_alternation:predict: rule fit 3/3; unresolved rivals: alternate_last
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
-## Step 8: plan — eight days later
+## Step 8: plan — nine days later
 
 **3 · Decided**
 
-Request: day 11, mode solo, adult available: False. Decision `dec-85f1be587d72`, inputs `b0794f8a0692`.
+Request: day 12, mode solo, adult available: False. Decision `dec-e8af92db5a2d`, inputs `5af07817231f`.
 
-- **Selected: construction.bead_string_fix** (objective pattern.repeat.ab; targets pattern.repeat.ab:recognition, pattern.repeat.ab:retention, pattern.repeat.ab:transfer)
-  - recognition of pattern.repeat.ab is 'unknown' (confidence none)
-  - pattern.repeat.ab observed elsewhere; 'construction' is a new context for it
-  - 8 days since the last evidence for pattern.repeat.ab: retention can be checked
-- Tie between construction.bead_string_fix, construction.free_build, nature.stepping_stone_break: more foundational objective first (prerequisite depth), then experience id
+- **Selected: nature.frog_lily_extend** (objective pattern.ab_alternation; targets pattern.ab_alternation:execution)
+  - execution of pattern.ab_alternation is 'emerging' (confidence low)
+  - mentor-declared interest in 'nature' (soft preference, not evidence)
+  - 'nature' not used in the last 3 episodes
+- Basis: **preference_or_tie** — evidence does not separate the selected option from nature.leaf_path_predict, nature.stepping_stone_break, construction.free_build, music.free_rhythm, construction.abb_tower_extend …; preference components or the tie-break decided
+- Tie between nature.frog_lily_extend, nature.leaf_path_predict, nature.stepping_stone_break: more foundational objective first (prerequisite depth), then experience id
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Open rivals no catalog task can separate in pattern.ab_alternation:find_break: run_center
+- Open rivals no catalog task can separate in pattern.ab_alternation:predict: alternate_last
+- Evidence considered: 2 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| construction.bead_string_fix | 7 | need +3; transfer +2; retention +2 |
-| construction.free_build | 7 | need +3; transfer +2; retention +2 |
-| nature.stepping_stone_break | 7 | need +3; retention +2; interest +1; novelty +1 |
-| nature.leaf_path_predict | 6 | need +2; retention +2; interest +1; novelty +1 |
-| music.free_rhythm | 5 | need +3; retention +2 |
-| construction.block_tower_extend | 4 | transfer +2; retention +2 |
+| nature.frog_lily_extend | 4 (2) | need +2; interest +1; novelty +1 |
+| nature.leaf_path_predict | 4 (2) | need +2; interest +1; novelty +1 |
+| nature.stepping_stone_break | 4 (2) | need +2; interest +1; novelty +1 |
+| construction.free_build | 3 (3) | need +3 |
+| music.free_rhythm | 3 (3) | need +3 |
+| construction.abb_tower_extend | 3 (3) | need +3 |
 | … 5 more in JSON | | |
 
 Excluded:
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 0/3 digital episodes on day 12; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
-## Step 9: session — recognition after an 8-day gap
+## Step 9: session — predictions after 10 days without exposure: same structures as the music items (retention, not new evidence)
 
-Session `syn-s05`, day 11, mode solo. Followed the last recommendation: **yes** (fixtures are scripted).
+Session `syn-s05`, day 12, mode solo, independence verified protocol. Followed the last recommendation: **no** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 6; mentor observations: 0
+- accepted training events: 11; mentor observations: 0
 
 **2 · Interpreted** (evidence with competing explanations)
 
+- `syn-s05:nature.leaf_path_predict#1:t1#1`: scored — structural_repeat, assistance none [structural_repeat]
+- `syn-s05:nature.leaf_path_predict#1:t2#1`: scored — structural_repeat, assistance none [structural_repeat]
+- `syn-s05:nature.leaf_path_predict#1:t3#1`: scored — structural_repeat, assistance none [structural_repeat]
+- note: transfer not derived for pattern.ab_alternation:prediction in 'nature': the target context was seen before (first exposure there: day 0, presentation)
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-1559671c9e26` | pattern.repeat.ab | recognition | **supports** (moderate) | construction | app, assistance none | R-REC-01 — 2/2 rule-consistent, P(≥2) by chance 0.0278<br>competing: random choice among the displayed options (P≥2/2 by chance = 0.0278) |
-| `ev-20cf2306dbf2` | pattern.repeat.ab | transfer | **supports** (moderate) | construction | app, assistance none | R-TRF-01 — from home, music, nature to construction<br>competing: the new context may share surface features with earlier ones; random choice among the displayed options (P≥2/2 by chance = 0.0278) |
-| `ev-6e42ec99028f` | pattern.repeat.ab | retention | **supports** (weak) | construction | app, assistance none | R-RET-01 — 8 days after last support<br>competing: practice outside the app in between is unknown; random choice among the displayed options (P≥2/2 by chance = 0.0278) |
+| `ev-ed56ccd88a50` | pattern.ab_alternation | prediction | **supports** (weak) | nature | app, assistance none, structural_repeat | R-PRD-01 — 3/3 rule-consistent, P(≥3) by chance 0.083333<br>competing: random choice among the displayed options (P≥3/3 by chance = 0.083333); switches to the other item (alternation only, no repeating-unit idea); same structure seen before with other symbols: not an additional independent success |
+| `ev-07981992ffde` | pattern.ab_alternation | retention | **supports** (weak) | nature | app, assistance none, derived | R-RET-01 — 10 days without exposure; anchor `ev-2451454e0f29` (day 2)<br>competing: practice outside the app in between is unknown; random choice among the displayed options (P≥3/3 by chance = 0.083333); switches to the other item (alternation only, no repeating-unit idea); same structure seen before with other symbols: not an additional independent success |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: observed (low), execution: observed (medium), prediction: emerging (low), transfer: observed (medium), explanation: emerging (low), application: unknown (none), retention: emerging (low); strategy fit {'rule': '11/11', 'position_bias': '3/11', 'repeat_last': '2/11', 'alternate_last': '7/11'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none); strategy fit {'rule': '3/3', 'position_bias': '1/3', 'repeat_last': '2/3', 'alternate_last': '1/3'}
+- **pattern.ab_alternation** — recognition: emerging (low), execution: emerging (low), prediction: emerging (low), transfer: emerging (low), explanation: emerging (low), application: unknown (none), retention: emerging (low)
+  - pattern.ab_alternation:extend: rule fit 3/3; unresolved rivals: alternate_last
+  - pattern.ab_alternation:find_break: rule fit 2/2; unresolved rivals: run_center
+  - pattern.ab_alternation:predict: rule fit 6/6; unresolved rivals: alternate_last
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
-## Step 10: session — held-out transfer check (evaluation only)
+## Step 10: session — held-out check (evaluation only)
 
-Session `syn-h01`, day 12, mode solo.
+Session `syn-h01`, day 13, mode solo, independence verified protocol.
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 6; mentor observations: 0
+- accepted training events: 0; mentor observations: 0
+- evaluation intake (separate namespace, invisible to training): 6 events
 
 **2 · Interpreted** (evidence with competing explanations)
 
-- routed to held-out evaluation ledger (invisible to planner): ev-a4a866dd7058
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: observed (low), execution: observed (medium), prediction: emerging (low), transfer: observed (medium), explanation: emerging (low), application: unknown (none), retention: emerging (low); strategy fit {'rule': '11/11', 'position_bias': '3/11', 'repeat_last': '2/11', 'alternate_last': '7/11'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: emerging (low), prediction: unknown (none), transfer: unknown (none); strategy fit {'rule': '3/3', 'position_bias': '1/3', 'repeat_last': '2/3', 'alternate_last': '1/3'}
+- **pattern.ab_alternation** — recognition: emerging (low), execution: emerging (low), prediction: emerging (low), transfer: emerging (low), explanation: emerging (low), application: unknown (none), retention: emerging (low)
+  - pattern.ab_alternation:extend: rule fit 3/3; unresolved rivals: alternate_last
+  - pattern.ab_alternation:find_break: rule fit 2/2; unresolved rivals: run_center
+  - pattern.ab_alternation:predict: rule fit 6/6; unresolved rivals: alternate_last
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
 ## Step 11: plan — final decision
 
 **3 · Decided**
 
-Request: day 12, mode solo, adult available: False. Decision `dec-6ae492adda99`, inputs `5d4fcbcc513e`.
+Request: day 13, mode solo, adult available: False. Decision `dec-edf0228cf359`, inputs `f0f87eca8cea`.
 
-- **Selected: nature.leaf_path_predict** (objective pattern.repeat.ab; targets pattern.repeat.ab:prediction)
-  - prediction of pattern.repeat.ab is 'emerging' (confidence low)
-  - mentor-declared interest in 'nature' (soft preference)
-  - 'nature' not used in the last 3 episodes
+- **Selected: construction.free_build** (objective pattern.ab_alternation; targets pattern.ab_alternation:application)
+  - application of pattern.ab_alternation is 'unknown' (confidence none)
+  - 'construction' not used in the last 3 episodes
+- Basis: **preference_or_tie** — evidence does not separate the selected option from construction.abb_tower_extend, music.free_rhythm, music.abb_rhythm_predict; preference components or the tie-break decided
+- Tie between construction.free_build, construction.abb_tower_extend: more foundational objective first (prerequisite depth), then experience id
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Open rivals no catalog task can separate in pattern.ab_alternation:find_break: run_center
+- Open rivals no catalog task can separate in pattern.ab_alternation:predict: alternate_last
+- Evidence considered: 0 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| nature.leaf_path_predict | 4 | need +2; interest +1; novelty +1 |
-| construction.free_build | 3 | need +3 |
-| music.free_rhythm | 3 | need +3 |
-| music.abb_rhythm_predict | 3 | need +3 |
-| music.clap_stomp_predict | 2 | need +2 |
-| nature.frog_lily_extend | 2 | interest +1; novelty +1 |
+| construction.free_build | 4 (3) | need +3; novelty +1 |
+| construction.abb_tower_extend | 4 (3) | need +3; novelty +1 |
+| construction.bead_string_fix | 3 (2) | need +2; novelty +1 |
+| construction.block_tower_extend | 3 (2) | need +2; novelty +1 |
+| music.free_rhythm | 3 (3) | need +3 |
+| nature.frog_lily_extend | 3 (2) | need +2; interest +1 |
 | … 5 more in JSON | | |
 
 Excluded:
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 0/3 digital episodes on day 13; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
-## Held-out evaluation ledger
+## Evaluation ledger (evaluator only)
 
-Held-out transfer evidence. Never used by the learner state or the planner; reported for evaluation only.
+Evaluator view only. Held-out task performance, never used by the learner state or the planner. Labels are provisional; 'transfer candidate' needs an earlier independent training anchor.
 
-- holdout.laundry_line_extend (context laundry, day 12): supports (weak), assistance none, 2/2 rule-consistent, chance tail 0.1667
+- **held_out_transfer_candidate** — holdout.laundry_line_extend (laundry, day 13, execution): supports (weak), assistance none, rule fit 2/2; anchor ev-4bed6cd6bd68; structures practiced in training: 1; rivals explaining all answers: switches to the other item (alternation only, no repeating-unit idea)

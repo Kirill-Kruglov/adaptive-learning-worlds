@@ -3,14 +3,14 @@
   "id": "holdout.laundry_line_extend",
   "version": "0.1.0",
   "title": "What goes on the line next?",
-  "summary": "Held-out transfer check: hang the next piece of laundry. Never selected by the planner.",
+  "summary": "Held-out check of AB alternation performance in an unpracticed context. Never selected by the planner; results go to the evaluation ledger only.",
   "status": "draft",
   "age_guidance": [
     3,
     5
   ],
   "objectives": [
-    "pattern.repeat.ab"
+    "pattern.ab_alternation"
   ],
   "context": "laundry",
   "representation": "visual_spatial",
@@ -22,8 +22,8 @@
   "evaluation_role": "holdout",
   "evidence_opportunities": [
     {
-      "concept_id": "pattern.repeat.ab",
-      "dimension": "transfer",
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "execution",
       "source": "app"
     }
   ],
@@ -31,7 +31,7 @@
     {
       "trial_id": "t1",
       "task": "extend",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "sock",
         "shirt"
@@ -50,7 +50,7 @@
     {
       "trial_id": "t2",
       "task": "extend",
-      "concept_id": "pattern.repeat.ab",
+      "concept_id": "pattern.ab_alternation",
       "unit": [
         "shirt",
         "sock"

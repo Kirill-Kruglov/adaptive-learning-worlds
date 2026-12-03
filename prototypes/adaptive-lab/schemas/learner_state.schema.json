@@ -1,26 +1,71 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "alw.learner_state.v0.1",
+  "$id": "alw.learner_state.v0.2",
   "title": "Learner state (per concept, per dimension; no single score)",
-  "description": "Labels, not probabilities (LEARNER_MODEL). 'unknown' means no evidence and is not failure. Confidence is capped at 'medium' until a calibrated method exists. Holdout evidence is never part of this state.",
+  "description": "Labels, not probabilities (LEARNER_MODEL). 'unknown' is not failure. 'observed' needs independent first-exposure support passing the per-look threshold, or a corroborated adult observation. Confidence is capped at 'medium'. Narrow task claims and unresolved rivals are per task family; the general repeating-unit claim is not supported by this catalog. Holdout evidence is never part of this state.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "learner_ref", "interpreter_version", "concepts", "evidence_count"],
+  "required": [
+    "schema",
+    "learner_ref",
+    "interpreter_version",
+    "concepts",
+    "evidence_count"
+  ],
   "properties": {
-    "schema": {"const": "alw.learner_state.v0.1"},
-    "learner_ref": {"type": "string", "pattern": "^syn-learner-[0-9]{2}$"},
-    "interpreter_version": {"type": "string"},
-    "evidence_count": {"type": "integer", "minimum": 0},
+    "schema": {
+      "const": "alw.learner_state.v0.2"
+    },
+    "learner_ref": {
+      "type": "string",
+      "pattern": "^syn-learner-[0-9]{2}$"
+    },
+    "interpreter_version": {
+      "type": "string"
+    },
+    "evidence_count": {
+      "type": "integer",
+      "minimum": 0
+    },
     "concepts": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["dimensions", "contexts_seen", "alternative_explanations"],
+        "required": [
+          "dimensions",
+          "contexts_seen",
+          "families",
+          "general_repeating_unit"
+        ],
         "properties": {
-          "contexts_seen": {"type": "array", "items": {"type": "string"}},
-          "alternative_explanations": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9]+/[0-9]+$"}, "description": "For each response strategy: rule-relevant answers it predicts / answers scored."},
-          "dimensions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/dimension_state"}}
+          "contexts_seen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "families": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "rule_fit",
+                "rivals",
+                "unresolved_rivals",
+                "claim"
+              ]
+            }
+          },
+          "general_repeating_unit": {
+            "type": "string"
+          },
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/dimension_state"
+            }
+          }
         }
       }
     }
@@ -29,15 +74,76 @@
     "dimension_state": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "confidence", "by_context", "sources", "evidence_refs"],
+      "required": [
+        "status",
+        "confidence",
+        "by_context",
+        "by_source_context",
+        "sources",
+        "evidence_refs",
+        "source_conflicts"
+      ],
       "properties": {
-        "status": {"enum": ["unknown", "inconclusive", "emerging", "observed", "observed_with_assistance", "difficulty_observed", "context_dependent", "mixed"]},
-        "confidence": {"enum": ["none", "low", "medium"]},
-        "by_context": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
-        "sources": {"type": "array", "items": {"enum": ["app", "mentor"]}},
-        "evidence_refs": {"type": "array", "items": {"type": "string"}},
-        "last_day": {"type": "integer"},
-        "notes": {"type": "array", "items": {"type": "string"}}
+        "status": {
+          "enum": [
+            "unknown",
+            "inconclusive",
+            "unverified_performance",
+            "emerging",
+            "observed",
+            "observed_with_assistance",
+            "difficulty_observed",
+            "context_dependent",
+            "mixed"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "none",
+            "low",
+            "medium"
+          ]
+        },
+        "by_context": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "app",
+              "mentor"
+            ]
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "last_day": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "by_source_context": {
+          "type": "object"
+        },
+        "source_conflicts": {
+          "type": "array"
+        }
       }
     }
   }

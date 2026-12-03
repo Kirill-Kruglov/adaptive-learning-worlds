@@ -24,8 +24,10 @@ OUT = ROOT / "fixtures" / "scenarios"
 class Session:
     """Builds raw events for one session with a monotonic sequence."""
 
-    def __init__(self, sid: str, day: int, mode: str = "solo"):
-        self.sid, self.day, self.mode = sid, day, mode
+    def __init__(self, sid: str, day: int, mode: str = "solo", verified: bool = False):
+        """verified=True marks the session as run under a verified independence protocol
+        (synthetic stand-in for e.g. an assessor-observed check). Default: unverified."""
+        self.sid, self.day, self.mode, self.verified = sid, day, mode, verified
         self.events, self.mentor, self.seq = [], [], 0
 
     def ev(self, exp_id, action, payload=None, assistance="none", object_id=None):
@@ -39,22 +41,24 @@ class Session:
         self.seq += 1
         return e
 
-    def play(self, exp_id, answers: dict, assistance=None, hints=(), reveal_first=(), end="completed", unanswered=()):
+    def play(self, exp_id, answers: dict, assistance=None, hints=(), reveal_first=(), end="completed", unanswered=(),
+             presentation_assistance=None):
         """answers: trial_id -> item (extend/predict) or position index (find_break)."""
         assistance = assistance or {}
+        presentation_assistance = presentation_assistance or {}
         exp = CAT.experience(exp_id)
         self.ev(exp_id, "experience_started")
         for t in exp["trials"]:
             tid = t["trial_id"]
             if tid not in answers and tid not in unanswered:
                 continue
-            self.ev(exp_id, "trial_presented", {"trial_id": tid}, object_id=f"row-{tid}")
+            self.ev(exp_id, "trial_presented", {"trial_id": tid}, assistance=presentation_assistance.get(tid, "none"), object_id=f"row-{tid}")
             if tid in unanswered:
                 break
             if tid in hints:
                 self.ev(exp_id, "hint_shown", {"trial_id": tid, "level": 1})
             a = assistance.get(tid, "none")
-            if t["task"] == "predict" and tid in reveal_first:
+            if tid in reveal_first:
                 self.ev(exp_id, "outcome_revealed", {"trial_id": tid})
             if t["task"] == "extend":
                 self.ev(exp_id, "item_placed", {"trial_id": tid, "item": answers[tid]}, assistance=a)
@@ -80,20 +84,28 @@ class Session:
         self.ev(exp_id, "experience_ended", {"reason": "completed"})
         return self
 
-    def observe(self, activity_id, behavior, role="parent", assistance="none", reliability="single_observer", note=None, interpretation=None):
+    def observe(self, activity_id, behavior, role="parent", assistance="none", reliability="single_observer", note=None, interpretation=None,
+                observer_count=None, artifact_ref=None):
         act = CAT.experience(activity_id)
-        mo = {"schema": "alw.mentor_observation.v0.1", "observation_id": f"{self.sid}-m{len(self.mentor):02d}", "session_id": self.sid,
+        mo = {"schema": "alw.mentor_observation.v0.2", "observation_id": f"{self.sid}-m{len(self.mentor):02d}", "session_id": self.sid,
               "activity_id": activity_id, "activity_version": act["version"], "observer_role": role, "observed_behavior": behavior,
               "assistance": assistance, "reliability": reliability}
         if note:
             mo["context_note"] = note
         if interpretation:
             mo["mentor_interpretation"] = interpretation
+        if observer_count is not None:
+            mo["observer_count"] = observer_count
+        if artifact_ref is not None:
+            mo["artifact_ref"] = artifact_ref
         self.mentor.append(mo)
         return self
 
     def step(self, label):
-        s = {"type": "session", "label": label, "session": {"session_id": self.sid, "day": self.day, "mode": self.mode}, "events": self.events}
+        s = {"type": "session", "label": label,
+             "session": {"session_id": self.sid, "day": self.day, "mode": self.mode,
+                         "assistance_verification": "verified_protocol" if self.verified else "unverified"},
+             "events": self.events}
         if self.mentor:
             s["mentor_observations"] = self.mentor
         return s
@@ -111,36 +123,38 @@ def directive(did, action, target, reason, role="parent", label=""):
 
 
 def scenario(sid, desc, learner, age, interests, steps):
-    return {"schema": "alw.scenario.v0.1", "scenario_id": sid, "description": desc, "synthetic": True,
+    return {"schema": "alw.scenario.v0.2", "scenario_id": sid, "description": desc, "synthetic": True,
             "learner": {"learner_ref": learner, "age_years": age, "declared_interests": interests}, "steps": steps}
 
 
 def build() -> dict[str, dict]:
     S = {}
     S["success"] = scenario(
-        "success", "Independent success in one context, a diagnostic ABB task, a new context, an offline explanation, "
-        "a retention check after a gap and a held-out transfer check that the planner never sees.",
+        "success", "Verified independent success in one context, recognition, predictions in a new context (transfer), an adult-observed "
+        "explanation, a delayed check on structurally repeated items (retention without novelty), and a held-out check the planner never sees. "
+        "Narrow claims only: AB alternation; rivals that the catalog cannot separate stay listed.",
         "syn-learner-01", 4, ["nature"], [
             plan("first decision: nothing known yet", 0),
-            Session("syn-s01", 0).correct("nature.frog_lily_extend").step("nature: all three extend trials rule-consistent"),
+            Session("syn-s01", 0, verified=True).correct("nature.frog_lily_extend").step("nature: three extend trials, rule-consistent"),
             plan("after first success", 1),
-            Session("syn-s02", 1).correct("construction.abb_tower_extend").step("ABB tower: separates the rule from the 'switch' heuristic"),
-            plan("after the diagnostic task", 2),
-            Session("syn-s03", 2).correct("music.clap_stomp_predict").step("music: predictions in a new context"),
+            Session("syn-s02", 1, verified=True).correct("construction.bead_string_fix").step("construction: recognition (run-center rival stays open)"),
+            plan("after recognition", 2),
+            Session("syn-s03", 2, verified=True).correct("music.clap_stomp_predict").step("music: predictions in a new context"),
             plan("adult available at home", 3, mode="co_play", adult=True),
             Session("syn-s04", 3, "guided_offline").observe("offline.kitchen_table_pattern", "extended_pattern_correctly")
             .observe("offline.kitchen_table_pattern", "described_rule", note="said: it goes cup, spoon, cup, spoon, so cup",
-                     interpretation="I think she really understands patterns now").step("offline: mentor observations"),
-            plan("eight days later", 11),
-            Session("syn-s05", 11).correct("construction.bead_string_fix").step("recognition after an 8-day gap"),
-            Session("syn-h01", 12).correct("holdout.laundry_line_extend").step("held-out transfer check (evaluation only)"),
-            plan("final decision", 12),
+                     interpretation="I think she really understands patterns now").step("offline: adult observations (single observer)"),
+            plan("nine days later", 12),
+            Session("syn-s05", 12, verified=True).correct("nature.leaf_path_predict")
+            .step("predictions after 10 days without exposure: same structures as the music items (retention, not new evidence)"),
+            Session("syn-h01", 13, verified=True).correct("holdout.laundry_line_extend").step("held-out check (evaluation only)"),
+            plan("final decision", 13),
         ])
     S["difficulty"] = scenario(
         "difficulty", "Errors in one context, then assisted success in another, then an adult's observation at home. Shows "
         "difficulty kept context-specific, an alternative presentation instead of repetition, and assisted success kept apart.",
         "syn-learner-02", 3, ["construction"], [
-            Session("syn-s11", 0).play("construction.block_tower_extend", {"t1": "blue_block", "t2": "blue_block", "t3": "green_block"})
+            Session("syn-s11", 0, verified=True).play("construction.block_tower_extend", {"t1": "blue_block", "t2": "blue_block", "t3": "green_block"})
             .step("construction: no rule-consistent answers"),
             plan("after difficulty in construction", 0),
             Session("syn-s12", 1, "co_play").correct("music.clap_stomp_predict", assistance={"t1": "assisted", "t3": "unknown"}, hints=("t2",))
@@ -151,7 +165,7 @@ def build() -> dict[str, dict]:
             .step("offline: adult saw an incorrect extension"),
             plan("next day, solo", 3),
         ])
-    s21 = Session("syn-s21", 0)
+    s21 = Session("syn-s21", 0, verified=True)
     s21.ev("nature.frog_lily_extend", "experience_started")
     s21.ev("nature.frog_lily_extend", "object_tapped", object_id="frog-1")
     s21.ev("nature.frog_lily_extend", "object_tapped", object_id="frog-1")
@@ -165,19 +179,19 @@ def build() -> dict[str, dict]:
         "syn-learner-03", 4, [], [
             s21.step("one answered trial, then exit; taps on the frog"),
             plan("after one answer", 0),
-            Session("syn-s22", 1).play("construction.bead_string_fix", {"t1": 0, "t2": 0}).step("always taps the first bead"),
+            Session("syn-s22", 1, verified=True).play("construction.bead_string_fix", {"t1": 0, "t2": 0}).step("always taps the first bead"),
             plan("position preference suspected", 1),
-            Session("syn-s23", 2).play("music.clap_stomp_predict", {"t1": "stomp", "t2": "clap", "t3": "snap"})
+            Session("syn-s23", 2, verified=True).play("music.clap_stomp_predict", {"t1": "stomp", "t2": "clap", "t3": "snap"})
             .step("predictions: again always the first option"),
             plan("position preference now explains more than the rule", 2),
-            Session("syn-s24", 3).correct("construction.bead_string_fix").step("finds the break although it is not the first bead"),
+            Session("syn-s24", 3, verified=True).correct("construction.bead_string_fix").step("the same bead items again: practice, not new evidence"),
             plan("after reordered-options success", 3),
         ])
     S["contradiction"] = scenario(
         "contradiction", "Independent success in the app (music) and an adult's report of an incorrect extension at home. "
         "Both are kept; the state becomes context-dependent instead of averaging them away.",
         "syn-learner-04", 5, ["music"], [
-            Session("syn-s31", 0).correct("music.drum_high_low_continue").step("music: all rule-consistent"),
+            Session("syn-s31", 0, verified=True).correct("music.drum_high_low_continue").step("music: all rule-consistent"),
             Session("syn-s32", 1, "guided_offline").observe("offline.kitchen_table_pattern", "extended_pattern_incorrectly",
                                                              interpretation="can do it on the tablet but not with real things")
             .step("offline: adult saw an incorrect extension"),
@@ -200,18 +214,18 @@ def build() -> dict[str, dict]:
         ])
     S["pathway_a"] = scenario(
         "pathway_a", "Alternative pathway A: nature then music.", "syn-learner-06", 4, ["nature"], [
-            Session("syn-s41", 0).correct("nature.frog_lily_extend").step("nature"),
-            Session("syn-s42", 1).correct("music.drum_high_low_continue").step("music"),
+            Session("syn-s41", 0, verified=True).correct("nature.frog_lily_extend").step("nature"),
+            Session("syn-s42", 1, verified=True).correct("music.drum_high_low_continue").step("music"),
             plan("after pathway A", 2),
         ])
     S["pathway_b"] = scenario(
         "pathway_b", "Alternative pathway B: construction then an offline activity observed by an adult.", "syn-learner-07", 4, ["construction"], [
-            Session("syn-s51", 0).correct("construction.block_tower_extend").step("construction"),
+            Session("syn-s51", 0, verified=True).correct("construction.block_tower_extend").step("construction"),
             Session("syn-s52", 1, "guided_offline").observe("offline.kitchen_table_pattern", "extended_pattern_correctly",
-                                                             reliability="multiple_observers").step("home, two adults observed"),
+                                                             reliability="multiple_observers", observer_count=2).step("home, two adults observed"),
             plan("after pathway B", 2),
         ])
-    bad = Session("syn-s61", 0)
+    bad = Session("syn-s61", 0, verified=True)
     bad.correct("nature.frog_lily_extend")
     ev = bad.events
     dup_identical = json.loads(json.dumps(ev[2]))
@@ -242,7 +256,7 @@ def build() -> dict[str, dict]:
     valid = [e for e in ev if e["sequence"] != 3]
     arrival = valid[5:] + valid[:5]
     s61_events = arrival + [dup_identical, dup_conflict] + invalid
-    pred = Session("syn-s62", 1)
+    pred = Session("syn-s62", 1, verified=True)
     pred.ev("nature.leaf_path_predict", "experience_started")
     pred.ev("nature.leaf_path_predict", "trial_presented", {"trial_id": "t1"})
     pred.ev("nature.leaf_path_predict", "outcome_revealed", {"trial_id": "t1"})
@@ -254,10 +268,10 @@ def build() -> dict[str, dict]:
         "and a response with no presented trial. Valid events still produce evidence.", "syn-learner-08", 4, [], [
             {"type": "session", "label": "messy delivery", "session": {"session_id": "syn-s61", "day": 0, "mode": "solo"}, "events": s61_events,
              "mentor_observations": [
-                 {"schema": "alw.mentor_observation.v0.1", "observation_id": "syn-s61-m00", "session_id": "syn-s61",
+                 {"schema": "alw.mentor_observation.v0.2", "observation_id": "syn-s61-m00", "session_id": "syn-s61",
                   "activity_id": "offline.kitchen_table_pattern", "activity_version": "0.1.0", "observer_role": "parent",
                   "observed_behavior": "did_not_attempt", "assistance": "none", "reliability": "single_observer"},
-                 {"schema": "alw.mentor_observation.v0.1", "observation_id": "syn-s61-m01", "session_id": "syn-s61",
+                 {"schema": "alw.mentor_observation.v0.2", "observation_id": "syn-s61-m01", "session_id": "syn-s61",
                   "activity_id": "offline.kitchen_table_pattern", "activity_version": "0.1.0", "observer_role": "parent",
                   "observed_behavior": "described_rule", "assistance": "none", "reliability": "single_observer", "home_address": "x"}]},
             pred.step("prediction after reveal; response without presentation"),

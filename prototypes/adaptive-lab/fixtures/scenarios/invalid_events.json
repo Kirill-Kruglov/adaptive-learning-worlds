@@ -6,7 +6,7 @@
     "learner_ref": "syn-learner-08"
   },
   "scenario_id": "invalid_events",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "events": [
@@ -254,7 +254,7 @@
           "observed_behavior": "did_not_attempt",
           "observer_role": "parent",
           "reliability": "single_observer",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s61"
         },
         {
@@ -266,7 +266,7 @@
           "observed_behavior": "described_rule",
           "observer_role": "parent",
           "reliability": "single_observer",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s61"
         }
       ],
@@ -360,6 +360,7 @@
       ],
       "label": "prediction after reveal; response without presentation",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 1,
         "mode": "solo",
         "session_id": "syn-s62"

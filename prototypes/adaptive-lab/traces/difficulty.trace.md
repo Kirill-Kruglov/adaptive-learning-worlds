@@ -1,159 +1,180 @@
-# Trace: difficulty
+# Trace: difficulty (evaluator view)
 
 > Synthetic fixture replay. Demonstrates the auditability of the adaptation loop; says nothing about real learning.
 
-Planner 0.1.0 · interpreter 0.1.0 · catalog `7c5a6febaba6` · scenario `c25cc77e54a1`
+Planner 0.2.0 · interpreter 0.2.0 · catalog `1a7e4ee7eb0c` · scenario `c274c30cff98`
+
+> Evaluator view: contains held-out results and reserved activity names. Share only the training view.
 
 ## Step 0: session — construction: no rule-consistent answers
 
-Session `syn-s11`, day 0, mode solo.
+Session `syn-s11`, day 0, mode solo, independence verified protocol.
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 8; mentor observations: 0
+- accepted training events: 8; mentor observations: 0
 
 **2 · Interpreted** (evidence with competing explanations)
 
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-16c57bfe750e` | pattern.repeat.ab | execution | **contradicts** (weak) | construction | app, assistance none | R-EXT-01 — 0/3 rule-consistent, P(≤0) by chance 0.1667<br>competing: unfamiliar materials, sounds or interface; motor difficulty with the interaction (drag/tap); exploring the interface rather than attempting the task; task instruction not understood; consistent with: always picks the first (left-most) option (2/3); consistent with: repeats the last visible item (2/3) |
+| `ev-57cafaefd139` | pattern.ab_alternation | execution | **contradicts** (weak) | construction | app, assistance none, first_exposure | R-EXT-01 — 0/3 rule-consistent, P(≤0) by chance 0.166667<br>competing: unfamiliar materials, sounds or interface; motor difficulty with the interaction (drag/tap); exploring the interface rather than attempting the task; task instruction not understood; consistent with: always picks the first (left-most) option (2/3); consistent with: repeats the last visible item (2/3); consistent with: looks only at the last two items: repeat if they differ, switch if they match (2/3) |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: difficulty_observed (low), prediction: unknown (none), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none); strategy fit {'rule': '0/3', 'position_bias': '2/3', 'repeat_last': '2/3', 'alternate_last': '0/3'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
+- **pattern.ab_alternation** — recognition: unknown (none), execution: difficulty_observed (low), prediction: unknown (none), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 0/3; unresolved rivals: position_bias, repeat_last, alternate_last, short_window
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
 ## Step 1: plan — after difficulty in construction
 
 **3 · Decided**
 
-Request: day 0, mode solo, adult available: False. Decision `dec-3c98eb05ac59`, inputs `5af972afce95`.
+Request: day 0, mode solo, adult available: False. Decision `dec-5fbb8a243a56`, inputs `52a11596327f`.
 
-- **Selected: music.clap_stomp_predict** (objective pattern.repeat.ab; targets pattern.repeat.ab:competing_explanations, pattern.repeat.ab:prediction)
-  - prediction of pattern.repeat.ab is 'unknown' (confidence none)
-  - can separate the rule from position_bias, repeat_last for pattern.repeat.ab
+- **Selected: music.drum_high_low_continue** (objective pattern.ab_alternation; targets pattern.ab_alternation:execution, pattern.ab_alternation:rivals:pattern.ab_alternation:extend)
+  - execution of pattern.ab_alternation is 'difficulty_observed' (confidence low)
+  - can separate the rule from position_bias, repeat_last, short_window in pattern.ab_alternation:extend
   - difficulty observed in ['construction']; 'music' (auditory_temporal) is an alternative presentation
   - 'music' not used in the last 3 episodes
-- Tie between music.clap_stomp_predict, nature.leaf_path_predict, nature.stepping_stone_break: more foundational objective first (prerequisite depth), then experience id
+- Basis: **preference_or_tie** — evidence does not separate the selected option from nature.frog_lily_extend; preference components or the tie-break decided
+- Tie between music.drum_high_low_continue, nature.frog_lily_extend: more foundational objective first (prerequisite depth), then experience id
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Evidence considered: 1 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| music.clap_stomp_predict | 9 | need +3; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.leaf_path_predict | 9 | need +3; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.stepping_stone_break | 9 | need +3; diagnostic +3; alt_repr +2; novelty +1 |
-| music.drum_high_low_continue | 8 | need +2; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.frog_lily_extend | 8 | need +2; diagnostic +3; alt_repr +2; novelty +1 |
-| music.free_rhythm | 6 | need +3; alt_repr +2; novelty +1 |
+| music.drum_high_low_continue | 8 (7) | need +2; diagnostic +3; alt_repr +2; novelty +1 |
+| nature.frog_lily_extend | 8 (7) | need +2; diagnostic +3; alt_repr +2; novelty +1 |
+| music.clap_stomp_predict | 6 (5) | need +3; alt_repr +2; novelty +1 |
+| music.free_rhythm | 6 (5) | need +3; alt_repr +2; novelty +1 |
+| nature.leaf_path_predict | 6 (5) | need +3; alt_repr +2; novelty +1 |
+| nature.stepping_stone_break | 6 (5) | need +3; alt_repr +2; novelty +1 |
 | … 3 more in JSON | | |
 
 Excluded:
-- construction.abb_tower_extend: age guidance 4-6 does not include 3
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- music.abb_rhythm_predict: age guidance 4-6 does not include 3
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- construction.abb_tower_extend: age: guidance 4-6 does not include 3
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- music.abb_rhythm_predict: age: guidance 4-6 does not include 3
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 1/3 digital episodes on day 0; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
 ## Step 2: session — music with an adult: rule-consistent, but assisted, hinted or unknown
 
-Session `syn-s12`, day 1, mode co_play. Followed the last recommendation: **yes** (fixtures are scripted).
+Session `syn-s12`, day 1, mode co_play, independence unverified. Followed the last recommendation: **no** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 12; mentor observations: 0
+- accepted training events: 12; mentor observations: 0
 
 **2 · Interpreted** (evidence with competing explanations)
 
+- `syn-s12:music.clap_stomp_predict#1:t1#1`: scored — first_exposure, assistance assisted
+- `syn-s12:music.clap_stomp_predict#1:t2#1`: scored — first_exposure, assistance assisted [hint_before_response]
+- `syn-s12:music.clap_stomp_predict#1:t3#1`: scored — first_exposure, assistance unknown [assistance_reported_unknown]
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-590ca6750455` | pattern.repeat.ab | prediction | **supports** (weak) | music | app, assistance assisted | R-PRD-01 — 2/2 rule-consistent, P(≥2) by chance 0.25<br>competing: random choice among the displayed options (P≥2/2 by chance = 0.25); switches to the other item; enough for AB, but no repeating-unit idea; an adult or an in-app hint guided the answer |
-| `ev-595c8e324886` | pattern.repeat.ab | prediction | **inconclusive** (none) | music | app, assistance unknown | R-PRD-01 — 1/1 rule-consistent, P(≥1) by chance 0.3333<br>competing: too few scored trials to separate from random choice among the displayed options; whether anyone helped is unknown |
+| `ev-aa85e46d7d34` | pattern.ab_alternation | prediction | **supports** (weak) | music | app, assistance assisted, first_exposure | R-PRD-01 — 2/2 rule-consistent, P(≥2) by chance 0.25<br>competing: random choice among the displayed options (P≥2/2 by chance = 0.25); switches to the other item (alternation only, no repeating-unit idea); an adult or an in-app hint guided the answer |
+| `ev-621f2097e619` | pattern.ab_alternation | prediction | **inconclusive** (none) | music | app, assistance unknown, first_exposure | R-PRD-01 — 1/1 rule-consistent, P(≥1) by chance 0.333333<br>competing: too few scored trials to separate from random choice among the displayed options; independence not verified: help may have been given |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: difficulty_observed (low), prediction: observed_with_assistance (low), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none); strategy fit {'rule': '0/3', 'position_bias': '2/3', 'repeat_last': '2/3', 'alternate_last': '0/3'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
+- **pattern.ab_alternation** — recognition: unknown (none), execution: difficulty_observed (low), prediction: observed_with_assistance (low), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 0/3; unresolved rivals: position_bias, repeat_last, alternate_last, short_window
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
 ## Step 3: plan — adult available
 
 **3 · Decided**
 
-Request: day 2, mode co_play, adult available: True. Decision `dec-da2560982afc`, inputs `27798584708a`.
+Request: day 2, mode co_play, adult available: True. Decision `dec-d53547cba1ee`, inputs `f4b5cf857e84`.
 
-- **Selected: nature.stepping_stone_break** (objective pattern.repeat.ab; targets pattern.repeat.ab:competing_explanations, pattern.repeat.ab:recognition)
-  - recognition of pattern.repeat.ab is 'unknown' (confidence none)
-  - can separate the rule from position_bias for pattern.repeat.ab
+- **Selected: nature.frog_lily_extend** (objective pattern.ab_alternation; targets pattern.ab_alternation:execution, pattern.ab_alternation:rivals:pattern.ab_alternation:extend)
+  - execution of pattern.ab_alternation is 'difficulty_observed' (confidence low)
+  - can separate the rule from position_bias, repeat_last, short_window in pattern.ab_alternation:extend
   - difficulty observed in ['construction']; 'nature' (visual_spatial) is an alternative presentation
   - 'nature' not used in the last 3 episodes
+- Basis: **preference_or_tie** — evidence does not separate the selected option from offline.kitchen_table_pattern, music.drum_high_low_continue; preference components or the tie-break decided
+- Tie between nature.frog_lily_extend, offline.kitchen_table_pattern: more foundational objective first (prerequisite depth), then experience id
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Evidence considered: 1 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| nature.stepping_stone_break | 9 | need +3; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.frog_lily_extend | 8 | need +2; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.leaf_path_predict | 8 | need +2; diagnostic +3; alt_repr +2; novelty +1 |
-| offline.kitchen_table_pattern | 8 | need +3; alt_repr +2; offline +1; adult_only +2 |
-| music.drum_high_low_continue | 7 | need +2; diagnostic +3; alt_repr +2 |
-| offline.pattern_walk | 6 | need +3; alt_repr +2; offline +1 |
+| nature.frog_lily_extend | 8 (7) | need +2; diagnostic +3; alt_repr +2; novelty +1 |
+| offline.kitchen_table_pattern | 8 (7) | need +3; alt_repr +2; offline +1; adult_only +2 |
+| music.drum_high_low_continue | 7 (7) | need +2; diagnostic +3; alt_repr +2 |
+| nature.stepping_stone_break | 6 (5) | need +3; alt_repr +2; novelty +1 |
+| offline.pattern_walk | 6 (5) | need +3; alt_repr +2; offline +1 |
+| music.free_rhythm | 5 (5) | need +3; alt_repr +2 |
 | … 5 more in JSON | | |
 
 Excluded:
-- construction.abb_tower_extend: age guidance 4-6 does not include 3
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- music.abb_rhythm_predict: age guidance 4-6 does not include 3
+- construction.abb_tower_extend: age: guidance 4-6 does not include 3
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- music.abb_rhythm_predict: age: guidance 4-6 does not include 3
+- check screen_budget: 0/3 digital episodes on day 2; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
 ## Step 4: session — offline: adult saw an incorrect extension
 
-Session `syn-s13`, day 2, mode guided_offline. Followed the last recommendation: **no** (fixtures are scripted).
+Session `syn-s13`, day 2, mode guided_offline, independence unverified. Followed the last recommendation: **no** (fixtures are scripted).
 
 **1 · Observed** (raw input, no interpretation)
 
-- accepted events: 0; mentor observations: 1
+- accepted training events: 0; mentor observations: 1
 
 **2 · Interpreted** (evidence with competing explanations)
 
-- note:  (mentor's own reading stored, not used: "she doesn't get patterns")
+- note:  (adult's own reading stored, not used: "she doesn't get patterns")
 
-| Evidence | Concept | Dimension | Direction | Context | Source | Rule / basis |
+| Evidence | Concept | Dimension | Direction | Context | Source / assistance / unit | Rule / basis |
 |---|---|---|---|---|---|---|
-| `ev-bc4747f4f9b7` | pattern.repeat.ab | execution | **contradicts** (weak) | home | mentor, assistance none | R-MEN-01 — mentor saw 'extended_pattern_incorrectly'<br>competing: single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea; setting, tiredness or interest at that moment |
+| `ev-2ac6810b3e93` | pattern.ab_alternation | execution | **contradicts** (weak) | home | mentor, assistance none, observation | R-MEN-01 — adult saw 'extended_pattern_incorrectly'<br>competing: single adult's observation (observer expectation); adult cueing during the activity; a familiar home routine rather than the pattern idea; setting, tiredness or interest at that moment |
 
 State after this step:
 
-- **pattern.repeat.ab** — recognition: unknown (none), execution: difficulty_observed (low), prediction: observed_with_assistance (low), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none); strategy fit {'rule': '0/3', 'position_bias': '2/3', 'repeat_last': '2/3', 'alternate_last': '0/3'}
-- **pattern.repeat.abb** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
+- **pattern.ab_alternation** — recognition: unknown (none), execution: difficulty_observed (low), prediction: observed_with_assistance (low), transfer: unknown (none), explanation: unknown (none), application: unknown (none), retention: unknown (none)
+  - pattern.ab_alternation:extend: rule fit 0/3; unresolved rivals: position_bias, repeat_last, alternate_last, short_window
+- **pattern.abb_extension** — recognition: unknown (none), execution: unknown (none), prediction: unknown (none), transfer: unknown (none)
 
 ## Step 5: plan — next day, solo
 
 **3 · Decided**
 
-Request: day 3, mode solo, adult available: False. Decision `dec-5d343f28105a`, inputs `c98d9054dec4`.
+Request: day 3, mode solo, adult available: False. Decision `dec-3102cd2aa688`, inputs `3958246e941d`.
 
-- **Selected: nature.stepping_stone_break** (objective pattern.repeat.ab; targets pattern.repeat.ab:competing_explanations, pattern.repeat.ab:recognition)
-  - recognition of pattern.repeat.ab is 'unknown' (confidence none)
-  - can separate the rule from position_bias for pattern.repeat.ab
+- **Selected: nature.frog_lily_extend** (objective pattern.ab_alternation; targets pattern.ab_alternation:execution, pattern.ab_alternation:rivals:pattern.ab_alternation:extend)
+  - execution of pattern.ab_alternation is 'difficulty_observed' (confidence low)
+  - can separate the rule from position_bias, repeat_last, short_window in pattern.ab_alternation:extend
   - difficulty observed in ['construction', 'home']; 'nature' (visual_spatial) is an alternative presentation
   - 'nature' not used in the last 3 episodes
+- Basis: **preference_or_tie** — evidence does not separate the selected option from music.drum_high_low_continue; preference components or the tie-break decided
+- Open rivals no catalog task can separate in pattern.ab_alternation:extend: alternate_last
+- Evidence considered: 2 item(s)
 
-| Candidate | Score | Components |
+| Candidate | Score (evidence) | Components |
 |---|---:|---|
-| nature.stepping_stone_break | 9 | need +3; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.frog_lily_extend | 8 | need +2; diagnostic +3; alt_repr +2; novelty +1 |
-| nature.leaf_path_predict | 8 | need +2; diagnostic +3; alt_repr +2; novelty +1 |
-| music.clap_stomp_predict | 7 | need +2; diagnostic +3; alt_repr +2 |
-| music.drum_high_low_continue | 7 | need +2; diagnostic +3; alt_repr +2 |
-| construction.bead_string_fix | 5 | need +3; diagnostic +3; same_ctx -2; interest +1 |
+| nature.frog_lily_extend | 8 (7) | need +2; diagnostic +3; alt_repr +2; novelty +1 |
+| music.drum_high_low_continue | 7 (7) | need +2; diagnostic +3; alt_repr +2 |
+| nature.stepping_stone_break | 6 (5) | need +3; alt_repr +2; novelty +1 |
+| music.free_rhythm | 5 (5) | need +3; alt_repr +2 |
+| nature.leaf_path_predict | 5 (4) | need +2; alt_repr +2; novelty +1 |
+| construction.block_tower_extend | 4 (3) | need +2; diagnostic +3; same_ctx -2; interest +1 |
 | … 3 more in JSON | | |
 
 Excluded:
-- construction.abb_tower_extend: age guidance 4-6 does not include 3
-- holdout.laundry_line_extend: reserved for held-out transfer evaluation; never selected during training
-- music.abb_rhythm_predict: age guidance 4-6 does not include 3
-- offline.kitchen_table_pattern: off-screen activity needs an adult, and none is available
-- offline.pattern_walk: off-screen activity needs an adult, and none is available
+- construction.abb_tower_extend: age: guidance 4-6 does not include 3
+- holdout.laundry_line_extend: holdout: reserved for held-out evaluation; never selected during training
+- music.abb_rhythm_predict: age: guidance 4-6 does not include 3
+- offline.kitchen_table_pattern: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline', 'co_play']
+- offline.pattern_walk: adult: off-screen activity needs an adult, and none is available; mode: 'solo' is not a declared mode ['guided_offline']
+- check screen_budget: 0/3 digital episodes on day 3; source: PLACEHOLDER default (Sprint 1: needs caregiver/institution policy)
 
-## Held-out evaluation ledger
+## Evaluation ledger (evaluator only)
 
-Held-out transfer evidence. Never used by the learner state or the planner; reported for evaluation only.
+Evaluator view only. Held-out task performance, never used by the learner state or the planner. Labels are provisional; 'transfer candidate' needs an earlier independent training anchor.
 
-- (no held-out sessions in this scenario)
+- (no held-out results in this scenario)

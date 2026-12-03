@@ -1,10 +1,10 @@
 [
   {
     "schema": "alw.concept.v0.1",
-    "id": "pattern.repeat.ab",
+    "id": "pattern.ab_alternation",
     "version": "0.1.0",
-    "title": "Recognize and extend an alternating (AB) pattern",
-    "description": "Notice that a sequence alternates between two elements, say or show what comes next, spot an element that breaks the alternation, and use alternation in new materials. Synthetic prototype objective; not a reviewed curriculum statement.",
+    "title": "Continue and recognize an AB alternation (narrow skill)",
+    "description": "Continue a sequence that alternates between two elements, say or show what comes next, and spot an element that breaks the alternation. This is a narrow skill: success on AB tasks is equally explained by 'switch to the other item', so it is not evidence of general repeating-unit understanding. Synthetic prototype objective; not a reviewed curriculum statement.",
     "prerequisites": [],
     "dimensions": [
       "recognition",
@@ -19,12 +19,12 @@
   },
   {
     "schema": "alw.concept.v0.1",
-    "id": "pattern.repeat.abb",
+    "id": "pattern.abb_extension",
     "version": "0.1.0",
-    "title": "Extend a three-element repeating unit (ABB)",
-    "description": "Continue a pattern whose repeating unit has three elements (for example drum, drum, clap). Related objective; also separates 'follows the repeating unit' from 'always switch to the other item', which AB tasks alone cannot do.",
+    "title": "Continue an ABB pattern (narrow skill)",
+    "description": "Continue a two-symbol pattern whose unit has three elements (for example drum, drum, clap). Also a narrow skill: the current ABB trials are solved by a short-window heuristic (repeat the last item if the last two differ, switch if they match). General repeating-unit understanding needs matched ABB/AAB/ABC tasks that defeat such heuristics (Issue #12).",
     "prerequisites": [
-      "pattern.repeat.ab"
+      "pattern.ab_alternation"
     ],
     "dimensions": [
       "recognition",

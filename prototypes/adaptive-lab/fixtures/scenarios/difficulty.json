@@ -8,7 +8,7 @@
     "learner_ref": "syn-learner-02"
   },
   "scenario_id": "difficulty",
-  "schema": "alw.scenario.v0.1",
+  "schema": "alw.scenario.v0.2",
   "steps": [
     {
       "events": [
@@ -123,6 +123,7 @@
       ],
       "label": "construction: no rule-consistent answers",
       "session": {
+        "assistance_verification": "verified_protocol",
         "day": 0,
         "mode": "solo",
         "session_id": "syn-s11"
@@ -304,6 +305,7 @@
       ],
       "label": "music with an adult: rule-consistent, but assisted, hinted or unknown",
       "session": {
+        "assistance_verification": "unverified",
         "day": 1,
         "mode": "co_play",
         "session_id": "syn-s12"
@@ -333,11 +335,12 @@
           "observed_behavior": "extended_pattern_incorrectly",
           "observer_role": "parent",
           "reliability": "single_observer",
-          "schema": "alw.mentor_observation.v0.1",
+          "schema": "alw.mentor_observation.v0.2",
           "session_id": "syn-s13"
         }
       ],
       "session": {
+        "assistance_verification": "unverified",
         "day": 2,
         "mode": "guided_offline",
         "session_id": "syn-s13"

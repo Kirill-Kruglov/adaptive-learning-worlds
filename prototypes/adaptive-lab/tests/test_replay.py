@@ -37,7 +37,7 @@ class LayerSeparationTest(unittest.TestCase):
             for s in trace["steps"]:
                 if s["type"] == "session":
                     accepted |= set(s["observed"]["accepted_events"]) | set(s["observed"]["accepted_mentor_observations"])
-            for ev in all_evidence(trace) + trace["evaluation"]["evidence"]:
+            for ev in all_evidence(trace):
                 self.assertTrue(set(ev["observation_refs"]) <= accepted, (name, ev["evidence_id"]))
 
     def test_decisions_cite_existing_evidence(self):
@@ -65,6 +65,14 @@ class LayerSeparationTest(unittest.TestCase):
                         self.assertFalse({"correct", "score", "mastery"} & set(ev.get("payload", {})))
 
 
+class ViewTest(unittest.TestCase):
+    def test_committed_training_views_contain_no_evaluation_material(self):
+        for p in (ROOT / "traces").glob("*.training.json"):
+            text = p.read_text(encoding="utf-8")
+            for forbidden in ("holdout", "laundry", "evaluation_intake", "ledger", "sock"):
+                self.assertNotIn(forbidden, text, (p.name, forbidden))
+
+
 class PrivacyTest(unittest.TestCase):
     def test_traces_contain_only_synthetic_ids(self):
         for p in (ROOT / "traces").glob("*.json"):
@@ -80,11 +88,12 @@ class IntegrationFixtureTest(unittest.TestCase):
 
     def test_pond_runtime_sample_is_accepted_and_interpreted(self):
         doc = canonical.load(ROOT / "fixtures" / "integration" / "pond_runtime_sample.json")
-        res = Ingestor(CAT).events(doc["events"], doc["session"]["session_id"])
+        res = Ingestor(CAT).session(doc["events"], [], doc["session"]["session_id"], doc["session"]["day"])
         self.assertEqual(res.rejected, [])
-        out = Interpreter(CAT).session(doc["session"]["day"], res.accepted, [], res.warnings)
-        self.assertEqual({e["assistance"] for e in out["evidence"]}, {"none", "assisted"})
-        self.assertTrue(any("exploratory taps" in n["note"] for n in out["notes"]))
+        out = Interpreter(CAT, "training").session(doc["session"]["day"], False, res.records["training"], [])
+        # no verified protocol in a runtime export: the clean answer is 'unknown', the hinted one 'assisted'
+        self.assertEqual({e["assistance"] for e in out["evidence"]}, {"unknown", "assisted"})
+        self.assertTrue(any("exploratory tap" in n["note"] for n in out["notes"]))
 
 
 if __name__ == "__main__":
