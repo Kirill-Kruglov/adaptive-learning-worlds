@@ -1,0 +1,2 @@
+# Raw benchmark logs are evidence for REPORT.md; keep them despite the repository-wide *.log rule.
+!*.log

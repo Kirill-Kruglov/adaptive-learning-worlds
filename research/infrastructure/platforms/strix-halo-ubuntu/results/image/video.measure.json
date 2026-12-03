@@ -1,0 +1,23 @@
+{
+  "label": "comfy video",
+  "started_utc": "2026-12-03T07:00:26+00:00",
+  "command": "python3 ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/scripts/bench_comfy.py --stage video --comfy-dir $COMFY_DIR --work $WORK --out ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/image --image $COMFY_IMAGE --warm-runs 1 --frames 33",
+  "exit_code": 0,
+  "wall_seconds": 463.82,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.16,
+    "gpu_mem_peak_gib": 58.47,
+    "gpu_mem_peak_delta_gib": 33.31,
+    "host_mem_available_baseline_gib": 88.86,
+    "host_mem_available_min_gib": 50.31,
+    "host_mem_peak_delta_gib": 38.55,
+    "power_avg_w": 95.9,
+    "power_max_w": 130.0,
+    "power_idle_w": 53.1,
+    "temp_max_c": 88.0,
+    "gpu_busy_avg_pct": 90.5,
+    "n_samples": 1849
+  },
+  "log": "video.measure.json.log"
+}

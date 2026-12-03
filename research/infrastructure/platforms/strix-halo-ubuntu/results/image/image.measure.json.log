@@ -1,0 +1,4 @@
+{"status": "success", "exec_seconds": 113.39, "client_seconds": 114.2, "error": null, "seed": 1, "cold": true, "width": 1024, "height": 1024, "steps": 4}
+{"status": "success", "exec_seconds": 45.29, "client_seconds": 46.11, "error": null, "seed": 2, "cold": false, "width": 1024, "height": 1024, "steps": 4}
+{"status": "success", "exec_seconds": 44.46, "client_seconds": 45.3, "error": null, "seed": 3, "cold": false, "width": 1024, "height": 1024, "steps": 4}
+{"status": "success", "exec_seconds": 46.11, "client_seconds": 47.11, "error": null, "seed": 4, "cold": false, "width": 1024, "height": 1024, "steps": 4}

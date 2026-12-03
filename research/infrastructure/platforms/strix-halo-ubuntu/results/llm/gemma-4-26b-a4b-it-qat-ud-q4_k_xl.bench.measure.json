@@ -1,0 +1,23 @@
+{
+  "label": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf [bench]",
+  "started_utc": "2026-12-03T06:17:22+00:00",
+  "command": "./bench_llm.sh --inner-bench gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/llm/gemma-4-26b-a4b-it-qat-ud-q4_k_xl.bench.json",
+  "exit_code": 0,
+  "wall_seconds": 42.7,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.16,
+    "gpu_mem_peak_gib": 39.55,
+    "gpu_mem_peak_delta_gib": 14.4,
+    "host_mem_available_baseline_gib": 81.99,
+    "host_mem_available_min_gib": 67.42,
+    "host_mem_peak_delta_gib": 14.57,
+    "power_avg_w": 103.8,
+    "power_max_w": 129.0,
+    "power_idle_w": 73.8,
+    "temp_max_c": 85.0,
+    "gpu_busy_avg_pct": 79.8,
+    "n_samples": 172
+  },
+  "log": "gemma-4-26b-a4b-it-qat-ud-q4_k_xl.bench.measure.json.log"
+}

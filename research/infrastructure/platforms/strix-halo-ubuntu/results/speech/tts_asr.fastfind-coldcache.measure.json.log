@@ -1,0 +1,36 @@
+/venv/qwen/lib/python3.12/site-packages/transformers/models/mimi/modeling_mimi.py:898: UserWarning: Using AOTriton backend for Efficient Attention forward... (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/attention.hip:1452.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+{"line": 0, "lang": "en", "take": 0, "chars": 79, "seconds": 11.31, "audio_seconds": 5.92, "rtf": 1.91, "sample_rate": 24000, "file": "tts_0_en_t0.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 0, "lang": "en", "take": 1, "chars": 79, "seconds": 12.06, "audio_seconds": 6.4, "rtf": 1.884, "sample_rate": 24000, "file": "tts_0_en_t1.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 1, "lang": "en", "take": 0, "chars": 128, "seconds": 16.29, "audio_seconds": 8.64, "rtf": 1.885, "sample_rate": 24000, "file": "tts_1_en_t0.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 1, "lang": "en", "take": 1, "chars": 128, "seconds": 16.1, "audio_seconds": 8.56, "rtf": 1.88, "sample_rate": 24000, "file": "tts_1_en_t1.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 2, "lang": "ru", "take": 0, "chars": 78, "seconds": 12.76, "audio_seconds": 6.72, "rtf": 1.899, "sample_rate": 24000, "file": "tts_2_ru_t0.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 2, "lang": "ru", "take": 1, "chars": 78, "seconds": 14.07, "audio_seconds": 7.52, "rtf": 1.871, "sample_rate": 24000, "file": "tts_2_ru_t1.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 3, "lang": "ru", "take": 0, "chars": 83, "seconds": 13.57, "audio_seconds": 7.2, "rtf": 1.885, "sample_rate": 24000, "file": "tts_3_ru_t0.wav"}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"line": 3, "lang": "ru", "take": 1, "chars": 83, "seconds": 12.39, "audio_seconds": 6.72, "rtf": 1.843, "sample_rate": 24000, "file": "tts_3_ru_t1.wav"}
+Traceback (most recent call last):
+  File "/s/bench_tts.py", line 138, in <module>
+    segs, _ = fw.transcribe(path, language=lang, beam_size=5)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/qwen/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/qwen/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+TypeError: open() got an unexpected keyword argument 'metadata_errors'

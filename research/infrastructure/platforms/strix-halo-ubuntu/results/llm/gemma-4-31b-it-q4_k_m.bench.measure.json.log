@@ -1,0 +1,2 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 93750 MiB):
+  Device 0: , gfx1151 (0x1151), VMM: no, Wave Size: 32, VRAM: 93750 MiB

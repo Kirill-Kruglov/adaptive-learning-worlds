@@ -1,0 +1,23 @@
+{
+  "label": "ffmpeg loudnorm_60s",
+  "started_utc": "2026-12-03T07:42:20+00:00",
+  "command": "ffmpeg -v error -y -benchmark -f lavfi -i sine=frequency=440:duration=60:sample_rate=48000 -af loudnorm=I=-16:TP=-1.5:LRA=11 $WORK/norm.wav",
+  "exit_code": 0,
+  "wall_seconds": 0.44,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.03,
+    "gpu_mem_peak_gib": 25.03,
+    "gpu_mem_peak_delta_gib": 0.0,
+    "host_mem_available_baseline_gib": 87.87,
+    "host_mem_available_min_gib": 87.82,
+    "host_mem_peak_delta_gib": 0.05,
+    "power_avg_w": 54.4,
+    "power_max_w": 55.1,
+    "power_idle_w": 59.1,
+    "temp_max_c": 56.0,
+    "gpu_busy_avg_pct": 2.0,
+    "n_samples": 3
+  },
+  "log": "loudnorm_60s.measure.json.log"
+}

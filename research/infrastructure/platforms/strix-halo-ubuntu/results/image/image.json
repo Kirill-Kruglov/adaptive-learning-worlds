@@ -1,0 +1,64 @@
+{
+  "stage": "image",
+  "comfyui_startup_seconds": 8.0,
+  "system": {
+    "os": "linux",
+    "python_version": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+    "pytorch_version": "2.9.1+rocm7.2.4.git39497456",
+    "comfyui_version": "0.46.0"
+  },
+  "device": [
+    {
+      "name": "cuda:0 Radeon 8060S Graphics : native",
+      "type": "cuda",
+      "vram_total": 98304000000
+    }
+  ],
+  "runs": [
+    {
+      "status": "success",
+      "exec_seconds": 113.39,
+      "client_seconds": 114.2,
+      "error": null,
+      "seed": 1,
+      "cold": true,
+      "width": 1024,
+      "height": 1024,
+      "steps": 4
+    },
+    {
+      "status": "success",
+      "exec_seconds": 45.29,
+      "client_seconds": 46.11,
+      "error": null,
+      "seed": 2,
+      "cold": false,
+      "width": 1024,
+      "height": 1024,
+      "steps": 4
+    },
+    {
+      "status": "success",
+      "exec_seconds": 44.46,
+      "client_seconds": 45.3,
+      "error": null,
+      "seed": 3,
+      "cold": false,
+      "width": 1024,
+      "height": 1024,
+      "steps": 4
+    },
+    {
+      "status": "success",
+      "exec_seconds": 46.11,
+      "client_seconds": 47.11,
+      "error": null,
+      "seed": 4,
+      "cold": false,
+      "width": 1024,
+      "height": 1024,
+      "steps": 4
+    }
+  ],
+  "warm_mean_seconds": 45.29
+}

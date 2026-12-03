@@ -1,0 +1,23 @@
+{
+  "label": "ffmpeg h264_vaapi",
+  "started_utc": "2026-12-03T07:42:09+00:00",
+  "command": "ffmpeg -v error -y -benchmark -vaapi_device /dev/dri/renderD128 -i $WORK/src_1080p.y4m -vf format=nv12,hwupload -c:v h264_vaapi -qp 20 $WORK/vaapi.mp4",
+  "exit_code": 0,
+  "wall_seconds": 4.23,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.03,
+    "gpu_mem_peak_gib": 25.09,
+    "gpu_mem_peak_delta_gib": 0.06,
+    "host_mem_available_baseline_gib": 87.86,
+    "host_mem_available_min_gib": 87.74,
+    "host_mem_peak_delta_gib": 0.12,
+    "power_avg_w": 62.1,
+    "power_max_w": 63.1,
+    "power_idle_w": 74.0,
+    "temp_max_c": 58.0,
+    "gpu_busy_avg_pct": 8.3,
+    "n_samples": 18
+  },
+  "log": "h264_vaapi.measure.json.log"
+}

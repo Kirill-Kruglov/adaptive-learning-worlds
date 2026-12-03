@@ -1,0 +1,2 @@
+llama_image=$LLAMA_IMAGE sha256:c3dd10d28aa9dbd34b684ddaa51117ae9c2a4eff43fa56c2b7258db752292c97
+llama_next_image=$LLAMA_NEXT_IMAGE sha256:8c5f2148e30bfa6bce68e480b141f384d4b4e2bf790354d124f444161eafd02b

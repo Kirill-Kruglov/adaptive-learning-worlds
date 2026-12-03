@@ -1,0 +1,23 @@
+{
+  "label": "ffmpeg svtav1_p8",
+  "started_utc": "2026-12-03T07:41:52+00:00",
+  "command": "ffmpeg -v error -y -benchmark -i $WORK/src_1080p.y4m -c:v libsvtav1 -preset 8 -crf 32 $WORK/av1.mkv",
+  "exit_code": 0,
+  "wall_seconds": 15.11,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.06,
+    "gpu_mem_peak_gib": 25.06,
+    "gpu_mem_peak_delta_gib": -0.0,
+    "host_mem_available_baseline_gib": 87.8,
+    "host_mem_available_min_gib": 85.59,
+    "host_mem_peak_delta_gib": 2.21,
+    "power_avg_w": 115.7,
+    "power_max_w": 128.1,
+    "power_idle_w": 87.7,
+    "temp_max_c": 60.0,
+    "gpu_busy_avg_pct": 1.0,
+    "n_samples": 62
+  },
+  "log": "svtav1_p8.measure.json.log"
+}

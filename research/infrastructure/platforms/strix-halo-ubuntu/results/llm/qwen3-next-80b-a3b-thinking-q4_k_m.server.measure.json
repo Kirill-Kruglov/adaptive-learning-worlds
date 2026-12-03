@@ -1,0 +1,23 @@
+{
+  "label": "Qwen3-Next-80B-A3B-Thinking-Q4_K_M.gguf [server]",
+  "started_utc": "2026-12-03T06:54:15+00:00",
+  "command": "./bench_llm.sh --inner-server Qwen3-Next-80B-A3B-Thinking-Q4_K_M.gguf ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/llm/qwen3-next-80b-a3b-thinking-q4_k_m.server.json",
+  "exit_code": 0,
+  "wall_seconds": 66.98,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.13,
+    "gpu_mem_peak_gib": 70.77,
+    "gpu_mem_peak_delta_gib": 45.65,
+    "host_mem_available_baseline_gib": 88.39,
+    "host_mem_available_min_gib": 42.2,
+    "host_mem_peak_delta_gib": 46.18,
+    "power_avg_w": 87.7,
+    "power_max_w": 128.0,
+    "power_idle_w": 51.7,
+    "temp_max_c": 86.0,
+    "gpu_busy_avg_pct": 51.7,
+    "n_samples": 268
+  },
+  "log": "qwen3-next-80b-a3b-thinking-q4_k_m.server.measure.json.log"
+}

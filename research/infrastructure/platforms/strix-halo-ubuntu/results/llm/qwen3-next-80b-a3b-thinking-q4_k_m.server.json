@@ -1,0 +1,28 @@
+{
+  "method": "llama-server /completion timings",
+  "server": {
+    "build_info": "b1-8d60873",
+    "model_path": "/models/Qwen3-Next-80B-A3B-Thinking-Q4_K_M.gguf",
+    "n_ctx": 8192
+  },
+  "results": [
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "reps": 3,
+      "pp_tps_mean": 866.57,
+      "pp_tps_stdev": 4.9,
+      "tg_tps_mean": 42.94,
+      "tg_tps_stdev": 2.39
+    },
+    {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "reps": 3,
+      "pp_tps_mean": 1034.39,
+      "pp_tps_stdev": 9.53,
+      "tg_tps_mean": 41.41,
+      "tg_tps_stdev": 1.76
+    }
+  ]
+}

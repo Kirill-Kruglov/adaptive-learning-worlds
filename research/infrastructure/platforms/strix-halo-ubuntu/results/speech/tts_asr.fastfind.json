@@ -1,0 +1,190 @@
+{
+  "device": "Radeon 8060S Graphics",
+  "torch": "2.9.1+rocm7.2.4.git39497456",
+  "hip": "7.2.53211-97f5574fe2",
+  "tts": [
+    {
+      "line": 0,
+      "lang": "en",
+      "take": 0,
+      "chars": 79,
+      "seconds": 11.18,
+      "audio_seconds": 5.92,
+      "rtf": 1.889,
+      "sample_rate": 24000,
+      "file": "tts_0_en_t0.wav"
+    },
+    {
+      "line": 0,
+      "lang": "en",
+      "take": 1,
+      "chars": 79,
+      "seconds": 12.07,
+      "audio_seconds": 6.4,
+      "rtf": 1.886,
+      "sample_rate": 24000,
+      "file": "tts_0_en_t1.wav"
+    },
+    {
+      "line": 1,
+      "lang": "en",
+      "take": 0,
+      "chars": 128,
+      "seconds": 16.26,
+      "audio_seconds": 8.64,
+      "rtf": 1.882,
+      "sample_rate": 24000,
+      "file": "tts_1_en_t0.wav"
+    },
+    {
+      "line": 1,
+      "lang": "en",
+      "take": 1,
+      "chars": 128,
+      "seconds": 16.19,
+      "audio_seconds": 8.56,
+      "rtf": 1.892,
+      "sample_rate": 24000,
+      "file": "tts_1_en_t1.wav"
+    },
+    {
+      "line": 2,
+      "lang": "ru",
+      "take": 0,
+      "chars": 78,
+      "seconds": 12.63,
+      "audio_seconds": 6.72,
+      "rtf": 1.88,
+      "sample_rate": 24000,
+      "file": "tts_2_ru_t0.wav"
+    },
+    {
+      "line": 2,
+      "lang": "ru",
+      "take": 1,
+      "chars": 78,
+      "seconds": 14.04,
+      "audio_seconds": 7.52,
+      "rtf": 1.867,
+      "sample_rate": 24000,
+      "file": "tts_2_ru_t1.wav"
+    },
+    {
+      "line": 3,
+      "lang": "ru",
+      "take": 0,
+      "chars": 83,
+      "seconds": 13.69,
+      "audio_seconds": 7.2,
+      "rtf": 1.902,
+      "sample_rate": 24000,
+      "file": "tts_3_ru_t0.wav"
+    },
+    {
+      "line": 3,
+      "lang": "ru",
+      "take": 1,
+      "chars": 83,
+      "seconds": 12.37,
+      "audio_seconds": 6.72,
+      "rtf": 1.841,
+      "sample_rate": 24000,
+      "file": "tts_3_ru_t1.wav"
+    }
+  ],
+  "asr": [
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 0,
+      "lang": "en",
+      "seconds": 1.49,
+      "rtf": 0.252,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "Look, a little frog is sitting on the lily pad. Can you tap it to hear it sing?"
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 0,
+      "lang": "en",
+      "seconds": 1.46,
+      "rtf": 0.227,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "Look, a little frog is sitting on the lily pad. Can you tap it to hear it sing?"
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 1,
+      "lang": "en",
+      "seconds": 1.36,
+      "rtf": 0.157,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "When the sun goes down, the pond gets darker, and the frogs begin their evening song.  Which animals do you think are still awake?"
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 1,
+      "lang": "en",
+      "seconds": 1.39,
+      "rtf": 0.162,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "When the sun goes down, the pond gets darker, and the frogs begin their evening song.  Which animals do you think are still awake?"
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 2,
+      "lang": "ru",
+      "seconds": 1.44,
+      "rtf": 0.214,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "Смотри, маленькая лягушка сидит на листе кувшинки.  Нажми на нее, и она запоет."
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 2,
+      "lang": "ru",
+      "seconds": 1.44,
+      "rtf": 0.192,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "Смотри, маленькая лягушка сидит на листе кувшинки.  Нажми на нее, и она запоет."
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 3,
+      "lang": "ru",
+      "seconds": 1.42,
+      "rtf": 0.197,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "Когда солнце садится, в пруду становится темнее, и лягушки начинают вечернюю песню."
+    },
+    {
+      "engine": "faster-whisper large-v3-turbo cpu-int8 16 threads",
+      "load_seconds": 0.83,
+      "line": 3,
+      "lang": "ru",
+      "seconds": 1.43,
+      "rtf": 0.213,
+      "wer": 0.0,
+      "cer": 0.0,
+      "hypothesis": "Когда солнце садится, в пруду становится темнее, и лягушки начинают вечернюю песню."
+    }
+  ],
+  "tts_model": "Qwen3-TTS-12Hz-1.7B-Base (bf16)",
+  "tts_load_seconds": 2.09,
+  "tts_prompt_seconds": 1.67,
+  "tts_peak_torch_gib": 4.72,
+  "asr_gpu_skipped": "openai/whisper-small cache has no weight files (would require a download)"
+}

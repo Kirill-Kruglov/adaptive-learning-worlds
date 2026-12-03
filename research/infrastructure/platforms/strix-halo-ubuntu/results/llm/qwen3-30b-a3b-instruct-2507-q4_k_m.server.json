@@ -1,0 +1,28 @@
+{
+  "method": "llama-server /completion timings",
+  "server": {
+    "build_info": "b1-8d60873",
+    "model_path": "/models/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+    "n_ctx": 8192
+  },
+  "results": [
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "reps": 3,
+      "pp_tps_mean": 979.33,
+      "pp_tps_stdev": 7.53,
+      "tg_tps_mean": 58.5,
+      "tg_tps_stdev": 3.19
+    },
+    {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "reps": 3,
+      "pp_tps_mean": 1066.18,
+      "pp_tps_stdev": 16.66,
+      "tg_tps_mean": 53.11,
+      "tg_tps_stdev": 0.37
+    }
+  ]
+}

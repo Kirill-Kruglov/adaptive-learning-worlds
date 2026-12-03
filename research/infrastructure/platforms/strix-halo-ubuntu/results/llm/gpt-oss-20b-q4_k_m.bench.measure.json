@@ -1,0 +1,23 @@
+{
+  "label": "gpt-oss-20b-Q4_K_M.gguf [bench]",
+  "started_utc": "2026-12-03T06:16:09+00:00",
+  "command": "./bench_llm.sh --inner-bench gpt-oss-20b-Q4_K_M.gguf ~/llm_projects/adaptive-learning-worlds/research/infrastructure/platforms/strix-halo-ubuntu/results/llm/gpt-oss-20b-q4_k_m.bench.json",
+  "exit_code": 0,
+  "wall_seconds": 34.62,
+  "sensors": "amdgpu-sysfs",
+  "measured": {
+    "gpu_mem_baseline_gib": 25.15,
+    "gpu_mem_peak_gib": 36.32,
+    "gpu_mem_peak_delta_gib": 11.17,
+    "host_mem_available_baseline_gib": 81.33,
+    "host_mem_available_min_gib": 69.73,
+    "host_mem_peak_delta_gib": 11.59,
+    "power_avg_w": 104.7,
+    "power_max_w": 129.1,
+    "power_idle_w": 74.3,
+    "temp_max_c": 80.0,
+    "gpu_busy_avg_pct": 81.1,
+    "n_samples": 139
+  },
+  "log": "gpt-oss-20b-q4_k_m.bench.measure.json.log"
+}

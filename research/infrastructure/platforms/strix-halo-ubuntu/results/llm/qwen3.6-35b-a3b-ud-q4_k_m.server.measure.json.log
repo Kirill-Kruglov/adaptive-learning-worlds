@@ -1,0 +1,2 @@
+{"prompt_tokens": 512, "gen_tokens": 128, "reps": 3, "pp_tps_mean": 845.7, "pp_tps_stdev": 8.62, "tg_tps_mean": 43.2, "tg_tps_stdev": 1.21}
+{"prompt_tokens": 4096, "gen_tokens": 128, "reps": 3, "pp_tps_mean": 936.74, "pp_tps_stdev": 17.37, "tg_tps_mean": 43.66, "tg_tps_stdev": 1.59}
