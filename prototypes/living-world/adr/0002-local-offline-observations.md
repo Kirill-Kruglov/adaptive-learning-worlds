@@ -1,0 +1,7 @@
+# ADR 0002 · Local offline build and observations
+
+**Status:** Accepted for the Issue #2 demo, pending project review.
+
+Build a static local page with lazy imports for the two engines. After a successful production load, cache the renderer's canonical HTML shell and the build assets it loaded. The worker shares that shell across equivalent entry paths while keeping the two renderer caches logically separate. Content-hashed assets are cache-first. HTML is network-first with a two-second timeout including response-body consumption, which lets updates reach the browser without letting a stalled connection block a cached scene. The worker only publishes a refreshed shell after the assets for its entry are cached. Old assets can accumulate until site data is cleared. Cache lifecycle and build upgrades need verification before production packaging.
+
+Keep observations in memory. On a valid movement, record one completed action with the object's positions and distinguish a keyboard move. On interruption, restore the starting position and emit no completed action. A non-pointer water activation uses a fixed visual point and exports only the input label. The caregiver can export the latest 256 events with a local session ID, sequence, version and unknown assistance. Reload starts a new session. These payload fields are local to the spike. Shared session boundaries, activity lifecycle and replay are coordinated in [Issue #11](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/11).

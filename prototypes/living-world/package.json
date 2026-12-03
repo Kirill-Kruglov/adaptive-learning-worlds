@@ -1,0 +1,19 @@
+{
+  "name": "living-world-pond",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/state.test.js",
+    "test:browser": "playwright test interaction.spec.js review-regressions.spec.js",
+    "measure": "playwright test measure.spec.js",
+    "capture": "playwright test capture.spec.js"
+  },
+  "dependencies": { "phaser": "3.90.0", "pixi.js": "8.23.0" },
+  "devDependencies": { "@playwright/test": "1.65.2", "vite": "8.4.1" }
+}
