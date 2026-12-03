@@ -23,8 +23,8 @@ const boundLeaf = ({ x, y }) => ({
 const samePoint = (a, b) => a.x === b.x && a.y === b.y;
 const observedPoint = ({ x, y }) => ({ x: Math.round(x), y: Math.round(y) });
 
-function ripple(state, point, now) {
-  return [...state.ripples, { ...point, at: now }].slice(-maxRipples);
+function ripple(state, point, now, target = state.leaf) {
+  return [...state.ripples, { ...point, at: now, target }].slice(-maxRipples);
 }
 
 // Domain transitions return descriptions of observable actions and optional audio cues.
@@ -38,16 +38,18 @@ export function transition(state, action, now) {
         cue: 'frog',
       };
     }
+    case 'preview-ripple':
     case 'tap-water': {
       const nonPointer = action.input === 'non_pointer';
       // The default point is visual feedback for activation, not pointer evidence.
       const at = nonPointer ? { x: world.width / 2, y: 417 } : {
         x: clamp(action.x, 0, world.width), y: clamp(action.y, world.waterTop, world.height),
       };
+      const result = { state: { ...state, ripples: ripple(state, at, now) }, cue: 'water' };
+      if (action.type === 'preview-ripple') return result;
       return {
-        state: { ...state, ripples: ripple(state, at, now) },
+        ...result,
         observation: { action: 'tap', object_id: 'water', payload: nonPointer ? { input: action.input } : observedPoint(at) },
-        cue: 'water',
       };
     }
     case 'begin-drag':
@@ -94,7 +96,7 @@ function finishMove(state, from, to, now, input) {
   const payload = { from: observedPoint(from), to: observedPoint(to) };
   if (input) payload.input = input;
   return {
-    state: { ...state, leaf: to, ripples: ripple(state, to, now) },
+    state: { ...state, leaf: to, ripples: ripple(state, to, now, null) },
     observation: { action: 'move', object_id: 'leaf', payload },
     cue: 'water',
   };
