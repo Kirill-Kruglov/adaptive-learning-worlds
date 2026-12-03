@@ -74,6 +74,10 @@
   background: #dcc465;
 }
 .comparison-water[data-contact="reach"] .comparison-leaf { outline: 2px solid #274537; outline-offset: 4px; }
+.pond-activities[style*="--owner-leaf"] .comparison-leaf {
+  background: var(--owner-leaf) center / contain no-repeat;
+  border-color: transparent;
+}
 .comparison-source {
   position: absolute;
   inset: 50% auto auto var(--source);

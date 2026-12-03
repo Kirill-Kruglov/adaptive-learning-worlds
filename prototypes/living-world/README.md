@@ -22,6 +22,8 @@ Open `http://127.0.0.1:4173/` for PixiJS, the provisional Alpha renderer. Open `
 
 ### Owner-operated phone and tablet preview
 
+For the integrated A/B art and Pond play review, see the [local owner bundle instructions](OWNER_ART_REVIEW.md).
+
 On the owner's Ubuntu machine, this checked-in command finds and verifies Node 24 and pnpm 11.25.0 from either the normal shell `PATH` or the existing user-local Codex runtime. It does not install or download a toolchain. After the frozen dependency install, it rebuilds the production bundle and serves it on strict port 4173:
 
 ```sh

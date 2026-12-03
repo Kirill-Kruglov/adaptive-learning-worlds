@@ -33,7 +33,7 @@ export async function measureScene(renderer, sampleCount = 240) {
       if (index % 100 === 20) state = transition(state, { type: 'nudge-leaf', dx: 32, dy: 0 }, time).state;
       if (index % 120 === 60) state = transition(state, { type: 'toggle-light' }, time).state;
       const start = performance.now();
-      renderer.draw(projectFrame(state, time).frame);
+      renderer.draw(projectFrame(state, time).frame, state, time);
       submission.push(performance.now() - start);
       if (lastFrame !== undefined) intervals.push(stamp - lastFrame);
       lastFrame = stamp;
@@ -43,7 +43,8 @@ export async function measureScene(renderer, sampleCount = 240) {
     }
     requestAnimationFrame(tick);
   });
-  renderer.draw(projectFrame(initialState(), 0).frame);
+  const rest = initialState();
+  renderer.draw(projectFrame(rest, 0).frame, rest, 0);
   return {
     samples: sampleCount,
     frameIntervalMs: summary(intervals),
