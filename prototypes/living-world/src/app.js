@@ -12,6 +12,7 @@ import { rippleSource } from './activities/model.js';
 const query = new URLSearchParams(location.search);
 const engine = query.get('engine') === 'phaser' ? 'phaser' : 'pixi';
 const benchmarking = query.get('benchmark') === '1';
+const ownerReview = import.meta.env.MODE === 'owner-review';
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let state = initialState(motionPreference.matches);
 const audio = createAudio();
@@ -65,6 +66,19 @@ document.querySelector('#app').innerHTML = `
         <div><h3>Pond play prompt</h3><p data-prompt></p></div>
         <div><h3>Try away from the screen</h3><p data-offline></p></div>
       </div>
+      ${ownerReview ? `<div class="owner-art">
+        <label for="art-pack">Owner review art</label>
+        <select id="art-pack" disabled>
+          <option value="placeholder">Original placeholder</option>
+          <option value="a">A · Illustrated encyclopedia</option>
+          <option value="b">B · Expressive painted world</option>
+        </select>
+        <p id="art-pack-status" class="note" role="status"></p>
+        <details id="underwater-art" hidden>
+          <summary>Underwater illustration</summary>
+          <div id="underwater-picture"></div>
+        </details>
+      </div>` : ''}
       <p class="note">${narration.audioNote} Export the in-memory observation fixture for adult testing.</p>
       <div class="buttons">
         <button id="listen" class="control">Read play prompt</button>
@@ -82,6 +96,7 @@ const motion = byId('motion');
 const modelPrompt = byId('water-model-prompt');
 const leafTarget = byId('leaf-target');
 let renderer;
+let ownerArt;
 let pendingFrame;
 let choseMotion = false;
 
@@ -103,7 +118,7 @@ function positionTarget(target, point) {
 function draw(now) {
   pendingFrame = undefined;
   const { frame, animating } = projectFrame(state, now);
-  renderer.draw(frame);
+  (ownerArt ?? renderer).draw(frame, state, now);
   if (animating) scheduleDraw();
 }
 
@@ -128,7 +143,7 @@ syncControls();
 positionTarget(byId('frog-target'), frog);
 positionTarget(leafTarget, state.leaf);
 bindSceneInputs(scene, dispatch, () => state);
-bindActivities({
+const setActivityArt = bindActivities({
   toggle: byId('activities-toggle'), root: byId('activities'), caregiver: byId('activity-caregiver'),
   playCue: (kind) => audio.play(kind),
   previewRipple: (choice) => {
@@ -163,20 +178,61 @@ bindTap(byId('export'), () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 
+async function bindOwnerArt(images) {
+  const select = byId('art-pack');
+  const status = byId('art-pack-status');
+  const underwater = byId('underwater-art');
+  let active = 'placeholder';
+
+  async function choose(id) {
+    select.disabled = true;
+    status.textContent = id === 'placeholder' ? '' : 'Loading art…';
+    try {
+      let next;
+      if (id !== 'placeholder') {
+        const { loadOwnerArt } = await import('./owner-art.js');
+        next = await loadOwnerArt(id, images);
+      }
+      ownerArt?.canvas.remove();
+      ownerArt = next;
+      renderer.canvas.hidden = Boolean(next);
+      if (next) byId('art').append(next.canvas);
+      byId('underwater-picture').replaceChildren(...(next ? [next.underwater] : []));
+      underwater.hidden = !next;
+      setActivityArt(next?.thumbnails ?? {});
+      const now = performance.now();
+      (next ?? renderer).draw(projectFrame(state, now).frame, state, now);
+      scene.dataset.pack = active = id;
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = 'This pack could not load. The current art is still active.';
+      console.error(error);
+    } finally {
+      select.value = active;
+      select.disabled = false;
+    }
+  }
+
+  select.addEventListener('change', () => { void choose(select.value); });
+  const requested = query.get('pack');
+  await choose(requested === 'a' || requested === 'b' ? requested : 'placeholder');
+}
+
 async function openPond() {
   const [module, images] = await Promise.all([
     engine === 'phaser' ? import('./renderers/phaser.js') : import('./renderers/pixi.js'),
     loadIllustrations(),
   ]);
   renderer = await module.createRenderer(byId('art'), images);
-  renderer.draw(projectFrame(state, performance.now()).frame);
+  if (ownerReview) await bindOwnerArt(images);
+  else renderer.draw(projectFrame(state, performance.now()).frame);
   byId('status').hidden = true;
   byId('targets').hidden = false;
   for (const control of [light, sound, motion]) control.disabled = false;
   scene.dataset.ready = 'true';
   if (benchmarking) {
     const { measureScene } = await import('./benchmark.js');
-    window.pondBenchmark = () => measureScene(renderer);
+    window.pondBenchmark = () => measureScene(ownerArt ?? renderer);
   } else {
     prepareOffline().then((ready) => {
       scene.dataset.offlineReady = String(ready);

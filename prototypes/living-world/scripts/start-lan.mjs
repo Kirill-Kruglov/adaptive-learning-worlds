@@ -2,8 +2,10 @@ import { execFileSync } from 'node:child_process';
 import { networkInterfaces } from 'node:os';
 import { build, preview } from 'vite';
 import { selectLanHost } from './lan-host.mjs';
+import { buildOwnerReview, ownerBuild } from './build-owner-review.mjs';
 
-const port = 4173;
+const ownerSource = process.env.POND_OWNER_PACK_SOURCE;
+const port = ownerSource ? 4318 : 4173;
 
 function linuxDefaultInterface() {
   try {
@@ -33,10 +35,12 @@ async function closeServers() {
 }
 
 try {
-  await build({ clearScreen: false });
+  if (ownerSource) await buildOwnerReview(ownerSource);
+  else await build({ clearScreen: false });
   for (const host of ['127.0.0.1', lanHost]) {
     servers.push(await preview({
       clearScreen: false,
+      build: ownerSource ? ownerBuild : undefined,
       preview: { host, port, strictPort: true },
     }));
   }

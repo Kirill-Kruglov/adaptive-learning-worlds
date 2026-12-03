@@ -17,7 +17,7 @@ const guidance = {
   create: ['Let the child make a row or a sound sequence. Copy their idea, then let them change it.', 'Lay out large picture cards or make a sequence of claps and knee taps. Take turns choosing the next sound.'],
 };
 
-const picture = (kind) => '<img src="' + activityArt[kind] + '" alt="" draggable="false">';
+const picture = (kind) => '<img data-art-kind="' + kind + '" src="' + activityArt[kind] + '" alt="" draggable="false">';
 const symbol = (name) => '<span class="activity-symbol ' + name + '" aria-hidden="true"></span>';
 const modeSymbols = {
   ripple: symbol('ripple-symbol'),
@@ -106,6 +106,16 @@ export function bindActivities({ toggle, root, caregiver, playCue, previewRipple
     + button('Back to pond', 'close', 'data-close')
     + '</nav><div class="activity-tray"></div>';
   const tray = root.querySelector('.activity-tray');
+  let art = {};
+
+  function applyArt() {
+    for (const image of root.querySelectorAll('img[data-art-kind]')) {
+      const kind = image.dataset.artKind;
+      image.setAttribute('src', art[kind] ?? activityArt[kind]);
+    }
+    if (art.leaf) root.style.setProperty('--owner-leaf', 'url("' + art.leaf + '")');
+    else root.style.removeProperty('--owner-leaf');
+  }
 
   function render(preferredFocus) {
     const focused = root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
@@ -113,6 +123,7 @@ export function bindActivities({ toggle, root, caregiver, playCue, previewRipple
       item.setAttribute('aria-pressed', String(item.dataset.mode === mode));
     }
     tray.innerHTML = renderTray(state, mode);
+    applyArt();
     caregiver.querySelector('[data-prompt]').textContent = guidance[mode][0];
     caregiver.querySelector('[data-offline]').textContent = guidance[mode][1];
     if (preferredFocus || focused) {
@@ -192,4 +203,8 @@ export function bindActivities({ toggle, root, caregiver, playCue, previewRipple
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   window.addEventListener('pagehide', stop);
   render();
+  return (pictures) => {
+    art = pictures;
+    applyArt();
+  };
 }
