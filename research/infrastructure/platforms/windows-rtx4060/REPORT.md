@@ -1,6 +1,6 @@
 # Windows RTX 4060 laptop
 
-Observed on 2026-12-03. The inventory covers command discovery, application registration, the existing ComfyUI Python environment and standard local model/cache locations. Portable tools outside those locations may be present. The benchmark processes used synthetic inputs and the existing files. No drivers, packages or models were installed or downloaded.
+Observed on 2026-12-03 for [Issue #4](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/4). This report covers Windows only. The measured Ubuntu inventory and shared methods are maintained in [PR #6](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/pull/6). The benchmarks used synthetic inputs and files already present. No drivers, packages or models were installed or downloaded.
 
 ## Hardware and environment
 
@@ -9,7 +9,6 @@ Observed on 2026-12-03. The inventory covers command discovery, application regi
 | OS | Windows 11 Home x64 25H2, build 26200.9974. PowerShell 7.6.9 |
 | CPU | Intel Core i7-14700HX, 28 logical processors visible |
 | System RAM | 15.72 GiB usable, 4.01 GiB available during the inventory snapshot |
-| Workspace volume | NTFS, 951.65 GiB total, 240.61 GiB free at the inventory snapshot |
 | Discrete GPU | GeForce RTX 4060 Laptop GPU, compute capability 8.9, 8,188 MiB reported VRAM and 7,956 MiB free at the inventory snapshot. Driver 617.42, WDDM |
 | Integrated GPU | Intel UHD Graphics, Windows driver 32.0.101.6790. No inference or encoding test on this adapter |
 | CUDA | NVIDIA driver reports CUDA UMD 13.4. The local compiler installations are CUDA 12.6.85 and 12.8.93. PyTorch used its own 12.8 build and saw native BF16 and cuDNN 9.7.1. |
@@ -21,7 +20,7 @@ Windows power mode and GPU power limit were not captured. GPU clocks, free memor
 
 | Area | Observed | Compatibility |
 | --- | --- | --- |
-| ComfyUI workspace | Existing workspace `Documents/ComfyUI` with a functioning Python 3.12.9 virtual environment. PyTorch 2.7.0+cu128, torchvision 0.22.0+cu128, torchaudio 2.7.0+cu128, Transformers 4.52.3, Diffusers 0.33.1, Accelerate 1.7.0, Safetensors 0.5.3 | Benchmarks use the interpreter directly. Editor version and custom nodes were outside the inference check. CUDA initializes even though the build's reported compile targets do not include an explicit `sm_89` entry. |
+| ComfyUI workspace | Existing workspace with a functioning Python 3.12.9 virtual environment. PyTorch 2.7.0+cu128, torchvision 0.22.0+cu128, torchaudio 2.7.0+cu128, Transformers 4.52.3, Diffusers 0.33.1, Accelerate 1.7.0, Safetensors 0.5.3 | Benchmarks use the interpreter directly. Editor version and custom nodes were outside the inference check. CUDA initializes even though the build's reported compile targets do not include an explicit `sm_89` entry. |
 | Other ML packages in that environment | JAX 0.6.1, TensorFlow 2.19.0, both ONNX Runtime CPU 1.22.0 and GPU 1.18.0 distributions. ONNX Runtime imported as 1.18.0 and listed CUDA, TensorRT and CPU providers. | Provider enumeration does not exercise provider DLLs or kernels. The overlapping ONNX installations make import order and version important when choosing an environment. JAX, TensorFlow and ONNX execution providers were not benchmarked. |
 | Text generation | No Ollama, LM Studio, llama.cpp, KoboldCpp or vLLM runner detected in checked commands, app locations or package allowlist. No GGUF appeared in the reviewed caches or ComfyUI weight tree. | BERT is an encoder with a masked-token head. Autoregressive inference speed and context limits remain unknown. |
 | Video and audio | FFmpeg 9.0.2 full build with ffprobe and ffplay. FFmpeg lists H.264, HEVC and AV1 NVENC, CPU x264, AAC, and Opus. OBS Studio 32.2.1 is registered. | H.264 NVENC, CPU x264 and CPU Opus ran successfully. HEVC/AV1, Quick Sync and OBS capture remain untested. |
@@ -36,7 +35,7 @@ The ComfyUI model tree contained 3 checkpoints (24.51 GiB total), including FLUX
 
 ## Measurements
 
-See [per-trial data](results.json). Times and rates are medians of three serial repeats. Peak memory is the largest observed value for the workload. CPU BERT used four PyTorch threads. BERT and AlexNet were FP32, batch size one. The NVENC and x264 presets exercise different encoder configurations. FFmpeg throughput includes generation of the test signal and encoding to a null muxer. It measures neither interactive animation nor disk export performance.
+See [per-trial data](results/windows-benchmarks.json). Times and rates are medians of three serial repeats. PyTorch reports allocator peaks across model loading, warm-up and timing. The NVIDIA device-wide peak comes from polling and can miss short spikes. CPU BERT used four PyTorch threads. BERT and AlexNet were FP32, batch size one. The NVENC and x264 presets exercise different encoder configurations. FFmpeg throughput includes generation of the test signal and encoding to a null muxer.
 
 | Workload | Median latency or runtime | Median throughput | Peak host MiB | Peak GPU MiB |
 | --- | ---: | ---: | ---: | --- |
@@ -49,14 +48,21 @@ See [per-trial data](results.json). Times and rates are medians of three serial 
 | Mono tone, attenuate and encode Opus, 30 s at 48 kHz | 0.118 s | 254 audio seconds/s | 21 | — |
 | System.Speech, Microsoft Zira Desktop, 6.75 s of mono PCM | 0.0227 s | 298 audio seconds/s | 125 | — |
 
-BERT used 32 padded input slots per pass, so its rate does not indicate LLM generation speed. The benchmark validates finite outputs and a non-constant image. It does not evaluate artistic quality, real-world encoder quality or learning outcomes. See the [metric definitions](../README.md#benchmark-conventions).
+BERT used 32 padded input slots per forward pass. Autoregressive LLM generation throughput was unmeasured on Windows. The model checks validate finite outputs and a non-constant image.
+
+## Production rights and workflow candidates
+
+The published model cards list Apache-2.0 for BERT, CreativeML Open RAIL-M for Realistic Vision and MIT for the SD VAE. The Torchvision documentation calls for checking pretrained weight and dataset terms separately. AlexNet weights, the Windows voice, other cached models and the rights to redistribute derivative media remain unverified. These are benchmark-only until an owner verifies the exact revisions, model and asset terms, provenance and intended distribution. This report ships no weights or generated media. [BERT](https://huggingface.co/google-bert/bert-base-uncased) · [Realistic Vision](https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE) · [SD VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse) · [Torchvision weights](https://docs.pytorch.org/vision/stable/models.html)
+
+For offline authoring, try a small approved local instruct GGUF for drafts, the measured diffusion path for concept art and reviewed sprite layers for the Pond's interactive animation. Use FFmpeg for previews and audio cleanup. The built-in voice can supply temporary narration for internal timing tests. Evaluate a licensed local voice for release, and start music trials with original procedural note patterns or an approved sequencer. Record tool and model revisions, source rights and reviewer decisions, keeping scientific explanations and fictional narration separately reviewable.
 
 ## Reproduce from the repository root
 
 Use an existing ComfyUI interpreter and current local cache snapshots. This machine used BERT revision `86b5e0934494bd15c9632b12f734a8a67f723594`, Realistic Vision revision `1685907c0283c7278ba26c5fe561506f564b48d3` and VAE revision `31f26fdeee1355a5c34592e401dd41e45d25a493`. Resolve those revisions explicitly if cache refs change.
 
 ```powershell
-$python = Join-Path $env:USERPROFILE 'Documents\ComfyUI\.venv\Scripts\python.exe'
+$scripts = 'research/infrastructure/platforms/windows-rtx4060/scripts'
+$python = 'path\to\existing-ai-env\Scripts\python.exe'
 $hf = Join-Path $env:USERPROFILE '.cache\huggingface\hub'
 $bert = Join-Path $hf 'models--bert-base-uncased\snapshots\86b5e0934494bd15c9632b12f734a8a67f723594'
 $image = Join-Path $hf 'models--SG161222--Realistic_Vision_V4.0_noVAE\snapshots\1685907c0283c7278ba26c5fe561506f564b48d3'
@@ -69,14 +75,14 @@ nvidia-smi --version
 ffmpeg -hide_banner -hwaccels
 ffmpeg -hide_banner -encoders
 
-& $python -B research/infrastructure/benchmarks/model.py bert $bert --iterations 20
-& $python -B research/infrastructure/benchmarks/model.py bert $bert --device cpu --iterations 20
-& $python -B research/infrastructure/benchmarks/model.py alexnet $alexnet --iterations 100
-& $python -B research/infrastructure/benchmarks/model.py diffusion $image --vae $vae
-& $python -B research/infrastructure/benchmarks/media.py h264-cpu
-& $python -B research/infrastructure/benchmarks/media.py h264-nvenc --sample-vram
-& $python -B research/infrastructure/benchmarks/media.py opus
-& .\research\infrastructure\benchmarks\windows-speech.ps1
+& $python -B "$scripts/model.py" bert $bert --iterations 20
+& $python -B "$scripts/model.py" bert $bert --device cpu --iterations 20
+& $python -B "$scripts/model.py" alexnet $alexnet --iterations 100
+& $python -B "$scripts/model.py" diffusion $image --vae $vae
+& $python -B "$scripts/media.py" h264-cpu
+& $python -B "$scripts/media.py" h264-nvenc --sample-vram
+& $python -B "$scripts/media.py" opus
+& "$scripts/windows-speech.ps1"
 ```
 
 Run the speech probe in a regular Windows desktop PowerShell session with an enabled local voice for the selected culture. It synthesizes a fixed line into a disposable memory stream at 22,050 Hz. The working set includes PowerShell and describes the current process.
