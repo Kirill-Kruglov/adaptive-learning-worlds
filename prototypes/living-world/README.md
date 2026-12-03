@@ -20,13 +20,15 @@ Open `http://127.0.0.1:4173/` for PixiJS, the provisional Alpha renderer. Open `
 
 ### Owner-operated phone and tablet preview
 
-After the frozen install, one command rebuilds the production bundle and serves it on strict port 4173:
+On the owner's Ubuntu machine, this checked-in command finds and verifies Node 24 and pnpm 11.25.0 from either the normal shell `PATH` or the existing user-local Codex runtime. It does not install or download a toolchain. After the frozen dependency install, it rebuilds the production bundle and serves it on strict port 4173:
 
 ```sh
-pnpm run start:lan
+./scripts/start-owner-preview.sh
 ```
 
-The command deliberately avoids package-manager argument forwarding. It selects the RFC1918 address on the default route, binds only that address and loopback, and refuses wildcard or public addresses. Another device on the same trusted private network can open `http://<private-LAN-IP>:4173/`; `?engine=phaser` selects the comparison renderer. If automatic selection is ambiguous, set `POND_PREVIEW_HOST` to an RFC1918 address assigned to this machine. Do not use this command on an untrusted network, add router port forwarding, or expose port 4173 to the public internet. Press `Ctrl+C` in the server terminal to stop it; run the same command to rebuild and restart it.
+The underlying pinned-toolchain command remains `pnpm run start:lan`. The launcher deliberately avoids package-manager argument forwarding. It selects the RFC1918 address on the default route, binds only that address and loopback, and refuses wildcard or public addresses. Another device on the same trusted private network can open `http://<private-LAN-IP>:4173/`; `?engine=phaser` selects the comparison renderer.
+
+A private bind is not authentication: any device with a route to that address may connect. The default route can also belong to a VPN interface with an RFC1918 address. Check the printed `Trusted LAN` URL before sharing it; set `POND_PREVIEW_HOST` to an assigned Wi-Fi address when the automatic choice is not the intended interface. Do not use this command on an untrusted network, add router port forwarding, or expose port 4173 to the public internet. Press `Ctrl+C` in the server terminal to stop it; run the same command to rebuild and restart it.
 
 Plain HTTP on a non-loopback LAN address is not a browser secure context, so it is suitable for renderer and interaction checks but not for validating service-worker installation or offline reload. For trusted USB testing on Android, keep the loopback preview running and use Android platform tools from a separate terminal:
 
