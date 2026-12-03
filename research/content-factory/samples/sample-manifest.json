@@ -1,0 +1,101 @@
+{
+  "asset_version": "0.1.0-study",
+  "authoring": "Original AI-assisted Python drawing and sound synthesis",
+  "external_inputs": [],
+  "files": [
+    {
+      "bytes": 125857,
+      "dimensions_px": [
+        960,
+        540
+      ],
+      "file": "plate-day.png",
+      "purpose": "Opaque scene plate",
+      "sha256": "b62b6989c4102a9f81f43f3cd6ac45dd311d8278b98bffd4aaeb6b20a65e4efb"
+    },
+    {
+      "bytes": 116278,
+      "dimensions_px": [
+        960,
+        540
+      ],
+      "file": "plate-night.png",
+      "purpose": "Opaque scene plate",
+      "sha256": "ed9a69b45ef154dee78a6fe7a1813f5847a2fbfdf0f8d8eed5291a7f1ecaf68b"
+    },
+    {
+      "bytes": 125519,
+      "dimensions_px": [
+        960,
+        540
+      ],
+      "file": "plate-underwater.png",
+      "purpose": "Opaque scene plate",
+      "sha256": "6452f5abeeddc4bc5000936aabfdabeaf70de0a76fe9eaf16ba524f752ae72b7"
+    },
+    {
+      "bytes": 54200,
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "file": "pond-atlas.png",
+      "purpose": "Transparent unrotated sprite frames and 2 px extruded gutters",
+      "sha256": "d3c033cc10e3c2a797c99eac22deb8f675d26d8ad5d9fbff9de0bf49a476cafb"
+    },
+    {
+      "bytes": 3169,
+      "file": "pond-atlas.json",
+      "purpose": "Draft Pixi spritesheet metadata",
+      "sha256": "a86f0f1a65aa71c894e6a1a575d3af632b1dfaaa67ea69bdc87fb628ed15aa4a"
+    },
+    {
+      "bytes": 108234,
+      "dimensions_px": [
+        1040,
+        352
+      ],
+      "file": "contact-sheet.webp",
+      "purpose": "Review composition sheet",
+      "sha256": "45301f84e0801a5267095d4ea46f42a0297f132097f684851993f9e7c5ec28cc"
+    },
+    {
+      "bytes": 80466,
+      "dimensions_px": [
+        480,
+        270
+      ],
+      "file": "motion-study.webp",
+      "frame_duration_ms": 83,
+      "frames": 24,
+      "purpose": "Review-only assembled animation",
+      "repeat": "loop",
+      "sha256": "d87085c2c1142ea9cccab2dcc8cf92390dfb99c5db1cbee6fb544c48f3214f3a"
+    },
+    {
+      "bytes": 46124,
+      "channels": 1,
+      "file": "water-cue.wav",
+      "purpose": "Stylized tap cue, synthesized",
+      "sample_peak_dbfs": -25.98,
+      "sample_rate_hz": 48000,
+      "seconds": 0.48,
+      "sha256": "ac246c2bdd7e1b85ad10196ecf2c9770b7c6507bc825c06649a628c17a64d44b"
+    }
+  ],
+  "model": null,
+  "prompt": null,
+  "rights": "Project licensing pending owner decision",
+  "scope": "Preliminary owner-review research. Import and release approval pending.",
+  "script_source_sha256_utf8_lf": {
+    "build_sample.py": "c8bc845f1990071ab0c5bba33be2efacfb65a481616d582c211c37a959b20ded",
+    "pond_art.py": "4770a53ceb4011212ef34714ed3a053ac57867930529aca7717bb13567086bf1"
+  },
+  "seed": 1313,
+  "tool_versions": {
+    "pillow": "11.0.0",
+    "python": "3.12.9",
+    "webp": "1.4.0",
+    "zlib": "1.3.1"
+  }
+}

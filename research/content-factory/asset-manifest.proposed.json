@@ -1,0 +1,80 @@
+{
+  "status": "draft_production_proposal",
+  "audience": "Living Pond Alpha 0.1, owner review",
+  "generated_evidence": "samples/sample-manifest.json",
+  "coordinates": {
+    "scene_size": [960, 540],
+    "origin": "top-left",
+    "anchors": "normalized within the untrimmed source canvas",
+    "hit_targets": "reviewed separately from sprite rectangles"
+  },
+  "asset_groups": [
+    {
+      "id": "pond.surface.plates",
+      "delivery": "opaque local images with equivalent shoreline and actor landmarks",
+      "variants": ["day", "night"],
+      "references": ["samples/plate-day.png", "samples/plate-night.png"],
+      "proposed_loading": "day at start, night after scene readiness with offline availability verified"
+    },
+    {
+      "id": "pond.underwater.plate",
+      "delivery": "opaque local image with separately animated fish and vegetation where warranted",
+      "references": ["samples/plate-underwater.png"],
+      "proposed_loading": "deferred after scene readiness with offline availability verified"
+    },
+    {
+      "id": "pond.core.sprites",
+      "delivery": "transparent PNG atlas with trim, original dimensions, pivot and 2 px extrusion",
+      "references": ["samples/pond-atlas.png", "samples/pond-atlas.json"],
+      "sample_frames": ["frog_rest", "frog_crouch", "frog_air", "lily", "leaf", "reed", "fish"],
+      "proposed_additions": ["frog_landing", "frog_blink", "fish_tail_variation"],
+      "proposed_layer_order": ["scene plate", "reviewed ripple effect", "pad and sprites", "foreground reeds"]
+    },
+    {
+      "id": "pond.pattern.props",
+      "delivery": "lightweight shape and audio primitives grouped by context",
+      "variants": ["nature", "music", "construction"],
+      "references": [],
+      "dependency": "shared activity contract in Issue #11"
+    },
+    {
+      "id": "pond.environment.audio",
+      "delivery": "separate mono one-shots and ambience stems with cleared source masters",
+      "references": ["samples/water-cue.wav"],
+      "proposed_additions": ["natural pond ambience", "natural frog call", "rustling reeds"],
+      "sample_limitation": "water cue is synthetic and is not a field recording"
+    },
+    {
+      "id": "pond.narration.invitation",
+      "delivery": "optional local clip with locale, transcript and voice rights reference",
+      "references": [],
+      "proposed_source": "consenting adult performer"
+    }
+  ],
+  "proposed_production_record": {
+    "id": null,
+    "version": null,
+    "sha256": null,
+    "bytes": null,
+    "media_properties": null,
+    "layer_and_pivot": null,
+    "creator_credit": null,
+    "source_refs_and_hashes": [],
+    "model_component_revisions_and_hashes": [],
+    "tool_versions": {},
+    "graph_prompt_and_seed": null,
+    "transform_and_export_steps": [],
+    "license_and_usage_scope": null,
+    "attribution": null,
+    "rights_reference": null,
+    "model_or_story_purpose": null,
+    "scientific_assumptions": [],
+    "known_limitations": [],
+    "review_state": "draft",
+    "reviews": [],
+    "distribution_approved": false,
+    "supersedes_sha256": null
+  },
+  "proposed_review_gates": ["technical verification", "rights and attribution", "art and scientific plausibility", "age and accessibility", "owner approval at exact asset hashes"],
+  "review_only_files": ["samples/contact-sheet.webp", "samples/motion-study.webp"]
+}
