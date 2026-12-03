@@ -13,10 +13,28 @@ Use Node 24 and pnpm 11.25.0. The package manager, rendering engines, build tool
 ```sh
 pnpm install --frozen-lockfile
 pnpm run build
-pnpm run preview --port 4173 --strictPort
+pnpm run preview
 ```
 
 Open `http://127.0.0.1:4173/` for PixiJS, the provisional Alpha renderer. Open `http://127.0.0.1:4173/?engine=phaser` for the Phaser comparison. `pnpm run dev` runs a development server without offline caching. Use a WebGL-capable browser at the root of a dedicated local origin.
+
+### Owner-operated phone and tablet preview
+
+After the frozen install, one command rebuilds the production bundle and serves it on strict port 4173:
+
+```sh
+pnpm run start:lan
+```
+
+The command deliberately avoids package-manager argument forwarding. It selects the RFC1918 address on the default route, binds only that address and loopback, and refuses wildcard or public addresses. Another device on the same trusted private network can open `http://<private-LAN-IP>:4173/`; `?engine=phaser` selects the comparison renderer. If automatic selection is ambiguous, set `POND_PREVIEW_HOST` to an RFC1918 address assigned to this machine. Do not use this command on an untrusted network, add router port forwarding, or expose port 4173 to the public internet. Press `Ctrl+C` in the server terminal to stop it; run the same command to rebuild and restart it.
+
+Plain HTTP on a non-loopback LAN address is not a browser secure context, so it is suitable for renderer and interaction checks but not for validating service-worker installation or offline reload. For trusted USB testing on Android, keep the loopback preview running and use Android platform tools from a separate terminal:
+
+```sh
+adb reverse tcp:4173 tcp:4173
+```
+
+Then open `http://localhost:4173/` on the device. Remove the tunnel with `adb reverse --remove tcp:4173`. This keeps the preview on loopback and gives the device a potentially trustworthy localhost origin. Local HTTPS with an owner-trusted development certificate is the alternative when USB debugging is unavailable; do not bypass certificate warnings for an offline acceptance run.
 
 After a successful production load the worker caches the HTML shell and loaded build assets for that renderer. The Pixi aliases `/`, `/?engine=pixi` and `/index.html` share the cached entry. Phaser needs its own first live visit. The worker uses cached build assets immediately and gives HTML requests a two-second network budget before falling back to the cached shell. Keep the same origin and browser profile. Cleared storage, a hard reload that bypasses the worker, insecure non-localhost HTTP and private browsing policies can prevent reuse. A clean dependency install needs access to the registry or a populated pnpm store. Narration uses an optional local English OS voice when the browser exposes one. Visual and synthesized cue feedback are available independently.
 
@@ -38,7 +56,7 @@ For Playwright-managed Chromium, provision its browser with `pnpm exec playwrigh
 
 ### Physical-device coverage
 
-This run used desktop Chrome and emulated touch. Physical phones, tablets and low-end hardware remain untested. Narration availability and device loudness also need actual-device checks. See [desktop measurements and method](evidence/MEASUREMENTS.md).
+The owner previously reported the manual UI/UX smoke checklist passing on an Oppo Find X6 Pro and a Huawei MediaPad in [Issue #15](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/15). Reproducible build hashes, exact Android/browser versions, renderer identity, secure-context offline behavior and quantitative device measurements remain pending. Narration availability and device loudness also need actual-device checks. See [desktop measurements and method](evidence/MEASUREMENTS.md).
 
 ## Runtime boundaries
 
