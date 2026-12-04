@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.evidence.v0.2",
+  "title": "Evidence item (interpretation layer)",
+  "description": "Derived from lifecycle-validated attempts by a versioned rule. An interpretation: it keeps its competing explanations and cites the raw observations. 'chance_tail_upper' is the probability of at least this many rule-consistent answers under uniformly random choice among displayed options: a null-model check, never a probability of mastery or evidence of independence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assistance",
+    "competing_explanations",
+    "concept_id",
+    "context",
+    "day",
+    "dimension",
+    "direction",
+    "evaluation_role",
+    "evidence_id",
+    "experience_id",
+    "experience_version",
+    "flags",
+    "interpreter_version",
+    "observation_refs",
+    "rule_id",
+    "schema",
+    "session_id",
+    "source",
+    "strength",
+    "support_unit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "alw.evidence.v0.2"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev-[0-9a-f]{12}$"
+    },
+    "concept_id": {
+      "type": "string"
+    },
+    "dimension": {
+      "enum": [
+        "recognition",
+        "execution",
+        "prediction",
+        "transfer",
+        "explanation",
+        "application",
+        "retention"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "inconclusive"
+      ]
+    },
+    "strength": {
+      "enum": [
+        "none",
+        "weak",
+        "moderate"
+      ]
+    },
+    "context": {
+      "type": "string"
+    },
+    "experience_id": {
+      "type": "string"
+    },
+    "experience_version": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "app",
+        "mentor"
+      ]
+    },
+    "assistance": {
+      "enum": [
+        "none",
+        "assisted",
+        "unknown"
+      ]
+    },
+    "evaluation_role": {
+      "enum": [
+        "training",
+        "holdout"
+      ]
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observation_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "rule_id": {
+      "type": "string",
+      "pattern": "^R-[A-Z]+-[0-9]{2}$"
+    },
+    "interpreter_version": {
+      "type": "string"
+    },
+    "basis": {
+      "type": "object"
+    },
+    "competing_explanations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "support_unit": {
+      "enum": [
+        "first_exposure",
+        "structural_repeat",
+        "repeat_exposure",
+        "observation",
+        "derived"
+      ],
+      "description": "first_exposure: structure never presented before (pooled). structural_repeat: new surface on a known structure (not pooled). repeat_exposure: identical item seen before (practice). observation: mentor or free play. derived: transfer/retention."
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

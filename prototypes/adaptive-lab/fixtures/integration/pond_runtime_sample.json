@@ -1,0 +1,118 @@
+{
+  "_about": "Proposed integration fixture for Issue #2 (Prototype A, the pond). Shows the raw events a pond scene could emit for a frog-lily pattern row, in the AGENTS.md envelope. The runtime records observable actions only; correctness, evidence and mastery are computed by Adaptive Lab from the experience specification. Synthetic; not a live integration.",
+  "session": {
+    "session_id": "local-pond-demo",
+    "day": 0,
+    "mode": "solo"
+  },
+  "events": [
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e000",
+      "session_id": "local-pond-demo",
+      "sequence": 0,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "experience_started",
+      "payload": {},
+      "assistance": "none"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e001",
+      "session_id": "local-pond-demo",
+      "sequence": 1,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "object_tapped",
+      "payload": {},
+      "assistance": "none",
+      "object_id": "frog-1"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e002",
+      "session_id": "local-pond-demo",
+      "sequence": 2,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "trial_presented",
+      "payload": {
+        "trial_id": "t1"
+      },
+      "assistance": "none",
+      "object_id": "pond-row-1"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e003",
+      "session_id": "local-pond-demo",
+      "sequence": 3,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "item_placed",
+      "payload": {
+        "trial_id": "t1",
+        "item": "frog"
+      },
+      "assistance": "none",
+      "object_id": "slot-5"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e004",
+      "session_id": "local-pond-demo",
+      "sequence": 4,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "trial_presented",
+      "payload": {
+        "trial_id": "t2"
+      },
+      "assistance": "none",
+      "object_id": "pond-row-2"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e005",
+      "session_id": "local-pond-demo",
+      "sequence": 5,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "hint_shown",
+      "payload": {
+        "trial_id": "t2",
+        "level": 1
+      },
+      "assistance": "none"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e006",
+      "session_id": "local-pond-demo",
+      "sequence": 6,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "item_placed",
+      "payload": {
+        "trial_id": "t2",
+        "item": "lily"
+      },
+      "assistance": "none",
+      "object_id": "slot-5"
+    },
+    {
+      "schema": "alw.observation.v0.1",
+      "event_id": "local-pond-e007",
+      "session_id": "local-pond-demo",
+      "sequence": 7,
+      "experience_id": "nature.frog_lily_extend",
+      "experience_version": "0.1.0",
+      "action": "experience_ended",
+      "payload": {
+        "reason": "completed"
+      },
+      "assistance": "none"
+    }
+  ]
+}

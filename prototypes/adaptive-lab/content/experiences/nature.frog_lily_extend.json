@@ -1,0 +1,98 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "nature.frog_lily_extend",
+  "version": "0.1.0",
+  "title": "Frog, lily, frog…",
+  "summary": "Drag the next animal or plant onto the pond row.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.ab_alternation"
+  ],
+  "context": "nature",
+  "representation": "visual_spatial",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "execution",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "extend",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "frog",
+        "lily"
+      ],
+      "shown": [
+        "frog",
+        "lily",
+        "frog",
+        "lily"
+      ],
+      "options": [
+        "frog",
+        "lily"
+      ]
+    },
+    {
+      "trial_id": "t2",
+      "task": "extend",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "lily",
+        "frog"
+      ],
+      "shown": [
+        "lily",
+        "frog",
+        "lily",
+        "frog"
+      ],
+      "options": [
+        "frog",
+        "lily"
+      ]
+    },
+    {
+      "trial_id": "t3",
+      "task": "extend",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "frog",
+        "lily"
+      ],
+      "shown": [
+        "frog",
+        "lily",
+        "frog",
+        "lily",
+        "frog"
+      ],
+      "options": [
+        "fish",
+        "frog",
+        "lily"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  }
+}

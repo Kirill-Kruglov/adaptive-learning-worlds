@@ -1,0 +1,169 @@
+{
+  "description": "Alternative pathway B: construction then an offline activity observed by an adult.",
+  "learner": {
+    "age_years": 4,
+    "declared_interests": [
+      "construction"
+    ],
+    "learner_ref": "syn-learner-07"
+  },
+  "scenario_id": "pathway_b",
+  "schema": "alw.scenario.v0.2",
+  "steps": [
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s51-e000",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s51-e001",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s51-e002",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "red_block",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s51-e003",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s51-e004",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "red_block",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s51-e005",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s51-e006",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "blue_block",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s51"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s51-e007",
+          "experience_id": "construction.block_tower_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s51"
+        }
+      ],
+      "label": "construction",
+      "session": {
+        "assistance_verification": "verified_protocol",
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s51"
+      },
+      "type": "session"
+    },
+    {
+      "events": [],
+      "label": "home, two adults observed",
+      "mentor_observations": [
+        {
+          "activity_id": "offline.kitchen_table_pattern",
+          "activity_version": "0.1.0",
+          "assistance": "none",
+          "observation_id": "syn-s52-m00",
+          "observed_behavior": "extended_pattern_correctly",
+          "observer_count": 2,
+          "observer_role": "parent",
+          "reliability": "multiple_observers",
+          "schema": "alw.mentor_observation.v0.2",
+          "session_id": "syn-s52"
+        }
+      ],
+      "session": {
+        "assistance_verification": "unverified",
+        "day": 1,
+        "mode": "guided_offline",
+        "session_id": "syn-s52"
+      },
+      "type": "session"
+    },
+    {
+      "label": "after pathway B",
+      "request": {
+        "day": 2,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "offline.pattern_walk",
+  "version": "0.1.0",
+  "title": "Pattern hunt on a walk",
+  "summary": "With an adult: look for repeating patterns outside (fences, tiles, steps).",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.ab_alternation"
+  ],
+  "context": "home",
+  "representation": "mixed",
+  "setting": "offline",
+  "modes": [
+    "guided_offline"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "recognition",
+      "source": "mentor"
+    },
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "application",
+      "source": "mentor"
+    }
+  ],
+  "trials": [],
+  "fiction_overlay": "none",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  },
+  "offline_instructions": [
+    "On a walk, notice repeating things together.",
+    "Record whether the child pointed out a pattern without being asked."
+  ],
+  "safety_notes": [
+    "Stay on safe paths; the adult decides where to stop and look."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.observation.v0.1",
+  "title": "Runtime observation (raw event)",
+  "description": "Envelope from AGENTS.md: observable actions only, never inferred mastery. Interpretation happens in Adaptive Lab. 'schema' is the version marker. Payload shape depends on 'action' and is checked against $defs.payloads.<action>.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event_id", "session_id", "sequence", "experience_id", "experience_version", "action", "payload", "assistance"],
+  "properties": {
+    "schema": {"const": "alw.observation.v0.1"},
+    "event_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,64}$"},
+    "session_id": {"type": "string", "pattern": "^(syn|local)-[A-Za-z0-9._-]{1,48}$", "description": "Synthetic or device-local id; never a personal identifier."},
+    "sequence": {"type": "integer", "minimum": 0, "description": "Strictly increasing within a session."},
+    "experience_id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
+    "experience_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "action": {"enum": ["experience_started", "experience_ended", "trial_presented", "item_placed", "item_selected", "prediction_submitted", "outcome_revealed", "hint_shown", "free_sequence_built", "object_tapped"]},
+    "object_id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,64}$"},
+    "payload": {"type": "object"},
+    "assistance": {"enum": ["unknown", "none", "assisted"], "description": "Whether an adult or the app helped with this action, as known to the runtime."}
+  },
+  "$defs": {
+    "payloads": {
+      "experience_started": {"type": "object", "additionalProperties": false, "properties": {}},
+      "experience_ended": {"type": "object", "additionalProperties": false, "required": ["reason"], "properties": {"reason": {"enum": ["completed", "exited", "timeout"]}}},
+      "trial_presented": {"type": "object", "additionalProperties": false, "required": ["trial_id"], "properties": {"trial_id": {"type": "string", "pattern": "^t[0-9]{1,3}$"}}},
+      "item_placed": {"type": "object", "additionalProperties": false, "required": ["trial_id", "item"], "properties": {"trial_id": {"type": "string"}, "item": {"type": "string", "pattern": "^[a-z_]{1,32}$"}}},
+      "item_selected": {"type": "object", "additionalProperties": false, "required": ["trial_id", "index"], "properties": {"trial_id": {"type": "string"}, "index": {"type": "integer", "minimum": 0}}},
+      "prediction_submitted": {"type": "object", "additionalProperties": false, "required": ["trial_id", "item"], "properties": {"trial_id": {"type": "string"}, "item": {"type": "string", "pattern": "^[a-z_]{1,32}$"}}},
+      "outcome_revealed": {"type": "object", "additionalProperties": false, "required": ["trial_id"], "properties": {"trial_id": {"type": "string"}}},
+      "hint_shown": {"type": "object", "additionalProperties": false, "required": ["trial_id", "level"], "properties": {"trial_id": {"type": "string"}, "level": {"type": "integer", "minimum": 1, "maximum": 3}}},
+      "free_sequence_built": {"type": "object", "additionalProperties": false, "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "string", "pattern": "^[a-z_]{1,32}$"}, "maxItems": 40}}},
+      "object_tapped": {"type": "object", "additionalProperties": false, "properties": {}}
+    }
+  }
+}

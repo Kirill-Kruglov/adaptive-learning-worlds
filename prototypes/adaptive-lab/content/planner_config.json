@@ -1,0 +1,31 @@
+{
+  "schema": "alw.planner_config.v0.1",
+  "planner_version": "0.1.0",
+  "_note": "All weights are provisional design choices, not calibrated values. Changing any of them changes decisions; traces record the config digest. v0.2 adds only a need value for the new 'unverified_performance' label (= 'inconclusive': verified evidence is still missing). max_digital_episodes_per_day is a PLACEHOLDER until a caregiver/institution policy is supplied in the request (Sprint 1).",
+  "need_points": {
+    "unknown": 3,
+    "inconclusive": 3,
+    "mixed": 3,
+    "emerging": 2,
+    "difficulty_observed": 2,
+    "context_dependent": 2,
+    "observed_with_assistance": 2,
+    "observed": 0,
+    "unverified_performance": 3
+  },
+  "diagnostic_points": 3,
+  "alternative_representation_points": 2,
+  "same_context_after_difficulty_points": -2,
+  "repeat_points": -4,
+  "interest_points": 1,
+  "novelty_points": 1,
+  "novelty_window": 3,
+  "transfer_context_points": 2,
+  "retention_points": 2,
+  "retention_gap_days": 7,
+  "prerequisite_unevidenced_points": -3,
+  "offline_with_mentor_points": 1,
+  "max_digital_episodes_per_day": 3,
+  "adult_only_dimension_points": 2,
+  "resolve_conflict_points": 3
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "music.free_rhythm",
+  "version": "0.1.0",
+  "title": "Make your own rhythm",
+  "summary": "Free play: line up sounds in any order and listen back.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.ab_alternation"
+  ],
+  "context": "music",
+  "representation": "auditory_temporal",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "application",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "free_build",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "clap",
+        "stomp"
+      ],
+      "shown": [],
+      "options": [
+        "clap",
+        "stomp",
+        "snap"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  },
+  "safety_notes": [
+    "Volume capped by the runtime; sound toggle always visible."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "music.clap_stomp_predict",
+  "version": "0.1.0",
+  "title": "Clap or stomp next?",
+  "summary": "Guess the next sound before it plays.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.ab_alternation"
+  ],
+  "context": "music",
+  "representation": "auditory_temporal",
+  "setting": "digital",
+  "modes": [
+    "solo",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "prediction",
+      "source": "app"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t1",
+      "task": "predict",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "clap",
+        "stomp"
+      ],
+      "shown": [
+        "clap",
+        "stomp",
+        "clap"
+      ],
+      "options": [
+        "stomp",
+        "clap"
+      ]
+    },
+    {
+      "trial_id": "t2",
+      "task": "predict",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "stomp",
+        "clap"
+      ],
+      "shown": [
+        "stomp",
+        "clap",
+        "stomp",
+        "clap"
+      ],
+      "options": [
+        "clap",
+        "stomp"
+      ]
+    },
+    {
+      "trial_id": "t3",
+      "task": "predict",
+      "concept_id": "pattern.ab_alternation",
+      "unit": [
+        "clap",
+        "stomp"
+      ],
+      "shown": [
+        "clap",
+        "stomp",
+        "clap",
+        "stomp",
+        "clap"
+      ],
+      "options": [
+        "snap",
+        "clap",
+        "stomp"
+      ]
+    }
+  ],
+  "fiction_overlay": "optional",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  },
+  "safety_notes": [
+    "Volume capped by the runtime; sound toggle always visible."
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "description": "Malformed, duplicate, out-of-order, gapped and personal-data events; a prediction made after the reveal and a response with no presented trial. Valid events still produce evidence.",
+  "learner": {
+    "age_years": 4,
+    "declared_interests": [],
+    "learner_ref": "syn-learner-08"
+  },
+  "scenario_id": "invalid_events",
+  "schema": "alw.scenario.v0.2",
+  "steps": [
+    {
+      "events": [
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-e006",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "lily",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s61-e007",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s61-e000",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s61-e001",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-e002",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "frog",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-e004",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "lily",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s61-e005",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-e002",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "frog",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-e004",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "frog",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-x01",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "child_name": "X",
+            "item": "frog",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 100,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "jump",
+          "assistance": "none",
+          "event_id": "syn-s61-x02",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 101,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-x03",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 102,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s61-x04",
+          "experience_id": "space.rocket_count",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 103,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s61-x05",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "9.0.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 104,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s61-x06",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 105,
+          "session_id": "syn-s99"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s61-x07",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t9"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 106,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s61-x08",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "alice",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 107,
+          "session_id": "syn-s61"
+        },
+        {
+          "action": "object_tapped",
+          "assistance": "none",
+          "event_id": "syn-s61-x09",
+          "experience_id": "nature.frog_lily_extend",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s61"
+        },
+        "not an object"
+      ],
+      "label": "messy delivery",
+      "mentor_observations": [
+        {
+          "activity_id": "offline.kitchen_table_pattern",
+          "activity_version": "0.1.0",
+          "assistance": "none",
+          "observation_id": "syn-s61-m00",
+          "observed_behavior": "did_not_attempt",
+          "observer_role": "parent",
+          "reliability": "single_observer",
+          "schema": "alw.mentor_observation.v0.2",
+          "session_id": "syn-s61"
+        },
+        {
+          "activity_id": "offline.kitchen_table_pattern",
+          "activity_version": "0.1.0",
+          "assistance": "none",
+          "home_address": "x",
+          "observation_id": "syn-s61-m01",
+          "observed_behavior": "described_rule",
+          "observer_role": "parent",
+          "reliability": "single_observer",
+          "schema": "alw.mentor_observation.v0.2",
+          "session_id": "syn-s61"
+        }
+      ],
+      "session": {
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s61"
+      },
+      "type": "session"
+    },
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s62-e000",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s62"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s62-e001",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s62"
+        },
+        {
+          "action": "outcome_revealed",
+          "assistance": "none",
+          "event_id": "syn-s62-e002",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s62"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s62-e003",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "yellow_leaf",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s62"
+        },
+        {
+          "action": "prediction_submitted",
+          "assistance": "none",
+          "event_id": "syn-s62-e004",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "yellow_leaf",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s62"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s62-e005",
+          "experience_id": "nature.leaf_path_predict",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "exited"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s62"
+        }
+      ],
+      "label": "prediction after reveal; response without presentation",
+      "session": {
+        "assistance_verification": "verified_protocol",
+        "day": 1,
+        "mode": "solo",
+        "session_id": "syn-s62"
+      },
+      "type": "session"
+    },
+    {
+      "label": "planner still works with partial evidence",
+      "request": {
+        "day": 1,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

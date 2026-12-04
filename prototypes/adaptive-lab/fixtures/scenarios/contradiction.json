@@ -1,0 +1,178 @@
+{
+  "description": "Independent success in the app (music) and an adult's report of an incorrect extension at home. Both are kept; the state becomes context-dependent instead of averaging them away.",
+  "learner": {
+    "age_years": 5,
+    "declared_interests": [
+      "music"
+    ],
+    "learner_ref": "syn-learner-04"
+  },
+  "scenario_id": "contradiction",
+  "schema": "alw.scenario.v0.2",
+  "steps": [
+    {
+      "events": [
+        {
+          "action": "experience_started",
+          "assistance": "none",
+          "event_id": "syn-s31-e000",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {},
+          "schema": "alw.observation.v0.1",
+          "sequence": 0,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s31-e001",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "object_id": "row-t1",
+          "payload": {
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 1,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s31-e002",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "high_drum",
+            "trial_id": "t1"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 2,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s31-e003",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "object_id": "row-t2",
+          "payload": {
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 3,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s31-e004",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "high_drum",
+            "trial_id": "t2"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 4,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "trial_presented",
+          "assistance": "none",
+          "event_id": "syn-s31-e005",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "object_id": "row-t3",
+          "payload": {
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 5,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "item_placed",
+          "assistance": "none",
+          "event_id": "syn-s31-e006",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "item": "low_drum",
+            "trial_id": "t3"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 6,
+          "session_id": "syn-s31"
+        },
+        {
+          "action": "experience_ended",
+          "assistance": "none",
+          "event_id": "syn-s31-e007",
+          "experience_id": "music.drum_high_low_continue",
+          "experience_version": "0.1.0",
+          "payload": {
+            "reason": "completed"
+          },
+          "schema": "alw.observation.v0.1",
+          "sequence": 7,
+          "session_id": "syn-s31"
+        }
+      ],
+      "label": "music: all rule-consistent",
+      "session": {
+        "assistance_verification": "verified_protocol",
+        "day": 0,
+        "mode": "solo",
+        "session_id": "syn-s31"
+      },
+      "type": "session"
+    },
+    {
+      "events": [],
+      "label": "offline: adult saw an incorrect extension",
+      "mentor_observations": [
+        {
+          "activity_id": "offline.kitchen_table_pattern",
+          "activity_version": "0.1.0",
+          "assistance": "none",
+          "mentor_interpretation": "can do it on the tablet but not with real things",
+          "observation_id": "syn-s32-m00",
+          "observed_behavior": "extended_pattern_incorrectly",
+          "observer_role": "parent",
+          "reliability": "single_observer",
+          "schema": "alw.mentor_observation.v0.2",
+          "session_id": "syn-s32"
+        }
+      ],
+      "session": {
+        "assistance_verification": "unverified",
+        "day": 1,
+        "mode": "guided_offline",
+        "session_id": "syn-s32"
+      },
+      "type": "session"
+    },
+    {
+      "label": "adult available",
+      "request": {
+        "day": 1,
+        "mentor_available": true,
+        "mode": "co_play"
+      },
+      "type": "plan"
+    },
+    {
+      "label": "solo",
+      "request": {
+        "day": 2,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

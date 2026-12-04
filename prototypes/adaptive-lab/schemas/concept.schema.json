@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alw.concept.v0.1",
+  "title": "Concept (knowledge-core node)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "version", "title", "description", "prerequisites", "dimensions", "status"],
+  "properties": {
+    "schema": {"const": "alw.concept.v0.1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "title": {"type": "string", "maxLength": 120},
+    "description": {"type": "string", "maxLength": 600},
+    "prerequisites": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Soft prerequisites: an unevidenced prerequisite lowers priority, it does not label the learner."},
+    "dimensions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/dimension"}},
+    "status": {"enum": ["draft", "reviewed"]}
+  },
+  "$defs": {
+    "dimension": {"enum": ["recognition", "execution", "prediction", "transfer", "explanation", "application", "retention"]}
+  }
+}

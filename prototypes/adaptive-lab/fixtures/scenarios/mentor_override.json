@@ -1,0 +1,104 @@
+{
+  "description": "A mentor excludes a context, picks the next activity, tries to pick a held-out activity (refused) and revokes the exclusion. Every override is visible next to the planner's own choice.",
+  "learner": {
+    "age_years": 4,
+    "declared_interests": [
+      "music"
+    ],
+    "learner_ref": "syn-learner-05"
+  },
+  "scenario_id": "mentor_override",
+  "schema": "alw.scenario.v0.2",
+  "steps": [
+    {
+      "label": "before any directive",
+      "request": {
+        "day": 0,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "directive": {
+        "action": "exclude_context",
+        "directive_id": "d1",
+        "mentor_role": "parent",
+        "reason": "loud sounds upset the child this week",
+        "target": "music"
+      },
+      "label": "mentor exclude_context",
+      "type": "mentor_directive"
+    },
+    {
+      "label": "music excluded by mentor",
+      "request": {
+        "day": 0,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "directive": {
+        "action": "select_next",
+        "directive_id": "d2",
+        "mentor_role": "parent",
+        "reason": "we read a frog story today",
+        "target": "nature.frog_lily_extend"
+      },
+      "label": "mentor picks next activity",
+      "type": "mentor_directive"
+    },
+    {
+      "label": "mentor-selected activity",
+      "request": {
+        "day": 0,
+        "mentor_available": true,
+        "mode": "co_play"
+      },
+      "type": "plan"
+    },
+    {
+      "directive": {
+        "action": "select_next",
+        "directive_id": "d3",
+        "mentor_role": "parent",
+        "reason": "the child likes laundry",
+        "target": "holdout.laundry_line_extend"
+      },
+      "label": "mentor tries a held-out activity",
+      "type": "mentor_directive"
+    },
+    {
+      "label": "held-out selection must be refused",
+      "request": {
+        "day": 1,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    },
+    {
+      "directive": {
+        "action": "revoke",
+        "directive_id": "d4",
+        "mentor_role": "parent",
+        "reason": "sounds are fine again",
+        "target": "d1"
+      },
+      "label": "mentor revokes the exclusion",
+      "type": "mentor_directive"
+    },
+    {
+      "label": "after revocation",
+      "request": {
+        "day": 2,
+        "mentor_available": false,
+        "mode": "solo"
+      },
+      "type": "plan"
+    }
+  ],
+  "synthetic": true
+}

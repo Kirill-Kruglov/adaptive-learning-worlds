@@ -1,0 +1,52 @@
+{
+  "schema": "alw.experience.v0.1",
+  "id": "offline.kitchen_table_pattern",
+  "version": "0.1.0",
+  "title": "Cup, spoon, cup…",
+  "summary": "With an adult: lay out cups and spoons in a pattern, ask what comes next and how the child knew.",
+  "status": "draft",
+  "age_guidance": [
+    3,
+    5
+  ],
+  "objectives": [
+    "pattern.ab_alternation"
+  ],
+  "context": "home",
+  "representation": "physical_manipulative",
+  "setting": "offline",
+  "modes": [
+    "guided_offline",
+    "co_play"
+  ],
+  "evaluation_role": "training",
+  "evidence_opportunities": [
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "execution",
+      "source": "mentor"
+    },
+    {
+      "concept_id": "pattern.ab_alternation",
+      "dimension": "explanation",
+      "source": "mentor"
+    }
+  ],
+  "trials": [],
+  "fiction_overlay": "none",
+  "provenance": {
+    "author": "synthetic-prototype (Issue #3)",
+    "ai_assisted": true,
+    "review_state": "draft_unreviewed",
+    "assets": "none"
+  },
+  "offline_instructions": [
+    "Lay out cup, spoon, cup, spoon in a row.",
+    "Ask: what comes next? Let the child place it.",
+    "Ask: how did you know? Record what the child says or shows, not what you think it means."
+  ],
+  "safety_notes": [
+    "Use unbreakable cups and blunt spoons.",
+    "Stop if the child loses interest; there is no score."
+  ]
+}
