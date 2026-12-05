@@ -1,0 +1,13 @@
+{
+  "name": "alw-asset-studio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/studio.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.65.2" }
+}
