@@ -1,5 +1,7 @@
 # The Pond runtime spike
 
+The separate [world-first owner preview](WORLD_REVIEW.md) opens a continuous map with a garden, bird grove and workshop, using its own entry point and port.
+
 A touch-first landscape scene for [Issue #2](https://github.com/Kirill-Kruglov/adaptive-learning-worlds/issues/2). Tap the frog for a hop and a short synthesized croak, tap the water to make a ripple, and drag the golden leaf. The day/night, sound and reduced-motion controls sit below the scene. Sound starts muted. The caregiver panel is optional and offers separate water-model and make-believe prompts.
 
 ![Day scene in PixiJS on desktop](evidence/pond-day.png)
