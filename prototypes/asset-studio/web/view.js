@@ -66,7 +66,8 @@ function workspaceSidebar(state) {
     + state.projects.map((project) => '<button class="project-row" data-project="' + h(project.project_id) + '"'
       + (project.project_id === state.project?.project_id ? ' aria-current="page"' : '') + '><span class="project-icon" aria-hidden="true">▧</span><span>'
       + h(project.name) + '</span></button>').join('')
-    + '</div><button class="button secondary new-project" data-dialog="project">＋ New project</button></aside>';
+    + '</div><button class="button secondary new-project" data-dialog="project">＋ New project</button>'
+    + (state.capabilities?.authority === 'unified' ? secondary('Storage & transfer', 'data-dialog="transfer"') : '') + '</aside>';
 }
 
 function appTop(state) {
@@ -125,6 +126,12 @@ function create(state) {
     + operations.map((op) => '<option value="' + h(op.key) + '"' + selected(brief.option === op.key) + '>' + h(outputLabel(op)) + '</option>').join('')
     + '</select></label></div><label>Brief<textarea name="prompt" rows="5" required maxlength="6000" placeholder="Describe the subject, mood, and details to keep.">'
     + h(brief.prompt) + '</textarea></label>' + sourceInputs(project, brief, choice, true) + generationInputs(choice, brief)
+    + (capabilities?.authority === 'unified' && project.revisions.some((entry) => !entry.voice_restricted)
+      ? '<details class="advanced"><summary>Pin revisions required for export</summary><fieldset class="ref-picker"><legend>Exact dependencies</legend>'
+        + project.revisions.filter((entry) => !entry.voice_restricted).map((entry) =>
+          '<label><input type="checkbox" name="dependency" value="' + h(entry.revision_id) + '"'
+          + checked(brief.dependencies.includes(entry.revision_id)) + '>' + h(entry.title) + ' · r' + entry.number + '</label>'
+        ).join('') + '</fieldset></details>' : '')
     + '<div class="form-actions">' + secondary('Save brief', 'type="button" data-save-draft') + primary('Submit generation', 'type="submit"') + '</div></form></section>'
     + '<aside class="create-side"><section class="card" id="latest-card">' + latest(project) + '</section>'
     + '<section class="card mode-card">' + heading('Available reference modes')
@@ -180,6 +187,8 @@ function profiles({ project }) {
       '<article class="card"><div class="profile-label">' + h(profile.type) + ' · v' + profile.number + '</div><h3>' + h(profile.name)
       + '</h3><p class="free-text">' + h(profile.description) + '</p>'
       + secondary('Edit profile', 'data-profile-edit="' + h(profile.profile_version_id) + '"')
+      + (profile.grant_id ? profile.withdrawn ? '<p>Voice permission withdrawn</p>'
+        : secondary('Withdraw voice permission', 'data-withdraw="' + h(profile.grant_id) + '"') : '')
       + '<details><summary>Version history</summary><ul>' + project.profiles.filter((item) => item.profile_id === profile.profile_id).slice().reverse()
         .map((item) => '<li><strong>v' + item.number + ' · ' + h(item.name) + '</strong><p>' + h(item.description) + '</p></li>').join('')
       + '</ul></details></article>'
@@ -213,7 +222,8 @@ function revisionCard(project, item, label, showDetails, slotName) {
     + preview(project, slot, slot ? item.title + ' revision ' + item.number : 'This revision has no file in this slot.') + '<div class="candidate-title"><div><h3>' + h(item.title)
     + '</h3><p>Revision ' + item.number + ' · ' + h(date(item.created_at)) + '</p></div>' + pill(reviewState(project, item)) + '</div>'
     + (showDetails ? '<details class="provenance"><summary>Provenance, licensing, and generation settings</summary><dl>'
-      + '<dt>Rights</dt><dd>' + h(item.license) + '</dd><dt>Source</dt><dd>' + h(item.provenance?.source ?? 'Unknown') + '</dd>'
+    + (item.asset_id ? '<dt>Logical asset</dt><dd>' + h(item.asset_id) + '</dd><dt>Representation</dt><dd>' + h(item.kind) + '</dd>' : '')
+    + '<dt>Rights</dt><dd>' + h(item.license) + '</dd><dt>Source</dt><dd>' + h(item.provenance?.source ?? 'Unknown') + '</dd>'
       + '<dt>Backend / model</dt><dd>' + h([item.provenance?.backend_id, item.provenance?.model].filter(Boolean).join(' / ') || 'Manual import') + '</dd>'
       + '<dt>Brief</dt><dd>' + h(item.brief?.prompt ?? 'Manual import') + '</dd><dt>Parameters and provenance</dt><dd><pre>'
       + h(JSON.stringify(item.provenance, null, 2)) + '</pre></dd></dl><ul>'
@@ -231,6 +241,8 @@ function review(state) {
   const slots = [...new Set([...(current?.files ?? []), ...(older?.files ?? [])].map((file) => file.slot))];
   const activeSlot = slots.includes(state.reviewSlot) ? state.reviewSlot : slots[0];
   const approved = items.filter((item) => reviewState(project, item) === 'approved');
+  const unified = state.capabilities?.authority === 'unified';
+  const choices = unified ? items.filter((item) => !item.voice_restricted) : approved;
   const selectedReview = current && project.reviews[current.revision_id]?.at(-1);
   return '<div class="section-bar">' + heading('Review assets', 'Compare versions, make a correction, or record a decision.')
     + secondary('Import a finished asset', 'data-dialog="manual"') + '</div>'
@@ -241,11 +253,16 @@ function review(state) {
       + '<div class="review-actions card"><form id="review-decision"><label>Review note<input name="notes" maxlength="500" placeholder="Optional" value="'
       + h(selectedReview?.notes ?? '') + '"></label><div class="activity-actions">'
       + primary('Approve revision', 'name="decision" value="approved"') + secondary('Reject revision', 'name="decision" value="rejected"')
-      + secondary('Request correction', 'type="button" data-dialog="correction"') + secondary('Replace a file', 'type="button" data-dialog="replacement"') + '</div></form></div>'
+      + secondary('Request correction', 'type="button" data-dialog="correction"')
+      + (!unified || ['image.still', 'image.sprite', 'media.clip', 'audio.sfx'].includes(current.kind)
+        ? secondary('Replace a file', 'type="button" data-dialog="replacement"') : '')
+      + (unified && !current.voice_restricted ? secondary('Record runtime license clearance', 'type="button" data-dialog="license"') : '') + '</div></form></div>'
       : '<div class="card empty-state">Generate an asset or import finished media to start reviewing.</div>')
     + '<section class="card exports"><div class="section-bar">' + heading('Export approved work', 'Download a package with files and a verified manifest.') + '</div>'
-    + (approved.length ? '<form id="export"><div class="export-choices">' + approved.map((item) =>
-      '<label><input type="checkbox" name="revision" value="' + h(item.revision_id) + '" checked>' + h(item.title) + ' · r' + item.number + '</label>'
+    + (choices.length || unified ? '<form id="export">'
+      + (unified ? '<label>Package type<select name="kind"><option value="project">Portable project</option><option value="asset">Portable selected assets</option><option value="runtime">Approved runtime derivatives</option></select></label><p>Portable transfers omit restricted speech. Runtime export requires exact review and license clearance.</p>' : '')
+      + '<div class="export-choices">' + choices.map((item) =>
+      '<label><input type="checkbox" name="revision" value="' + h(item.revision_id) + '"' + checked(!unified || item === current) + '>' + h(item.title) + ' · r' + item.number + '</label>'
     ).join('') + '</div>' + primary('Download package', 'type="submit"') + '</form>' : '<p class="muted">Approve a revision to include it in a package.</p>')
     + project.exports.slice().reverse().map((item) => '<a class="download" href="' + paths.project(project) + '/exports/' + h(item.export_id)
       + '">Download saved package · ' + (item.kind === 'runtime' ? 'Runtime' : 'Authoring') + ' · ' + item.revision_count + ' revisions · ' + h(date(item.created_at)) + '</a>').join('') + '</section>';
@@ -271,6 +288,18 @@ const slots = (revision) => '<label>File to change<select name="target_slot">' +
 
 export function modal(type, state, context = {}) {
   const { project, capabilities } = state;
+  if (type === 'transfer') return dialog('Storage and transfer', form('import-package',
+    '<p class="free-text">' + h(context.storage.root) + '</p><p>' + size(context.storage.used_bytes) + ' stored · '
+    + size(context.storage.available_bytes) + ' free on this volume</p>'
+    + '<label>Portable package<input name="package" type="file" accept=".zip" required></label>'
+    + '<label>Expected archive SHA-256 (optional)<input name="expected_sha256" pattern="[a-f0-9]{64}"></label>', 'Verify and import package'));
+  if (type === 'license') return dialog('Local runtime license clearance', form('license-clearance',
+    '<p>Clearance applies to this exact revision for local runtime use.</p><label>Reviewer<input name="reviewer" required></label>'
+    + '<label>License evidence<textarea name="evidence" required></textarea></label>'
+    + '<label class="checkbox-row"><input name="confirm_components" type="checkbox" required> I reviewed source, model component and output terms.</label>', 'Record clearance'));
+  if (type === 'withdraw') return dialog('Withdraw voice permission', form('withdraw-grant',
+    '<p>This stops new synthesis and withholds existing audio related to this permission.</p>'
+    + '<label>Reason<textarea name="reason" required></textarea></label>', 'Withdraw permission'));
   if (type === 'project') return dialog('New project', form('new-project',
     '<label>Project name<input name="name" maxlength="90" required></label><label>Description<textarea name="description" rows="3" maxlength="1000"></textarea></label>', 'Create project'));
   if (type === 'worker') return dialog('Worker capabilities',
@@ -298,6 +327,7 @@ export function modal(type, state, context = {}) {
       + '</select></label><label>Permission basis<select name="voice_basis"><option value="written-speaker-permission">Written speaker permission</option>'
       + '<option value="licensed-synthetic-reference"' + selected(item?.voice?.basis === 'licensed-synthetic-reference') + '>Licensed synthetic reference</option></select></label>'
       + '<label>Local permission record name<input name="voice_authorization" maxlength="160"></label>'
+      + (capabilities?.authority === 'unified' ? '<label>Permission expiry date<input name="voice_expiry" type="date"></label>' : '')
       + '<label>Short reference transcript<textarea name="voice_transcript" rows="3" maxlength="3500"></textarea></label>'
       + '<label class="checkbox-row"><input type="checkbox" name="voice_allowed"> Permission covers speech synthesis</label>'
       + '<label class="checkbox-row"><input type="checkbox" name="stock_voice"' + checked(item?.voice?.stock_voice === 'kal16')

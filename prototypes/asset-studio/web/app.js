@@ -1,9 +1,9 @@
-import { request, uploadValue } from './client.js';
+import { request, uploadValue, portableValue } from './client.js';
 import { compatible, generationInputs, latest, modal, options, outputLabel, shell, sourceInputs } from './view.js';
 
 const root = document.getElementById('app');
 const notice = document.getElementById('notice');
-const emptyBrief = () => ({ title: '', option: '', prompt: '', references: [], profile_version_ids: [], roles: {}, seed: '', color: '' });
+const emptyBrief = () => ({ title: '', option: '', prompt: '', references: [], profile_version_ids: [], roles: {}, dependencies: [], seed: '', color: '' });
 const state = { capabilities: null, projects: [], project: null, tab: 'brief', reviewId: null, compareId: null, brief: emptyBrief() };
 let working = false;
 let noticeTimer;
@@ -65,6 +65,7 @@ function readBrief() {
   const data = new FormData(form);
   state.brief = {
     title: data.get('title'), prompt: data.get('prompt'), option: data.get('option'), seed: data.get('seed') ?? '', color: data.get('color') ?? '',
+    dependencies: data.getAll('dependency'),
     ...readSources(form, data),
   };
   return state.brief;
@@ -89,6 +90,10 @@ function requestFor(brief) {
       return role ? [{ reference_id: id, role: role.id }] : [];
     }),
     profile_version_ids: brief.profile_version_ids,
+    ...(brief.dependencies ? { dependencies: brief.dependencies.map((id) => {
+      const revision = state.project.revisions.find((item) => item.revision_id === id);
+      return { asset_id: revision.asset_id, revision_id: id, sha256: revision.revision_sha256 };
+    }) } : {}),
     parameters: operation.key === 'pillow-art/image-edit' && brief.color ? { color: brief.color }
       : brief.seed !== '' && ['mock', 'procedural-foley', 'qwen-tts', 'comfy-qwen-edit'].includes(operation.backend)
         ? { seed: Number(brief.seed) } : {},
@@ -98,8 +103,13 @@ function requestFor(brief) {
 function correctionOptions(form) {
   const slot = dialogContext.revision.files.find((file) => file.slot === form.elements.target_slot.value);
   const kinds = { 'image/gif': 'animation' };
-  const items = options(state.capabilities).filter((item) =>
-    item.supports_revision && (kinds[item.media_type] ?? item.media_type?.split('/')[0]) === slot.kind);
+  const operations = {
+    'image.still': ['image-edit'], 'image.sprite': ['image-edit', 'character'], 'audio.sfx': ['sound'],
+    'audio.speech': ['speech'], 'animation.frames': ['flipbook'], 'animation.keyframes': ['keyframes'], 'media.clip': ['animation'],
+  };
+  const accepted = operations[dialogContext.revision.kind];
+  const items = options(state.capabilities).filter((item) => item.supports_revision && (accepted
+    ? accepted.includes(item.id) : (kinds[item.media_type] ?? item.media_type?.split('/')[0]) === slot.kind));
   const select = form.elements.option;
   const preferred = select.value || [dialogContext.revision.brief?.backend_id, dialogContext.revision.brief?.operation].join('/');
   select.replaceChildren();
@@ -191,16 +201,18 @@ root.addEventListener('click', (event) => {
   }
   if (action.project) return run(() => openProject(action.project));
   if (action.dialog) {
+    if (action.dialog === 'transfer') return run(async () => openDialog('transfer', { storage: await request('/storage') }));
     if (action.dialog === 'worker') return run(async () => {
       state.capabilities = await request('/capabilities');
       openDialog('worker');
     });
-    const item = ['correction', 'replacement'].includes(action.dialog) ? revision() : null;
+    const item = ['correction', 'replacement', 'license'].includes(action.dialog) ? revision() : null;
     return openDialog(action.dialog, { revision: item });
   }
   if (action.profileEdit) {
     return openDialog('profile', { profile: state.project.profiles.find((item) => item.profile_version_id === action.profileEdit) });
   }
+  if (action.withdraw) return openDialog('withdraw', { grantId: action.withdraw });
   if (action.reviewId) { readBrief(); selectReview(action.reviewId); draw(); return; }
   if ('saveDraft' in action) return run(async () => {
     await post('/draft', readBrief());
@@ -209,7 +221,8 @@ root.addEventListener('click', (event) => {
   if (action.manualRef) return run(async () => {
     const item = await post('/manual', { reference_id: action.manualRef });
     await updateProject();
-    selectReview(item.revision_id);
+    if (item.job_id) state.tab = 'jobs';
+    else selectReview(item.revision_id);
     draw();
     show('Imported media is ready for review.');
   });
@@ -266,6 +279,7 @@ root.addEventListener('submit', (event) => {
             reference_id: data.voice_reference, authorization_id: data.voice_authorization,
             basis: data.voice_basis, transcript: data.voice_transcript, allow_synthesis: data.voice_allowed === 'on',
             stock_voice: data.stock_voice === 'on' ? 'kal16' : undefined,
+            expires_at: data.voice_expiry ? new Date(data.voice_expiry + 'T23:59:59').toISOString() : undefined,
           } : undefined });
         await updateProject();
         draw();
@@ -276,7 +290,8 @@ root.addEventListener('submit', (event) => {
         const item = await post('/manual', { reference_id, title: data.title,
           parent_revision_id: dialogContext.revision?.revision_id, target_slot: data.target_slot });
         await updateProject();
-        selectReview(item.revision_id);
+        if (item.job_id) state.tab = 'jobs';
+        else selectReview(item.revision_id);
         draw();
         return show(dialogContext.revision ? 'Replacement saved as a new revision.' : 'Imported media is ready for review.');
       }
@@ -300,8 +315,31 @@ root.addEventListener('submit', (event) => {
         await updateProject();
         draw();
         return show(submitter?.value === 'approved' ? 'Revision approved.' : 'Revision rejected.');
+      case 'license-clearance':
+        await post('/revisions/' + dialogContext.revision.revision_id + '/license', {
+          reviewer: data.reviewer, evidence: data.evidence, confirm_components: data.confirm_components === 'on',
+        });
+        await updateProject();
+        draw();
+        return show('Local runtime clearance recorded.');
+      case 'withdraw-grant':
+        await post('/grants/' + dialogContext.grantId + '/withdraw', { reason: data.reason });
+        await updateProject();
+        draw();
+        return show('Voice permission withdrawn. Affected audio is withheld.');
+      case 'import-package': {
+        const result = await request('/packages/import', 'POST', {
+          data_base64: await portableValue(data.package), expected_sha256: data.expected_sha256 || undefined,
+        });
+        state.projects = await request('/projects');
+        if (result.project_ids.length) await openProject(result.project_ids[0]);
+        else draw();
+        return show('Package verified. ' + result.added + ' new records, ' + result.duplicates + ' identical records.');
+      }
       case 'export': {
-        const result = await post('/exports', { revision_ids: new FormData(form).getAll('revision') });
+        const result = await post('/exports', {
+          revision_ids: new FormData(form).getAll('revision'), kind: data.kind || undefined,
+        });
         await updateProject();
         draw();
         const link = document.createElement('a');

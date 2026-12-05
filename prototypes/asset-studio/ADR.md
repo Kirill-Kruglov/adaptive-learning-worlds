@@ -19,3 +19,11 @@ The initial storage provider keeps private, single-writer local projects. Blob p
 ## Media provenance
 
 The mock renderer creates original synthetic images, GIF frames and WAV tones using code in this application. The video and Opus test clips are synthetic FFmpeg fixtures. They carry no speaker recording, third-party character, model output or child data. Reuse within the project follows repository terms. Authored inputs and provider outputs retain their independently recorded source and rights. Review is a human decision and the application records rights fields as claims.
+
+## Ubuntu integration after the independent review in PR #27
+
+The review of PRs #28 and #29 found separate revision, review and recovery authorities in the worker and GUI. The Ubuntu path gives the Python worker ownership of the local registry and retains the Node GUI as a localhost proxy. The original GUI mock, bridge, and standalone worker remain available as regression baselines. Keeping the Node index as the authority would require Python callers to use Node for their commits. A separate registry process would add service coordination to a single-workstation workflow. Retaining both authorities would leave cancellation, review and recovery dependent on a sequence of writes across services.
+
+SQLite transactions group registry updates and the filesystem holds content-addressed media. This keeps backups inspectable and ordinary transfers independent of workstation paths. An interrupted write can leave a harmless unreferenced blob. There is no automatic blob collection in this slice. Local portable ZIPs validate identity, immutable revisions and byte hashes on import. Approval and rights clearance attach to exact revisions in the receiving registry. Local private backup preserves consent history and registry identity for disaster recovery.
+
+The owner designated Ubuntu Strix Halo as the development and generation host and reserves Windows for CUDA or Windows-specific workloads. Cross-machine transfers use manually exchanged packages. Google Drive and synchronization are deferred. Comfy Qwen image editing, Qwen TTS, procedural audio and pose assembly are verified adapters for owner review. This decision leaves model selection open.

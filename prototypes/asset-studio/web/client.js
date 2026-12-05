@@ -27,3 +27,15 @@ export async function uploadValue(file) {
   });
   return { filename: file.name, media_type, data_base64 };
 }
+
+export async function portableValue(file) {
+  if (!(file instanceof File) || !file.size || file.size > 49 * 1024 * 1024) {
+    throw new Error('Choose a portable ZIP up to 49 MiB.');
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(new Error('The selected package could not be read.'));
+    reader.readAsDataURL(file);
+  });
+}

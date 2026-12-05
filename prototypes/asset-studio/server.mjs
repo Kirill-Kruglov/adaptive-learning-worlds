@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LocalStorage } from './src/storage.mjs';
 import { Studio, StudioError } from './src/studio.mjs';
 import { MockWorker } from './src/worker.mjs';
-import { UbuntuWorker } from './src/ubuntu-worker.mjs';
+import { UbuntuWorker, workerEndpoint } from './src/ubuntu-worker.mjs';
 
 const webRoot = fileURLToPath(new URL('./web/', import.meta.url));
 const assets = {
@@ -17,7 +17,7 @@ const assets = {
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
 };
 
-async function bodyOf(request) {
+async function bodyOf(request, limit = 17 * 1024 * 1024) {
   if (!/^application\/json(?:;|$)/i.test(request.headers['content-type'] ?? '')) {
     throw new StudioError(415, 'CONTENT_TYPE', 'Send a JSON request.');
   }
@@ -25,7 +25,7 @@ async function bodyOf(request) {
   let count = 0;
   for await (const part of request) {
     count += part.length;
-    if (count > 17 * 1024 * 1024) throw new StudioError(413, 'TOO_LARGE', 'The selected file is larger than the local import limit.');
+    if (count > limit) throw new StudioError(413, 'TOO_LARGE', 'The selected file is larger than the local import limit.');
     parts.push(part);
   }
   try {
@@ -105,20 +105,48 @@ async function api(studio, request, response, url) {
   return false;
 }
 
-export async function createStudioServer({ workspace, port = 4225, worker = new MockWorker() }) {
-  await mkdir(workspace, { recursive: true });
-  const lockPath = join(workspace, '.studio.lock');
-  let lock;
-  try { lock = await open(lockPath, 'wx'); }
-  catch (error) {
-    if (error.code === 'EEXIST') throw new Error('This workspace already has a Studio session. Close it before opening a second one.');
-    throw error;
+async function proxyRegistry(endpoint, request, response, url) {
+  if (!['GET', 'POST'].includes(request.method)) throw new StudioError(405, 'METHOD', 'Unsupported method.');
+  const path = url.pathname.slice(4);
+  if (!/^\/[a-z0-9/._-]+$/.test(path) || path.split('/').some((part) => part === '.' || part === '..')) {
+    throw new StudioError(400, 'PATH', 'Invalid registry path.');
   }
-  await lock.writeFile(String(process.pid));
-  const unlock = async () => {
-    await lock.close();
-    await rm(lockPath, { force: true });
-  };
+  const body = request.method === 'POST' ? JSON.stringify(await bodyOf(request,
+    path === '/packages/import' ? 66 * 1024 * 1024 : undefined)) : undefined;
+  const headers = { 'Content-Type': 'application/json' };
+  if (request.headers['idempotency-key']) headers['Idempotency-Key'] = request.headers['idempotency-key'];
+  let result;
+  try {
+    result = await fetch(endpoint + '/authoring' + path,
+      { method: request.method, headers, body, redirect: 'error', signal: AbortSignal.timeout(45_000) });
+  } catch {
+    throw new StudioError(503, 'REGISTRY_UNAVAILABLE', 'The local Ubuntu worker could not be reached.');
+  }
+  const type = result.headers.get('content-type') ?? 'application/octet-stream';
+  const bytes = Buffer.from(await result.arrayBuffer());
+  if (/^(image|audio|video)\//.test(type) && result.ok) return sendMedia(request, response, bytes, type);
+  if (type === 'application/zip') response.setHeader('Content-Disposition', 'attachment; filename="asset-studio-package.zip"');
+  response.writeHead(result.status, { 'Content-Type': type, 'Content-Length': bytes.length }).end(bytes);
+}
+
+export async function createStudioServer({ workspace, port = 4225, worker = new MockWorker(), registryUrl }) {
+  const endpoint = registryUrl ? workerEndpoint(registryUrl) : undefined;
+  let unlock = async () => {};
+  if (!endpoint) {
+    await mkdir(workspace, { recursive: true });
+    const lockPath = join(workspace, '.studio.lock');
+    let lock;
+    try { lock = await open(lockPath, 'wx'); }
+    catch (error) {
+      if (error.code === 'EEXIST') throw new Error('This workspace already has a Studio session. Close it before opening a second one.');
+      throw error;
+    }
+    await lock.writeFile(String(process.pid));
+    unlock = async () => {
+      await lock.close();
+      await rm(lockPath, { force: true });
+    };
+  }
   let studio;
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');
@@ -132,7 +160,8 @@ export async function createStudioServer({ workspace, port = 4225, worker = new 
       }
       const url = new URL(request.url, 'http://' + request.headers.host);
       if (url.pathname.startsWith('/api/')) {
-        if (await api(studio, request, response, url) === false) throw new StudioError(404, 'NOT_FOUND', 'That Studio action was not found.');
+        if (endpoint) await proxyRegistry(endpoint, request, response, url);
+        else if (await api(studio, request, response, url) === false) throw new StudioError(404, 'NOT_FOUND', 'That Studio action was not found.');
       } else if (['GET', 'HEAD'].includes(request.method) && Object.hasOwn(assets, url.pathname)) {
         const [file, type] = assets[url.pathname];
         const bytes = await readFile(join(webRoot, file));
@@ -150,7 +179,7 @@ export async function createStudioServer({ workspace, port = 4225, worker = new 
     }
   });
   try {
-    studio = await new Studio(await new LocalStorage(workspace).open(), worker).open();
+    if (!endpoint) studio = await new Studio(await new LocalStorage(workspace).open(), worker).open();
     await new Promise((accept, reject) => {
       server.once('error', reject);
       server.listen(port, '127.0.0.1', accept);
@@ -160,9 +189,9 @@ export async function createStudioServer({ workspace, port = 4225, worker = new 
     server, studio, url: 'http://127.0.0.1:' + server.address().port,
     async close() {
       await new Promise((accept) => server.close(accept));
-      studio.stopQueue();
+      studio?.stopQueue();
       // Drain cancelled workers before releasing the single-writer lease.
-      while (studio.processing) await new Promise((accept) => setTimeout(accept, 20));
+      while (studio?.processing) await new Promise((accept) => setTimeout(accept, 20));
       await unlock();
     },
   };
@@ -178,11 +207,12 @@ async function main() {
     if (key === '--workspace' && value) options.workspace = resolve(value);
     else if (key === '--port' && /^\d+$/.test(value ?? '') && Number(value) >= 1024 && Number(value) <= 65535) options.port = Number(value);
     else if (key === '--worker-url' && value) options.worker = new UbuntuWorker(value);
-    else throw new Error('Use --workspace <folder>, --port <1024–65535>, --worker-url <loopback URL>, or --open.');
+    else if (key === '--registry-url' && value) options.registryUrl = value;
+    else throw new Error('Use --workspace <folder>, --port <1024–65535>, --registry-url <loopback URL>, --worker-url <loopback URL>, or --open.');
   }
   const app = await createStudioServer(options);
-  console.log('Asset Studio · ' + (options.worker ? 'Ubuntu worker bridge' : 'Mock worker') + ' · ' + app.url);
-  console.log('Local workspace · ' + options.workspace);
+  console.log('Asset Studio · ' + (options.registryUrl ? 'Unified registry' : options.worker ? 'Ubuntu worker bridge' : 'Mock worker') + ' · ' + app.url);
+  if (!options.registryUrl) console.log('Local workspace · ' + options.workspace);
   if (openBrowser) {
     const launcher = { win32: 'explorer.exe', darwin: 'open', linux: 'xdg-open' }[process.platform];
     if (launcher) {
