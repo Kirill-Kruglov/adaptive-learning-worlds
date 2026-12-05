@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Living Pond · Art review</title>
+  <link rel="stylesheet" href="../../../prototypes/living-world/src/style.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="project">Living World · Owner art review</p>
+        <h1>Living Pond</h1>
+      </div>
+      <nav aria-label="Contact sheets">
+        <a href="./contact-sheets/environments.webp">Scenes</a>
+        <a href="./contact-sheets/sprites.webp">Sprites</a>
+      </nav>
+    </header>
+    <div class="buttons directions" role="group" aria-label="Art direction">
+      <button class="control" type="button" data-pack="a" aria-pressed="false">A · Illustrated encyclopedia</button>
+      <button class="control" type="button" data-pack="b" aria-pressed="false">B · Expressive game art</button>
+    </div>
+    <section class="play-card" aria-label="Interactive pond">
+      <div id="scene" class="scene">
+        <div id="art" aria-hidden="true"><canvas width="960" height="540"></canvas></div>
+        <p id="status" role="status">Opening the pond…</p>
+        <div id="targets" hidden>
+          <button class="hit water-target" id="water-target" aria-label="Make a ripple in the water"></button>
+          <button class="hit object-target frog-target" id="frog-target" aria-label="Tap the frog"></button>
+          <button class="hit object-target leaf-target" id="leaf-target" aria-label="Move the golden leaf" aria-describedby="leaf-help"></button>
+          <button class="hit object-target animal-target" id="dragonfly-target" aria-label="Tap the dragonfly"></button>
+          <button class="hit object-target animal-target" id="fish-target" aria-label="Tap the fish" hidden></button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="buttons" role="group" aria-label="Pond controls">
+          <button id="light" class="control" aria-pressed="false" disabled>Night</button>
+          <button id="dive" class="control" aria-pressed="false" disabled>Underwater</button>
+          <button id="sound" class="control" aria-pressed="false" disabled>Sound</button>
+          <button id="motion" class="control" aria-pressed="false" disabled>Reduce motion</button>
+        </div>
+        <p class="hint" id="hint">Tap the frog or dragonfly. Drag the leaf.</p>
+      </div>
+    </section>
+    <p id="leaf-help" class="visually-hidden">Drag the leaf, or use the arrow keys while focused.</p>
+    <details>
+      <summary>Caregiver prompts and local replay</summary>
+      <div class="prompts">
+        <div><h3>Water model</h3><p id="model-prompt"></p></div>
+        <div><h3>Make-believe</h3><p id="story"></p></div>
+      </div>
+      <p class="note">The sound cues are synthesized. Try making a ripple in a shallow bowl of water together.</p>
+      <div class="buttons">
+        <button id="listen" class="control">Read play prompt</button>
+        <button id="export" class="control">Export local JSON</button>
+      </div>
+      <p id="speech-status" class="note" role="status"></p>
+    </details>
+  </main>
+</body>
+</html>

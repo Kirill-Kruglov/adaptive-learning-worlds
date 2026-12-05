@@ -1,0 +1,26 @@
+{
+  "contact-sheets/environments.webp": {
+    "sha256": "4736136bb478d64ba01e14ce68fcb88fb5cd35ed2bd03577aae0bea03ce4996b",
+    "bytes": 399040
+  },
+  "contact-sheets/sprites.webp": {
+    "sha256": "de1b4a0164b574ac660c31dba3e7215391f094234f3d7e310817ae06d526e85e",
+    "bytes": 79574
+  },
+  "contact-sheets/strix-halo.webp": {
+    "sha256": "116b5df14c9718356d3d984e94470effc7290ee0342872358971e66c30c0fc0d",
+    "bytes": 60598
+  },
+  "local-study/lighting.graph.json": {
+    "sha256": "f573daee96dab676fcbd5782db84e92ca622bd04e8392c8227a0a60b7a4e4017",
+    "bytes": 3279
+  },
+  "local-study/results.json": {
+    "sha256": "bf48c11be0063efae15b7aa3b9cc93781620752e918c7adb764a1bd5f68ad696",
+    "bytes": 1032
+  },
+  "local-study/style.graph.json": {
+    "sha256": "a5d0925ee4efd53e0208c286a06808b5076f0c3c18c3834fb10f922d5dd48033",
+    "bytes": 3265
+  }
+}
