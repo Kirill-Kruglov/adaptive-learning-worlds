@@ -67,8 +67,10 @@ class Adapter:
 
     def describe(self):
         formats = {"image-edit": "image/png", "character": "image/png", "animation": "video/mp4",
+                   "flipbook": "image/webp", "keyframes": "image/png",
                    "speech": "audio/wav", "sound": "audio/wav"}
-        operations = [{"id": op, "label": op.replace("-", " ").title(), "reference_roles": roles,
+        labels = {"animation": "Video clip", "flipbook": "Interactive flipbook", "keyframes": "Keyframe sequence"}
+        operations = [{"id": op, "label": labels.get(op, op.replace("-", " ").title()), "reference_roles": roles,
                        "media_type": formats.get(op), "supports_revision": True}
                       for op, roles in self.operations.items()]
         return {"id": self.id, "label": self.id.replace("-", " ").title(),
@@ -138,20 +140,41 @@ def motion(_operation, req):
     duration = bounded(req.params, "seconds", 1.5, .5, 6)
     lift = bounded(req.params, "lift", 36, 0, 64)
     count = round(duration * fps)
+    bitmaps = []
+    if _operation == "keyframes":
+        return png(frames[0]), "image/png", {"representation": {
+            "type": "animation.keyframes", "ticks_per_second": fps, "duration_ticks": count,
+            "keys": [{"tick": round(i * (count - 1) / (len(frames) - 1)), "reference_index": i}
+                     for i in range(len(frames))], "pivot": [0.5, 0.875],
+        }}
     for index in range(count):
         if req.cancel.is_set():
             raise Cancelled
         phase = index / (count - 1)
         source = frames[min(int(phase * len(frames)), len(frames) - 1)].copy()
         source.thumbnail((320, 320), Image.Resampling.LANCZOS)
-        frame = Image.new("RGBA", (384, 384), "#e2eee6")
+        frame = Image.new("RGBA", (384, 384), (0, 0, 0, 0) if _operation == "flipbook" else "#e2eee6")
         frame.alpha_composite(source, ((384 - source.width) // 2, 56 - round(lift * math.sin(math.pi * phase))))
-        frame.convert("RGB").save(req.work / f"frame-{index:04d}.png")
+        if _operation == "flipbook":
+            bitmaps.append(frame)
+        else:
+            frame.convert("RGB").save(req.work / f"frame-{index:04d}.png")
         req.progress(.1 + .55 * (index + 1) / count, "rendering frames")
+    if _operation == "flipbook":
+        output = io.BytesIO()
+        durations = [round((i + 1) * 1000 / fps) - round(i * 1000 / fps) for i in range(count)]
+        bitmaps[0].save(output, format="WEBP", save_all=True, append_images=bitmaps[1:],
+                        duration=durations, loop=0, lossless=True)
+        return output.getvalue(), "image/webp", {"representation": {
+            "type": "animation.frames", "loop": "repeat", "pivot": [0.5, 0.875],
+            "ticks_per_second": fps, "duration_ticks": count, "alpha": True,
+        }}
     out = req.work / "animation.mp4"
     run(ffmpeg() + ["-framerate", str(fps), "-i", str(req.work / "frame-%04d.png"),
                     "-c:v", "libx264", "-threads", "1", "-pix_fmt", "yuv420p", str(out)], req.cancel)
-    return out.read_bytes(), "video/mp4", {"fps": fps, "frames": count, "method": "pose-keyframes"}
+    return out.read_bytes(), "video/mp4", {"fps": fps, "frames": count, "method": "pose-keyframes",
+                                         "representation": {"type": "media.clip", "interactive": False,
+                                                            "ticks_per_second": fps, "duration_ticks": count}}
 
 
 def foley(_operation, req):
@@ -224,7 +247,8 @@ def discover():
                 {"image-edit": {"image": role(["image/png", "image/jpeg", "image/webp"])},
                  "character": {}}, paint, "" if pillow else "Pillow is absent"),
         Adapter("pose-animation", ff if video else None,
-                {"animation": {"pose": role(["image/png", "image/webp"], 2, 8, "ordered keyframes")}},
+                {op: {"pose": role(["image/png", "image/webp"], 2, 8, "ordered keyframes")}
+                 for op in ("animation", "flipbook", "keyframes")},
                 motion, "" if video else "Pillow and an FFmpeg build with libx264 are required"),
         Adapter("procedural-foley", "1", {"sound": {}}, foley),
         Adapter("flite-pacing", ff if " flite " in filters else None,

@@ -50,7 +50,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get_content_type() != "application/json":
             raise ValueError("Send application/json")
         length = int(self.headers.get("Content-Length", 0))
-        if not 1 <= length <= MAX_MEDIA * 4 // 3 + 8192:
+        cap = 66 * 1024 * 1024 if self.path == "/v1/authoring/packages/import" else MAX_MEDIA * 4 // 3 + 8192
+        if not 1 <= length <= cap:
             raise ValueError("Request exceeds the local limit")
         self.connection.settimeout(15)
         return object_value(json.loads(self.rfile.read(length)), "request")
@@ -103,6 +104,14 @@ class Handler(BaseHTTPRequestHandler):
         studio = self.server.studio
         store = studio.storage
         media = "application/json"
+        if path[:1] == ["authoring"] and hasattr(studio, "registry_id"):
+            from .authoring import route
+            def read():
+                body = self._json()
+                if path[-1:] == ["jobs"] and self.headers.get("Idempotency-Key"):
+                    body["idempotency_key"] = self.headers["Idempotency-Key"]
+                return body
+            return route(studio, method, path[1:], read)
         if method == "GET":
             match path:
                 case ["capabilities"]:
@@ -123,12 +132,18 @@ class Handler(BaseHTTPRequestHandler):
                     store.get("revisions", rid)
                     return 200, {"items": studio.reviews(rid)}, media
                 case ["revisions", rid, "media", slot, ("master" | "runtime") as edition]:
+                    if hasattr(studio, "edition"):
+                        data, kind = studio.edition(store.get("revisions", rid), slot, edition)
+                        return 200, data, kind
                     file = store.get("revisions", rid)["slots"].get(slot, {}).get(edition)
                     if not file:
                         raise FileNotFoundError
                     return 200, studio.output_bytes(file["sha256"]), file["media_type"]
                 case ["exports", eid, "download"]:
                     export = store.get("exports", eid)
+                    if hasattr(studio, "assert_runtime_rights") and export["kind"] == "runtime":
+                        for pin in export["manifest"]["pins"]:
+                            studio.assert_runtime_rights(pin["revision_id"])
                     return 200, store.read_blob(export["sha256"]), "application/zip"
                 case ["media", hash_value]:
                     for revision in store.list("revisions"):

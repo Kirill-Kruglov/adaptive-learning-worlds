@@ -60,6 +60,21 @@ def inspect(path, media_type, cancel):
     extension, expected = MEDIA[media_type]
     if path.stat().st_size > MAX_MEDIA:
         raise ValueError("Media exceeds the 24 MiB local limit")
+    if media_type.startswith("image/"):
+        from PIL import Image, UnidentifiedImageError
+        try:
+            with Image.open(path) as image:
+                if image.format != {"png": "PNG", "jpg": "JPEG", "webp": "WEBP"}[extension]:
+                    raise ValueError("Image encoding does not match the declared media type")
+                width, height = image.size
+                frames = getattr(image, "n_frames", 1)
+                if width * height > 4096 * 4096 or frames > 180 or width * height * frames > 48_000_000:
+                    raise ValueError("Image exceeds the decoded frame limit")
+                image.verify()
+                return {"codec_name": "mjpeg" if extension == "jpg" else extension, "width": width,
+                        "height": height, "frames": frames}
+        except UnidentifiedImageError as error:
+            raise ValueError("Invalid image bytes") from error
     result = json.loads(run(["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-f", DEMUXERS[extension],
                              "-show_streams", "-show_format", "-of", "json", str(path)], cancel))
     streams = result["streams"]
@@ -67,13 +82,7 @@ def inspect(path, media_type, cancel):
     if not stream:
         raise ValueError("Declared media type does not match the stream")
     tokens = set(result["format"]["format_name"].split(","))
-    if media_type.startswith("image/"):
-        if stream["codec_name"] not in FORMATS[extension] or tokens.isdisjoint({"png_pipe", "jpeg_pipe", "webp_pipe"}):
-            raise ValueError("Image encoding does not match the declared media type")
-        from PIL import Image
-        with Image.open(path) as image:
-            image.verify()
-    elif not tokens & FORMATS[extension]:
+    if not tokens & FORMATS[extension]:
         raise ValueError("Container does not match the declared media type")
     info = {k: stream[k] for k in ("codec_name", "width", "height", "sample_rate", "channels") if k in stream}
     if stream.get("width", 0) * stream.get("height", 0) > 4096 * 4096:
@@ -85,12 +94,16 @@ def inspect(path, media_type, cancel):
     return info
 
 
-def derivative(data, media_type, cancel):
-    with tempfile.TemporaryDirectory() as directory:
+def derivative(data, media_type, cancel, scratch=None):
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
         work = Path(directory)
         source = work / ("input." + MEDIA[media_type][0])
         source.write_bytes(data)
         inspected = inspect(source, media_type, cancel)
+        if inspected.get("frames", 1) > 1:
+            if media_type != "image/webp":
+                raise ValueError("Multi-frame images require WebP")
+            return data, media_type, "animated-webp-preserve-frames-v1", inspected, inspected
         if media_type.startswith("image/"):
             from PIL import Image, ImageOps
             with Image.open(io.BytesIO(data)) as original:

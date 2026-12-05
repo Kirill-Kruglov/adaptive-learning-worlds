@@ -11,8 +11,10 @@ Assemble assets into reusable entities with layers, pivots, hit regions, state m
 ## M3 World Studio
 Spatial editor for static/interactive objects, camera, inventory, portals, persistence, cross-object rules and scenario composition. All child-facing task interaction occurs in the scene or a full dedicated scene, not a side task panel. Configurable navigation, touch and accessible alternatives. Visual event-condition-action editor and reusable templates; advanced scripts sandboxed. Acceptance: novice author can build, preview, edit and export a small world without writing application code. Independent usability review before claiming high-school accessibility.
 
-## Proposed storage
-Google Drive owner-created private root, media/reference packages and review artifacts; GitHub source, schemas, tests and manifests. Local cache/workspace for generation; no direct runtime dependency on Drive. Immutable revision IDs and SHA256, explicit upload/download and verified manifests; no shared mutable database or concurrent overwrite. Restricted voice references separate from general asset access. No credentials in Git. Provider abstraction and local filesystem backend first; Drive connection and quota policy pending owner setup. Never publish assets or change sharing without authorization.
+## Generation hosts and storage
+Ubuntu Strix Halo with 128 GB unified memory is the primary development and generation workstation. Reserve Windows and its RTX 4060 for workloads that need CUDA or Windows compatibility.
+
+Keep Asset Studio project data, its registry, references, assets and review artifacts local. Move assets or projects between workstations manually using portable packages with pinned revisions and verified SHA-256 manifests. Keep restricted voice references and derived speaker data outside ordinary transfers. GitHub holds source, schemas and tests. Google Drive integration is deferred. Owner approval is required to publish assets or change sharing.
 
 ## Sequence
 M1 first; M2/M3 design interfaces only until M1 review. Existing educational research continues separately. No child data or pilot. No merge without owner approval.

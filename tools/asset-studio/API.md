@@ -60,3 +60,30 @@ The [JSON Schema](package-v1.schema.json) defines the portable package shape.
 ```
 
 The revision's `files` list exposes one runtime file per slot with `slot,filename,media_type,sha256,byte_length`. Its `slots` retain the master/runtime metadata, exact inputs, profile hashes, licensing fields and post-processing recipe. Review records refer to the revision hash independently. Package paths derive from output hashes, so unchanged slots deduplicate. A prior downloaded package remains on disk after approval withdrawal; consumers should check rights and review status before further distribution.
+## Unified project API
+
+Start `python3 -B -m asset_studio.launch` to enable the authoritative project API. In this mode `/v1/authoring` on the worker maps to `/api` on the GUI. All requests are local. Paths below are relative to `/v1/authoring`.
+
+| Method and path | Payload or response |
+| --- | --- |
+| `GET capabilities` | Adapter versions, output operations and permitted media and conditioning by reference role |
+| `GET storage` | Configured data root, used bytes and volume capacity/free bytes |
+| `GET/POST projects` | List projects or create with `name` and optional `description` |
+| `GET projects/P` | Project, draft, exact revision and SHA-256 pairs, jobs, profile versions and reviews |
+| `POST projects/P/references` | `filename`, `media_type`, `data_base64`, `license`, `source` and optional `access_class` |
+| `POST projects/P/profiles` | `name`, `type`, `description`, optional `previous_version_id`, and optional `voice` settings |
+| `POST projects/P/draft` | Saved generation form fields |
+| `POST projects/P/jobs` | `title`, `prompt`, `backend_id`, `operation`, `parameters`, `references` with named roles, and `profile_version_ids`. Optional `parent_revision_id`, `target_slot`, `dependencies` and `idempotency_key` |
+| `GET projects/P/jobs/J` | Current job phase, progress, outputs and explicit error if failed |
+| `POST projects/P/jobs/J/cancel` | Cancel a queued or running job |
+| `POST projects/P/manual` | `reference_id`, optional `title`, `parent_revision_id` and `target_slot` |
+| `POST projects/P/revisions/R/review` | `decision`, `reviewer`, `notes` |
+| `POST projects/P/revisions/R/license` | `reviewer`, `evidence`, `confirm_components: true` |
+| `POST projects/P/grants/G/withdraw` | `reason` |
+| `POST projects/P/exports` | `kind` of `asset`, `project` or `runtime`, with optional exact `revision_ids` required for asset/runtime |
+| `GET projects/P/exports/E` | ZIP download |
+| `POST packages/import` | `data_base64`, optional `expected_sha256`, and an import result with added and duplicate counts |
+
+Dependency entries have exactly `asset_id`, `revision_id` and `sha256`. The hash is over the original immutable revision record, not the derived project view. Corrections inherit the parent's pins unless new ones are specified. The worker validates pinned identities and hashes both at submission and during packaging. Project transfers preserve source records but do not confer local runtime clearance. License and review gating apply to every revision in the runtime dependency closure.
+
+The portable format is a ZIP with a versioned `manifest.json`, its `manifest.sha256`, content-addressed `blobs/` and, for editable transfers, versioned registry records under `records/`. Its payload index enumerates SHA-256 and byte length for every file. The archive is bounded to 48 MiB plus ZIP overhead, with at most 4096 entries. A SHA-256 checksum proves correspondence to expected bytes when received independently of the archive. It is not a digital signature.

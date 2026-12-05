@@ -44,6 +44,7 @@ def main():
     serve.add_argument("--root", type=Path, default=Path(".studio"))
     serve.add_argument("--port", type=int, default=8250)
     serve.add_argument("--origin", action="append", default=[], help="Explicit local authoring UI origin")
+    serve.add_argument("--unified", action="store_true", help="Use the authoritative project registry")
     sub.add_parser("capabilities")
     upload = sub.add_parser("import")
     upload.add_argument("file", type=Path)
@@ -67,15 +68,23 @@ def main():
     export = sub.add_parser("export")
     export.add_argument("ids", nargs="+")
     export.add_argument("--out", type=Path, required=True)
+    author = sub.add_parser("author", help="Call the same project routes as the GUI")
+    author.add_argument("path")
+    author.add_argument("--json", type=Path)
+    author.add_argument("--out", type=Path)
+    author.add_argument("--package", type=Path, help="POST a portable ZIP to packages/import")
     args = parser.parse_args()
     try:
         if args.cmd == "serve":
             # A single live worker owns queue recovery for a given filesystem root (Ubuntu).
             import fcntl
-            storage = LocalStorage(args.root)
-            with (storage.root / ".worker.lock").open("a") as lock:
+            from .registry import Registry
+            from .unified import UnifiedStudio
+            root = LocalStorage(args.root).root
+            with (root / ".worker.lock").open("a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                studio = Studio(storage)
+                storage = Registry(root) if args.unified else LocalStorage(root)
+                studio = (UnifiedStudio if args.unified else Studio)(storage)
                 try:
                     with Server(args.port, studio, args.origin) as server:
                         print(f"Asset Studio listening on http://127.0.0.1:{server.server_port}", flush=True)
@@ -84,6 +93,8 @@ def main():
                     pass
                 finally:
                     studio.close()
+                    if args.unified:
+                        storage.close()
             return 0
         match args.cmd:
             case "capabilities":
@@ -111,8 +122,20 @@ def main():
                 result = call(args.url, "exports", {"revision_ids": args.ids})
                 with args.out.open("xb") as target:
                     target.write(call(args.url, "exports/" + result["export_id"] + "/download", binary=True))
+            case "author":
+                from .portable import LIMIT
+                body = json.loads(args.json.read_bytes()) if args.json else None
+                if args.package:
+                    if args.path.strip("/") != "packages/import" or args.json or args.package.stat().st_size > LIMIT + 1024 * 1024:
+                        raise ValueError("Provide a bounded ZIP to author packages/import --package FILE")
+                    body = {"data_base64": base64.b64encode(args.package.read_bytes()).decode()}
+                result = call(args.url, "authoring/" + args.path.strip("/"), body, binary=bool(args.out))
+                if args.out:
+                    with args.out.open("xb") as target:
+                        target.write(result)
+                    result = {"saved": str(args.out)}
         sys.stdout.buffer.write(canonical(result))
-        return int(result.get("status") in {"failed", "cancelled"})
+        return int(isinstance(result, dict) and result.get("status") in {"failed", "cancelled"})
     except HTTPError as error:
         print(error.read().decode(errors="replace"), file=sys.stderr)
         return 2

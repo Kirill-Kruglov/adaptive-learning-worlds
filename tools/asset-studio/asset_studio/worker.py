@@ -82,7 +82,7 @@ class Studio:
         if access == "restricted-voice" and media != "audio/wav":
             raise ValueError("Voice conditioning references require WAV")
         self._rights(rights)
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=getattr(self.storage, "jobs_dir", None)) as directory:
             path = Path(directory) / ("input." + MEDIA[media][0])
             path.write_bytes(data)
             info = inspect(path, media, threading.Event())
@@ -250,7 +250,7 @@ class Studio:
                 self.storage.read_blob(ref["sha256"], restricted=ref["access"] != "public") for ref in records
             ] for role_name, records in refs.items()}
             items = list(data["outputs"].items())
-            with tempfile.TemporaryDirectory(prefix="asset-studio-") as directory:
+            with tempfile.TemporaryDirectory(prefix="asset-studio-", dir=getattr(self.storage, "jobs_dir", None)) as directory:
                 for index, (slot, params) in enumerate(items):
                     if cancel.is_set():
                         raise Cancelled
@@ -271,9 +271,10 @@ class Studio:
                     request = Request(data["prompt"], effective, profiles, inputs, work, cancel, progress)
                     raw, media, model = backend.generate(data["operation"], request)
                     progress(.82, "packaging " + slot)
-                    cooked, delivery_media, recipe, info, out_info = derivative(raw, media, cancel)
+                    cooked, delivery_media, recipe, info, out_info = derivative(raw, media, cancel, work)
+                    restricted = self.restrict_output(data, profiles)
                     slots[slot] = {
-                        "master": self._file(raw, media, info), "runtime": self._file(cooked, delivery_media, out_info),
+                        "master": self._file(raw, media, info, restricted), "runtime": self._file(cooked, delivery_media, out_info, restricted),
                         "post_processing": recipe, "rights": data["rights"], "provenance": {
                             "backend": backend.id, "version": backend.version, "operation": data["operation"],
                             "prompt": data["prompt"], "parameters": params, "model": model,
@@ -291,9 +292,7 @@ class Studio:
                             "parent_revision_id": parent, "created_at": now(), "job_id": jid,
                             "changed_slots": list(data["outputs"]), "slots": slots,
                             "metrics": {"wall_seconds": round(time.monotonic() - began, 3)}}
-                self.storage.put("revisions", rid, revision)
-                self._change(jid, status="succeeded", progress=1, phase="complete", revision_id=rid,
-                             output_revision_ids=[rid])
+                self.commit_revision(jid, data, profiles, revision)
         except Cancelled:
             self._change(jid, status="cancelled", phase="cancelled")
         except Exception as error:
@@ -308,8 +307,17 @@ class Studio:
             with self.lock:
                 self.active.pop(jid, None)
 
-    def _file(self, data, media, info):
-        return {"sha256": self.storage.blob(data), "media_type": media, "bytes": len(data), "media": info}
+    def restrict_output(self, data, profiles):
+        return False
+
+    def commit_revision(self, jid, data, profiles, revision):
+        rid = revision["revision_id"]
+        self.storage.put("revisions", rid, revision)
+        self._change(jid, status="succeeded", progress=1, phase="complete", revision_id=rid,
+                     output_revision_ids=[rid])
+
+    def _file(self, data, media, info, restricted=False):
+        return {"sha256": self.storage.blob(data, restricted=restricted), "media_type": media, "bytes": len(data), "media": info}
 
     def output_bytes(self, hash_value):
         if any(r["sha256"] == hash_value and r["access"] != "public" for r in self.storage.list("references")):
